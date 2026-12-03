@@ -116,7 +116,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
               )}
             >
               {/\.(mp4|webm|mov)(?:$|\?)/i.test(img) ? (
-                <video src={getGitHubAssetUrl(img)} muted playsInline preload="metadata" className="h-full w-full object-cover" aria-hidden="true" />
+                <video src={getGitHubAssetUrl(img)} muted playsInline preload="none" className="h-full w-full object-cover" aria-hidden="true" />
               ) : (
                 <OptimizedImage src={img} alt={`${alt} thumb ${idx + 1}`} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
               )}

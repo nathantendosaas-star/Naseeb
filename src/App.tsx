@@ -41,7 +41,14 @@ function ScrollToTop({ lenisRef }: { lenisRef: React.MutableRefObject<Lenis | nu
 function AnimatedRoutes() {
   const location = useLocation();
   return (
-    <Suspense fallback={<div className="route-loading" aria-busy="true" aria-label="Loading page" />}>
+    <Suspense fallback={
+      <div role="status" aria-label="Loading page" className="fixed inset-0 z-[190] flex flex-col items-center justify-center gap-5 bg-[#1c201d]">
+        <svg viewBox="0 0 100 100" className="h-20 w-20 sm:h-24 sm:w-24" aria-hidden="true">
+          <path d="M 20 80 L 20 20 L 50 60 L 80 20 L 80 80" fill="none" stroke="#F2BE1A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="text-[9px] font-semibold uppercase tracking-[.36em] text-[#eceee8]/80">Masembe Group</span>
+      </div>
+    }>
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<PageTransition><ZeroPage /></PageTransition>} />

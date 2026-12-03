@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
+import { getGitHubAssetUrl } from '../lib/githubAssets';
 import { cn } from '@/lib/utils';
 
 interface MediaGalleryProps {
@@ -12,6 +13,8 @@ interface MediaGalleryProps {
 export default function MediaGallery({ images, alt = "Media gallery item" }: MediaGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const activeMedia = images[activeIndex];
+  const activeIsVideo = /\\.(mp4|webm|mov)(?:$|\\?)/i.test(activeMedia);
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % images.length);
@@ -42,13 +45,25 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="w-full h-full"
           >
-            <OptimizedImage 
-              src={images[activeIndex]} 
-              alt={`${alt} ${activeIndex + 1}`} 
-              priority
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
+            {activeIsVideo ? (
+              <video
+                key={activeMedia}
+                src={getGitHubAssetUrl(activeMedia)}
+                controls
+                playsInline
+                preload="metadata"
+                className="h-full w-full bg-black object-contain"
+                aria-label={`${alt} video ${activeIndex + 1}`}
+              />
+            ) : (
+              <OptimizedImage
+                src={activeMedia}
+                alt={`${alt} ${activeIndex + 1}`}
+                priority
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+            )}
           </motion.div>
         </AnimatePresence>
 
@@ -105,12 +120,11 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
                 activeIndex === idx ? "border-white ring-2 ring-black/5 scale-105 z-10" : "border-transparent opacity-50 hover:opacity-100"
               )}
             >
-              <OptimizedImage 
-                src={img} 
-                alt={`${alt} thumb ${idx + 1}`} 
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
+              {/\\.(mp4|webm|mov)(?:$|\\?)/i.test(img) ? (
+                <video src={getGitHubAssetUrl(img)} muted playsInline preload="metadata" className="h-full w-full object-cover" aria-hidden="true" />
+              ) : (
+                <OptimizedImage src={img} alt={`${alt} thumb ${idx + 1}`} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+              )}
             </button>
           ))}
         </div>
@@ -133,15 +147,19 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
             </button>
 
             <div className="relative w-full h-full flex items-center justify-center">
-              <motion.img 
-                key={activeIndex}
-                src={images[activeIndex]} 
-                alt={`${alt} full`}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="max-w-full max-h-full object-contain"
-                referrerPolicy="no-referrer"
-              />
+              {activeIsVideo ? (
+                <video key={activeMedia} src={getGitHubAssetUrl(activeMedia)} controls autoPlay playsInline className="max-w-full max-h-full object-contain" aria-label={`${alt} video`} />
+              ) : (
+                <motion.img
+                  key={activeIndex}
+                  src={getGitHubAssetUrl(activeMedia)}
+                  alt={`${alt} full`}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="max-w-full max-h-full object-contain"
+                  referrerPolicy="no-referrer"
+                />
+              )}
 
               <button 
                 onClick={handlePrev}

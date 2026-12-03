@@ -14,7 +14,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const activeMedia = images[activeIndex];
-  const activeIsVideo = /\\.(mp4|webm|mov)(?:$|\\?)/i.test(activeMedia);
+  const activeIsVideo = /\.(mp4|webm|mov)(?:$|\?)/i.test(activeMedia);
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % images.length);
@@ -120,7 +120,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
                 activeIndex === idx ? "border-white ring-2 ring-black/5 scale-105 z-10" : "border-transparent opacity-50 hover:opacity-100"
               )}
             >
-              {/\\.(mp4|webm|mov)(?:$|\\?)/i.test(img) ? (
+              {/\.(mp4|webm|mov)(?:$|\?)/i.test(img) ? (
                 <video src={getGitHubAssetUrl(img)} muted playsInline preload="metadata" className="h-full w-full object-cover" aria-hidden="true" />
               ) : (
                 <OptimizedImage src={img} alt={`${alt} thumb ${idx + 1}`} className="w-full h-full object-cover" referrerPolicy="no-referrer" />

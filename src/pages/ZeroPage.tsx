@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { useMotionValue, useScroll, useTransform } from "motion/react";
 import { useFirestoreDoc } from "../hooks/useFirestore";
 import { submitInquiry } from "../hooks/useRealtimeDB";
@@ -146,12 +147,12 @@ export default function ZeroPage() {
               <h1 id="home-title">One plot.<br />Twelve homes.</h1>
               <p className="hero-subtitle">We build up, not out: four-storey commercial hubs and twelve-unit apartment blocks on small Ugandan plots.</p>
               <div className="hero-actions">
-                <a className="survey-button" href="/property" onClick={() => void trackEvent("door_estate_click")}>
+                <Link className="survey-button" to="/property" onClick={() => void trackEvent("door_estate_click")}>
                   <span className="peg peg-estate" /> Explore developments
-                </a>
-                <a className="survey-button survey-button-outline" href="/cars" onClick={() => void trackEvent("door_motors_click")}>
+                </Link>
+                <Link className="survey-button survey-button-outline" to="/cars" onClick={() => void trackEvent("door_motors_click")}>
                   <span className="peg peg-motors" /> Browse the showroom
-                </a>
+                </Link>
               </div>
               <p className="hero-scroll-note"><span className="peg peg-estate" /> Scroll to build the plot</p>
             </div>
@@ -181,12 +182,10 @@ export default function ZeroPage() {
                 </div>
                 <button type="button" className="sheet-close" onClick={() => setShowInquiry(false)} aria-label="Close enquiry options">×</button>
               </div>
-
               <div className="enquiry-shortcuts">
                 <a href="https://wa.me/256750508658?text=Hello%20Masembe%20Group%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noreferrer" onClick={openWhatsApp}>Message us on WhatsApp</a>
                 <a href="tel:+256750508658" onClick={openPhone}>Call the sales desk</a>
               </div>
-
               {submitSuccess ? (
                 <div className="enquiry-success" role="status">
                   <span className="peg peg-estate" />

@@ -4,11 +4,14 @@ import { rtdb } from "./firebase";
 /** Best-effort interaction analytics; failures must never block the user's action. */
 export async function trackEvent(eventName: string, details: Record<string, unknown> = {}) {
   try {
-    const eventRef = push(ref(rtdb, "analytics/events"));
+    const today = new Date().toISOString().slice(0, 10);
+    const eventRef = push(ref(rtdb, "analytics/visits/" + today));
     await set(eventRef, {
-      event: eventName,
       path: window.location.pathname,
       timestamp: serverTimestamp(),
+      userAgent: navigator.userAgent,
+      referrer: document.referrer || "direct",
+      event: eventName,
       details,
     });
   } catch (error) {

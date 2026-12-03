@@ -12,13 +12,21 @@ export default function PlotExtrusion({ progress }: PlotExtrusionProps) {
   const floorFour = useTransform(progress, [0.6, 0.7], [130, 0]);
   const dimensionsOpacity = useTransform(progress, [0.14, 0.3], [0, 1]);
   const windowOpacity = useTransform(progress, [0.7, 0.9], [0.18, 1]);
+
   const floorOffsets = [floorOne, floorTwo, floorThree, floorFour];
 
   return (
-    <div className="plot-art">
-      <svg viewBox="0 0 1000 720" role="img" aria-labelledby="plot-title plot-description" className="h-full w-full overflow-visible">
+    <div className="plot-art" aria-label="Isometric survey plot rising into a four-storey building">
+      <svg
+        viewBox="0 0 1000 720"
+        role="img"
+        aria-labelledby="plot-title plot-description"
+        className="h-full w-full overflow-visible"
+      >
         <title id="plot-title">The Survey: one plot, twelve homes</title>
-        <desc id="plot-description">A measured 100 by 100 plot rises into a four-storey building with three homes on each floor.</desc>
+        <desc id="plot-description">
+          A measured 100 by 100 plot rises into a four-storey building with three homes on each floor.
+        </desc>
         <defs>
           <pattern id="survey-grid" width="34" height="34" patternUnits="userSpaceOnUse">
             <path d="M 34 0 L 0 0 0 34" fill="none" stroke="var(--color-slate)" strokeOpacity=".2" strokeWidth="1" />
@@ -29,12 +37,12 @@ export default function PlotExtrusion({ progress }: PlotExtrusionProps) {
         <polygon points="500,620 850,440 500,260 150,440" fill="url(#survey-grid)" />
         <polygon points="500,620 850,440 500,260 150,440" fill="none" stroke="var(--color-basalt)" strokeWidth="2" />
 
-        <motion.g className="plot-dimensions" style={{ opacity: dimensionsOpacity }}>
+        <g className="plot-dimensions" style={{ opacity: dimensionsOpacity }}>
           <path d="M 150 468 L 500 648 M 150 458 L 150 478 M 500 638 L 500 658" />
           <path d="M 500 648 L 850 468 M 500 638 L 500 658 M 850 458 L 850 478" />
           <text x="300" y="590" transform="rotate(27 300 590)">100 {PLOT_UNIT}</text>
           <text x="690" y="590" transform="rotate(-27 690 590)">100 {PLOT_UNIT}</text>
-        </motion.g>
+        </g>
 
         <polygon points="500,548 730,430 500,312 270,430" fill="var(--color-basalt)" opacity=".12" />
 
@@ -46,32 +54,28 @@ export default function PlotExtrusion({ progress }: PlotExtrusionProps) {
           return (
             <motion.g key={index} style={{ y: offset }}>
               <polygon
-                points={"310," + bottomLeft + " 500," + bottomCenter + " 500," + topCenter + " 310," + topLeft}
+                points={\`310,\${bottomLeft} 500,\${bottomCenter} 500,\${topCenter} 310,\${topLeft}\`}
                 fill={index % 2 === 0 ? "#69736B" : "#778178"}
                 stroke="var(--color-basalt)"
                 strokeWidth="2"
               />
               <polygon
-                points={"500," + bottomCenter + " 690," + bottomLeft + " 690," + topLeft + " 500," + topCenter}
+                points={\`500,\${bottomCenter} 690,\${bottomLeft} 690,\${topLeft} 500,\${topCenter}\`}
                 fill={index % 2 === 0 ? "#465149" : "#525E55"}
                 stroke="var(--color-basalt)"
                 strokeWidth="2"
               />
-              <motion.g style={{ opacity: windowOpacity }}>
-                {[0, 1, 2].map((column) => {
-                  const x = 525 + column * 49;
-                  const y = 455 - index * 45 - column * 24;
-                  return (
-                    <polygon
-                      key={column}
-                      points={x + "," + y + " " + (x + 25) + "," + (y - 13) + " " + (x + 25) + "," + (y - 35) + " " + x + "," + (y - 22)}
-                      fill="var(--color-survey)"
-                      stroke="var(--color-basalt)"
-                      strokeWidth="1"
-                    />
-                  );
-                })}
-              </motion.g>
+              <g style={{ opacity: windowOpacity }}>
+                {[0, 1, 2].map((column) => (
+                  <polygon
+                    key={column}
+                    points={\`\${525 + column * 49},\${455 - index * 45 - column * 24} \${550 + column * 49},\${442 - index * 45 - column * 24} \${550 + column * 49},\${420 - index * 45 - column * 24} \${525 + column * 49},\${433 - index * 45 - column * 24}\`}
+                    fill="var(--color-survey)"
+                    stroke="var(--color-basalt)"
+                    strokeWidth="1"
+                  />
+                ))}
+              </g>
             </motion.g>
           );
         })}

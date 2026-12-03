@@ -1,24 +1,18 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { useMotionValue, useScroll, useTransform } from "motion/react";
-import { useFirestoreDoc } from "../hooks/useFirestore";
-import { submitInquiry } from "../hooks/useRealtimeDB";
 import { trackEvent } from "../lib/trackEvent";
 import SEO from "../components/SEO";
 import PlotExtrusion from "../components/home/PlotExtrusion";
 import { EstateChapter, MotorsChapter, ClosingStatement } from "../components/home/HomeChapters";
 
-interface HomepageContent {
-  heroTitle?: string;
-  heroSubtitle?: string;
-  autoSections?: Array<{ title: string; desc: string; accent?: string }>;
-}
+const HomeCMSProbe = lazy(() => import("../components/home/HomeCMSProbe"));
 
 export default function ZeroPage() {
-  const { data: cmsContent } = useFirestoreDoc<HomepageContent>("content", "homepage");
   const heroTrack = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const [staticMotion, setStaticMotion] = useState(false);
+  const [loadCmsProbe, setLoadCmsProbe] = useState(false);
   const [showInquiry, setShowInquiry] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
@@ -41,6 +35,11 @@ export default function ZeroPage() {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setStaticMotion(reducedMotion || Boolean(connection?.saveData));
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLoadCmsProbe(true), 2400);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -101,6 +100,7 @@ export default function ZeroPage() {
     setIsSubmitting(true);
     const [firstName, ...lastParts] = form.name.trim().split(/\s+/);
     try {
+      const { submitInquiry } = await import("../hooks/useRealtimeDB");
       await submitInquiry({
         firstName: firstName || "Unknown",
         lastName: lastParts.join(" ") || "Unknown",
@@ -139,7 +139,7 @@ export default function ZeroPage() {
         description="Masembe Group brings together real estate development and Grid Motors. Explore developments and the showroom in Kampala, Uganda."
         canonical="/"
       />
-      <main className="survey-home" data-cms-state={cmsContent ? "loaded" : "fallback"}>
+      <main className="survey-home">
         <div className={staticMotion ? "hero-track hero-track-static" : "hero-track"} ref={heroTrack}>
           <section className="survey-hero" aria-labelledby="home-title">
             <div className="hero-copy">
@@ -165,6 +165,8 @@ export default function ZeroPage() {
         <EstateChapter />
         <MotorsChapter />
         <ClosingStatement onEnquire={openInquiry} />
+
+        {loadCmsProbe && <Suspense fallback={null}><HomeCMSProbe /></Suspense>}
 
         <button type="button" className="enquiry-peg" aria-label="Open enquiry options" aria-haspopup="dialog" aria-expanded={showInquiry} onClick={openInquiry}>
           <span className="peg peg-estate" />

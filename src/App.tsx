@@ -1,9 +1,10 @@
-import React, { lazy, Suspense, useEffect, useRef } from "react";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import Lenis from "lenis";
 
 import ZeroPage from "./pages/ZeroPage";
+const TrackingBridge = lazy(() => import("./components/TrackingBridge"));
 const CarLandingPage = lazy(() => import("./pages/cars/CarLandingPage"));
 const PropertyLandingPage = lazy(() => import("./pages/property/PropertyLandingPage"));
 const ShowroomPage = lazy(() => import("./pages/cars/ShowroomPage"));
@@ -26,7 +27,6 @@ import GlobalHeader from "./components/GlobalHeader";
 import WhatsAppCTA from "./components/WhatsAppCTA";
 import Footer from "./components/Footer";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { useTracking } from "./hooks/useTracking";
 
 function ScrollToTop({ lenisRef }: { lenisRef: React.MutableRefObject<Lenis | null> }) {
   const { pathname } = useLocation();
@@ -84,7 +84,12 @@ function PageTransition({ children }: { children: React.ReactNode }) {
 function AppContent() {
   const location = useLocation();
   const lenisRef = useRef<Lenis | null>(null);
-  useTracking();
+  const [trackingEnabled, setTrackingEnabled] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setTrackingEnabled(true), 1800);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const path = location.pathname;
@@ -125,6 +130,7 @@ function AppContent() {
 
   return (
     <ErrorBoundary>
+      {trackingEnabled && <Suspense fallback={null}><TrackingBridge /></Suspense>}
       <ScrollToTop lenisRef={lenisRef} />
       <GlobalHeader />
       <div className="min-h-screen flex flex-col">

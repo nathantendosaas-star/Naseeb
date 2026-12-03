@@ -1,14 +1,15 @@
-import { push, ref, serverTimestamp, set } from "firebase/database";
-import { rtdb } from "./firebase";
-
-/** Best-effort interaction analytics; failures must never block the user's action. */
+/** Best-effort interaction analytics; Firebase is loaded only after an interaction. */
 export async function trackEvent(eventName: string, details: Record<string, unknown> = {}) {
   try {
+    const [database, firebase] = await Promise.all([
+      import("firebase/database"),
+      import("./firebase"),
+    ]);
     const today = new Date().toISOString().slice(0, 10);
-    const eventRef = push(ref(rtdb, "analytics/visits/" + today));
-    await set(eventRef, {
+    const eventRef = database.push(database.ref(firebase.rtdb, "analytics/visits/" + today));
+    await database.set(eventRef, {
       path: window.location.pathname,
-      timestamp: serverTimestamp(),
+      timestamp: database.serverTimestamp(),
       userAgent: navigator.userAgent,
       referrer: document.referrer || "direct",
       event: eventName,

@@ -353,3 +353,9 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
   .motors-process-steps { grid-template-columns: 1fr; gap: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .motors-car-image img { transition: none; } }
+
+.site-header-clear.site-header-home { color: var(--color-chalk); }
+.site-header-clear.site-header-home .site-wordmark,
+.site-header-clear.site-header-home .site-nav-link { color: var(--color-chalk); }
+.site-header-clear.site-header-home .header-enquire { background: var(--color-chalk); color: var(--color-basalt); }
+.site-header-clear.site-header-home .mobile-menu-toggle { color: var(--color-chalk); border-color: rgb(236 238 232 / 65%); }

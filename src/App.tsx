@@ -27,6 +27,7 @@ import GlobalHeader from "./components/GlobalHeader";
 import WhatsAppCTA from "./components/WhatsAppCTA";
 import Footer from "./components/Footer";
 import ErrorBoundary from "./components/ErrorBoundary";
+import BrandTransition from "./components/BrandTransition";
 
 function ScrollToTop({ lenisRef }: { lenisRef: React.MutableRefObject<Lenis | null> }) {
   const { pathname } = useLocation();
@@ -132,6 +133,7 @@ function AppContent() {
     <ErrorBoundary>
       {trackingEnabled && <Suspense fallback={null}><TrackingBridge /></Suspense>}
       <ScrollToTop lenisRef={lenisRef} />
+      <BrandTransition />
       <GlobalHeader />
       <div className="min-h-screen flex flex-col">
         <main className="flex-grow flex flex-col"><AnimatedRoutes /></main>

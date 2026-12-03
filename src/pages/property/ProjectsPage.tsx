@@ -163,7 +163,7 @@ export default function ProjectsPage() {
         </div>
 
         <div className="space-y-12">
-          {displayProjects.map((item, index) => (
+          {displayProjects.map((item) => (
             <ProjectCard
               key={item.project.id}
               project={item.project}

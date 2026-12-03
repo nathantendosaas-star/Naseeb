@@ -27,17 +27,17 @@ export default function GlobalHeader() {
   useEffect(() => setMenuOpen(false), [location.pathname]);
 
   return (
-    <header className={"site-header " + (scrolled || !isHome ? "site-header-solid" : "site-header-clear")}>
+    <header className={\`site-header \${scrolled || !isHome ? "site-header-solid" : "site-header-clear"}\`}>
       <Link to="/" className="site-wordmark" aria-label="Masembe Group home">Masembe<span>.</span></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         {links.map((link) => (
           <Link
             key={link.to}
             to={link.to}
-            className={"site-nav-link " + (activeVertical === link.vertical && link.vertical !== "group" ? "is-active" : "")}
+            className={\`site-nav-link \${activeVertical === link.vertical && link.vertical !== "group" ? "is-active" : ""}\`}
           >
             {link.label}
-            {activeVertical === link.vertical && link.vertical !== "group" && <span className={"nav-peg nav-peg-" + link.vertical} />}
+            {activeVertical === link.vertical && link.vertical !== "group" && <span className={\`nav-peg nav-peg-\${link.vertical}\`} />}
           </Link>
         ))}
       </nav>

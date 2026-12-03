@@ -29,12 +29,12 @@ export default function PlotExtrusion({ progress }: PlotExtrusionProps) {
         <polygon points="500,620 850,440 500,260 150,440" fill="url(#survey-grid)" />
         <polygon points="500,620 850,440 500,260 150,440" fill="none" stroke="var(--color-basalt)" strokeWidth="2" />
 
-        <g className="plot-dimensions" style={{ opacity: dimensionsOpacity }}>
+        <motion.g className="plot-dimensions" style={{ opacity: dimensionsOpacity }}>
           <path d="M 150 468 L 500 648 M 150 458 L 150 478 M 500 638 L 500 658" />
           <path d="M 500 648 L 850 468 M 500 638 L 500 658 M 850 458 L 850 478" />
           <text x="300" y="590" transform="rotate(27 300 590)">100 {PLOT_UNIT}</text>
           <text x="690" y="590" transform="rotate(-27 690 590)">100 {PLOT_UNIT}</text>
-        </g>
+        </motion.g>
 
         <polygon points="500,548 730,430 500,312 270,430" fill="var(--color-basalt)" opacity=".12" />
 
@@ -57,7 +57,7 @@ export default function PlotExtrusion({ progress }: PlotExtrusionProps) {
                 stroke="var(--color-basalt)"
                 strokeWidth="2"
               />
-              <g style={{ opacity: windowOpacity }}>
+              <motion.g style={{ opacity: windowOpacity }}>
                 {[0, 1, 2].map((column) => {
                   const x = 525 + column * 49;
                   const y = 455 - index * 45 - column * 24;
@@ -71,7 +71,7 @@ export default function PlotExtrusion({ progress }: PlotExtrusionProps) {
                     />
                   );
                 })}
-              </g>
+              </motion.g>
             </motion.g>
           );
         })}

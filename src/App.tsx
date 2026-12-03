@@ -91,6 +91,11 @@ function AppContent() {
       : path.startsWith("/cars")
         ? "motors"
         : "group";
+    document.body.className = path === "/"
+      ? ""
+      : path.startsWith("/cars")
+        ? "theme-auto"
+        : "theme-re";
   }, [location.pathname]);
 
   useEffect(() => {

@@ -22,9 +22,9 @@ const SEO = ({
   const siteTitle = "Masembe Group";
   const defaultDescription = "Masembe Group brings together real estate development and Grid Motors in Kampala, Uganda.";
   const siteUrl = "https://masembe.vercel.app";
-  const fullTitle = title ? title + " | " + siteTitle : siteTitle;
+  const fullTitle = title ? \`\${title} | \${siteTitle}\` : siteTitle;
   const metaDescription = description || defaultDescription;
-  const pageUrl = canonical ? siteUrl + canonical : siteUrl;
+  const pageUrl = canonical ? \`\${siteUrl}\${canonical}\` : siteUrl;
 
   return (
     <Helmet>

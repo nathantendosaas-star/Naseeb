@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useMotionValue, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useFirestoreDoc } from "../hooks/useFirestore";
 import { submitInquiry } from "../hooks/useRealtimeDB";
 import { trackEvent } from "../lib/trackEvent";
@@ -17,7 +17,6 @@ export default function ZeroPage() {
   const { data: cmsContent } = useFirestoreDoc<HomepageContent>("content", "homepage");
   const heroTrack = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const [staticMotion, setStaticMotion] = useState(false);
   const [showInquiry, setShowInquiry] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
@@ -34,13 +33,6 @@ export default function ZeroPage() {
     offset: ["start start", "end end"],
   });
   const heroProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const finishedProgress = useMotionValue(1);
-
-  useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setStaticMotion(reducedMotion || Boolean(connection?.saveData));
-  }, []);
 
   useEffect(() => {
     if (!showInquiry) return;
@@ -92,13 +84,13 @@ export default function ZeroPage() {
       return;
     }
     if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.message.trim()) return;
-    if (!/^[+\d\s\-().]{7,20}$/.test(form.phone.trim())) {
+    if (!/^[+\\d\\s\\-().]{7,20}$/.test(form.phone.trim())) {
       window.alert("Please enter a valid phone number.");
       return;
     }
 
     setIsSubmitting(true);
-    const [firstName, ...lastParts] = form.name.trim().split(/\s+/);
+    const [firstName, ...lastParts] = form.name.trim().split(/\\s+/);
     try {
       await submitInquiry({
         firstName: firstName || "Unknown",
@@ -124,6 +116,10 @@ export default function ZeroPage() {
     }
   };
 
+  const onDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") setShowInquiry(false);
+  };
+
   const openWhatsApp = () => {
     void trackEvent("whatsapp_click", { source: "home_enquiry_sheet" });
   };
@@ -140,7 +136,7 @@ export default function ZeroPage() {
         canonical="/"
       />
       <main className="survey-home" data-cms-state={cmsContent ? "loaded" : "fallback"}>
-        <div className={staticMotion ? "hero-track hero-track-static" : "hero-track"} ref={heroTrack}>
+        <div className="hero-track" ref={heroTrack}>
           <section className="survey-hero" aria-labelledby="home-title">
             <div className="hero-copy">
               <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group of Companies</p>
@@ -149,17 +145,21 @@ export default function ZeroPage() {
                 We build up, not out: four-storey commercial hubs and twelve-unit apartment blocks on small Ugandan plots.
               </p>
               <div className="hero-actions">
-                <a className="survey-button" href="/property" onClick={() => void trackEvent("door_estate_click")}>
-                  <span className="peg peg-estate" /> Explore developments
-                </a>
-                <a className="survey-button survey-button-outline" href="/cars" onClick={() => void trackEvent("door_motors_click")}>
-                  <span className="peg peg-motors" /> Browse the showroom
-                </a>
+                <a
+                  className="survey-button"
+                  href="/property"
+                  onClick={() => void trackEvent("door_estate_click")}
+                ><span className="peg peg-estate" /> Explore developments</a>
+                <a
+                  className="survey-button survey-button-outline"
+                  href="/cars"
+                  onClick={() => void trackEvent("door_motors_click")}
+                ><span className="peg peg-motors" /> Browse the showroom</a>
               </div>
               <p className="hero-scroll-note"><span className="peg peg-estate" /> Scroll to build the plot</p>
             </div>
             <div className="hero-visual">
-              <PlotExtrusion progress={staticMotion ? finishedProgress : heroProgress} />
+              <PlotExtrusion progress={heroProgress} />
             </div>
           </section>
         </div>
@@ -183,7 +183,14 @@ export default function ZeroPage() {
           <div className="enquiry-backdrop" onMouseDown={(event) => {
             if (event.target === event.currentTarget) setShowInquiry(false);
           }}>
-            <section ref={dialogRef} className="enquiry-sheet" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
+            <section
+              ref={dialogRef}
+              className="enquiry-sheet"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="enquiry-title"
+              onKeyDown={onDialogKeyDown}
+            >
               <div className="enquiry-sheet-head">
                 <div>
                   <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group</p>
@@ -206,7 +213,14 @@ export default function ZeroPage() {
                 </div>
               ) : (
                 <form className="enquiry-form" onSubmit={handleSubmit}>
-                  <input type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" className="honeypot" />
+                  <input
+                    type="text"
+                    name="website"
+                    autoComplete="off"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="honeypot"
+                  />
                   <label>Name<input required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} autoComplete="name" /></label>
                   <label>Email<input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} autoComplete="email" /></label>
                   <label>Phone<input required type="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} autoComplete="tel" /></label>

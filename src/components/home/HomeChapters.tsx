@@ -71,13 +71,17 @@ export function MotorsChapter() {
         {featuredCars.length > 0 ? (
           <div className="starting-grid">
             {featuredCars.map((car, index) => (
-              <Link className={\`starting-grid-card starting-grid-card-\${index + 1}\`} to={\`/cars/inventory/\${car.id}\`} key={car.id}>
+              <Link
+                className={"starting-grid-card starting-grid-card-" + (index + 1)}
+                to={"/cars/inventory/" + car.id}
+                key={car.id}
+              >
                 <span className="car-slot">
-                  <img src={car.image} alt={\`\${car.year} \${car.make} \${car.model}\`} loading="lazy" decoding="async" width="900" height="1125" />
+                  <img src={car.image} alt={car.year + " " + car.make + " " + car.model} loading="lazy" decoding="async" width="900" height="1125" />
                 </span>
                 <span className="car-card-copy">
                   <strong>{car.year} {car.make} {car.model}</strong>
-                  <span>{car.specs?.engine || (car.specs?.hp ? \`\${car.specs.hp} hp\` : \`\${car.hp} hp\`)}</span>
+                  <span>{car.specs?.engine || (car.specs?.hp ? car.specs.hp + " hp" : car.hp + " hp")}</span>
                 </span>
               </Link>
             ))}
@@ -102,7 +106,13 @@ export function ClosingStatement({ onEnquire }: { onEnquire: () => void }) {
       <div className="closing-inner">
         <h2>Innovating urban density. Sustainable growth.</h2>
         <div className="closing-actions">
-          <a className="survey-button survey-button-light" href="https://wa.me/256750508658?text=Hello%20Masembe%20Group%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noreferrer" onClick={() => void trackEvent("whatsapp_click", { source: "closing_statement" })}>
+          <a
+            className="survey-button survey-button-light"
+            href="https://wa.me/256750508658?text=Hello%20Masembe%20Group%2C%20I%27d%20like%20to%20make%20an%20enquiry."
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => void trackEvent("whatsapp_click", { source: "closing_statement" })}
+          >
             <span className="peg peg-estate" /> Message us on WhatsApp
           </a>
           <button className="survey-button survey-button-outline-light" onClick={onEnquire}>Send an enquiry</button>

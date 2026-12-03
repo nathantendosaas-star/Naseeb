@@ -1,223 +1,102 @@
-import { useParams } from 'react-router-dom';
-import { properties as staticProperties } from '@/data/properties';
-import type { Property } from '@/data/properties';
-import { motion, useScroll, useTransform } from 'motion/react';
-import { useRef, useState } from 'react';
-import { submitInquiry } from '@/hooks/useRealtimeDB';
-import { useFirestoreDoc } from '@/hooks/useFirestore';
-import SEO from '@/components/SEO';
-import MediaGallery from '@/components/MediaGallery';
-import { toast } from 'react-hot-toast';
+import { useState, type FormEvent } from "react";
+import { Link, useParams } from "react-router-dom";
+import { properties as staticProperties } from "../../data/properties";
+import type { Property } from "../../data/properties";
+import { useFirestoreDoc } from "../../hooks/useFirestore";
+import { submitInquiry } from "../../hooks/useRealtimeDB";
+import SEO from "../../components/SEO";
+import MediaGallery from "../../components/MediaGallery";
+import { toast } from "react-hot-toast";
+import { trackEvent } from "../../lib/trackEvent";
 
-export default function PropertyDetailPage() {
-  const { id } = useParams();
-  const { data: firestoreProperty, isLoading: loading } = useFirestoreDoc<Property>('properties', id || '');
+type PreferredContact = "whatsapp" | "phone" | "email";
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-re-bg text-re-text pt-24 flex items-center justify-center">
-        <div className="animate-pulse flex flex-col items-center gap-8 w-full max-w-4xl px-6">
-          <div className="w-full h-[40vh] bg-white/10 rounded-2xl" />
-          <div className="w-3/4 h-8 bg-white/10 rounded" />
-          <div className="w-1/2 h-6 bg-white/10 rounded" />
-        </div>
-      </div>
-    );
-  }
-
-  const property = firestoreProperty || staticProperties.find(p => p.id === id) || staticProperties[0];
+function PropertyDetailContent({ property }: { property: Property }) {
+  const [preferredContact, setPreferredContact] = useState<PreferredContact>("whatsapp");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"]
-  });
+  const whatsappMessage = encodeURIComponent(`Hello Masembe Real Estate, I would like to enquire about ${property.name}.`);
+  const gallery = property.gallery?.length ? property.gallery : [property.image];
 
-  const yImage = useTransform(scrollYProgress, [0, 1], [0, 100]);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-
-    const honeypot = (form.elements.namedItem('website') as HTMLInputElement)?.value;
-    if (honeypot) {
-      // Bot filled in the hidden field — silently reject
-      setSubmitSuccess(true);
-      return;
-    }
-
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if ((form.elements.namedItem("website") as HTMLInputElement | null)?.value) return;
+    const data = new FormData(form);
+    const fullName = String(data.get("fullName") || "").trim();
+    const [firstName, ...lastName] = fullName.split(/\s+/);
     setIsSubmitting(true);
-    
-    const formData = new FormData(form);
-    const fullName = formData.get('fullName') as string;
-    const nameParts = fullName.trim().split(' ');
-    const firstName = nameParts[0];
-    const lastName = nameParts.slice(1).join(' ');
-
-    const data = {
-      firstName,
-      lastName,
-      email: formData.get('email') as string,
-      phone: formData.get('phone') as string,
-      message: formData.get('message') as string,
-      itemType: 'property',
-      itemId: property.id,
-      itemName: property.name,
-      createdAt: new Date().toISOString(),
-      status: 'new'
-    };
-
     try {
-      await submitInquiry(data);
+      await submitInquiry({
+        firstName: firstName || "Unknown",
+        lastName: lastName.join(" ") || "Unknown",
+        email: String(data.get("email") || ""),
+        phone: String(data.get("phone") || ""),
+        message: String(data.get("message") || ""),
+        preferredContact,
+        itemType: "property",
+        itemId: property.id,
+        itemName: property.name,
+        createdAt: new Date().toISOString(),
+        status: "new",
+      });
+      void trackEvent("enquiry_submit", { itemType: "property", itemId: property.id, preferredContact });
       setSubmitSuccess(true);
-
       form.reset();
     } catch (error) {
-      console.error("Error submitting inquiry:", error);
-      toast.error(error instanceof Error ? error.message : "There was an error submitting your inquiry. Please try again.");
+      toast.error(error instanceof Error ? error.message : "There was an error submitting your enquiry.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-re-bg text-re-text pt-24">
-      <SEO 
-        title={`${property.name} | Masembe Real Estate`}
-        description={`${property.name} in ${property.location}. A masterpiece of modern architecture by Masembe Group.`}
-        canonical={`/property/portfolio/${property.id}`}
-        ogImage={property.image}
-      />
-      {/* Hero Pratap */}
-      <div ref={heroRef} className="h-[60vh] relative flex items-center justify-center overflow-hidden">
-        <motion.img
-          src={property.image}
-          alt={property.name}
-          initial={{ x: 300, opacity: 0, scale: 0.9 }}
-          animate={{ x: 0, opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          style={{ y: yImage }}
-          className="relative z-10 w-full max-w-4xl object-contain drop-shadow-2xl"
-          referrerPolicy="no-referrer"
-        />
-      </div>
-
-      {/* Below-the-fold Content */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-white/10 pb-8">
-          <div>
-            <p className="text-re-accent font-bold tracking-widest uppercase mb-2">{property.location}</p>
-            <h1 className="text-4xl md:text-6xl font-black uppercase">{property.name}</h1>
-          </div>
-          <div className="text-right mt-6 md:mt-0">
-            <p className="text-sm font-bold tracking-widest text-re-gray uppercase">Investment</p>
-            <p className="text-3xl md:text-5xl font-mono font-bold text-white">{property.price}</p>
-          </div>
+    <main className="property-detail-page">
+      <SEO title={`${property.name} | Masembe Real Estate`} description={`Explore ${property.name} in ${property.location} with Masembe Real Estate.`} canonical={`/property/detail/${property.id}`} ogImage={property.image} />
+      <section className="property-detail-heading">
+        <Link to="/property/projects" className="detail-back-link">Back to projects</Link>
+        <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> Masembe Real Estate · {property.type}</p>
+        <div className="property-detail-title-row"><h1>{property.name}</h1><p>{property.location}</p></div>
+      </section>
+      <section className="property-detail-content">
+        <div className="property-detail-gallery"><MediaGallery images={gallery} alt={property.name} /></div>
+        <aside className="property-detail-specs">
+          <p className="vertical-eyebrow">Project information</p>
+          <dl>
+            <div><dt>Category</dt><dd>{property.type}</dd></div>
+            <div><dt>Location</dt><dd>{property.location}</dd></div>
+            <div><dt>Area</dt><dd>{property.area}</dd></div>
+            <div><dt>Status</dt><dd>{property.completionDate}</dd></div>
+            {property.bedrooms > 0 && <div><dt>Bedrooms</dt><dd>{property.bedrooms}</dd></div>}
+          </dl>
+          <a className="vertical-button vertical-button-dark" href={`https://wa.me/256750508658?text=${whatsappMessage}`} target="_blank" rel="noreferrer" onClick={() => void trackEvent("whatsapp_click", { source: "property_detail", itemId: property.id })}>Ask about this project</a>
+          <p className="property-detail-disclaimer">Availability, specifications and project details are confirmed by the Masembe Real Estate team.</p>
+        </aside>
+      </section>
+      <section className="property-detail-enquiry">
+        <div><p className="vertical-eyebrow">Direct enquiry</p><h2>Would you like more information?</h2><p>Send a message about this project and the team will follow up.</p></div>
+        <div className="car-detail-form-panel">
+          {submitSuccess ? <div className="contact-success" role="status"><h3>Enquiry received.</h3><p>The Masembe Real Estate team will be in touch.</p><button type="button" onClick={() => setSubmitSuccess(false)}>Send another enquiry</button></div> : (
+            <form className="contact-form" onSubmit={handleSubmit}>
+              <input className="contact-honeypot" type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" />
+              <label>Full name<input name="fullName" required autoComplete="name" /></label>
+              <div className="contact-form-row"><label>Email<input type="email" name="email" required autoComplete="email" /></label><label>Phone<input type="tel" name="phone" required autoComplete="tel" /></label></div>
+              <fieldset><legend>Preferred contact</legend>{(["whatsapp", "phone", "email"] as PreferredContact[]).map((method) => <label key={method}><input type="radio" name="preferredContact" checked={preferredContact === method} onChange={() => setPreferredContact(method)} />{method}</label>)}</fieldset>
+              <label>Message<textarea name="message" rows={4} required defaultValue={`I would like more information about ${property.name}.`} /></label>
+              <button type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Send enquiry"}</button>
+            </form>
+          )}
         </div>
-
-        <div className="grid md:grid-cols-3 gap-12">
-          {/* Left Col: Details */}
-          <div className="md:col-span-2">
-            <div className="mb-16">
-              <MediaGallery 
-                images={property.gallery?.length > 0 ? property.gallery : [property.image]} 
-                alt={property.name}
-              />
-            </div>
-            
-            <h2 className="text-2xl font-bold uppercase tracking-widest mb-6">Overview</h2>
-            <p className="text-gray-400 leading-relaxed mb-12 text-lg">
-              A masterpiece of modern architecture located in the prestigious {property.location}. 
-              This {property.type.toLowerCase()} offers unparalleled luxury, breathtaking views, and world-class amenities.
-            </p>
-
-            <h2 className="text-2xl font-bold uppercase tracking-widest mb-6">Floor Plan Viewer</h2>
-            <div className="bg-white/5 border border-white/10 rounded-sm p-8 flex items-center justify-center h-[400px]">
-              <p className="text-gray-500 uppercase tracking-widest">Interactive Floor Plan Coming Soon</p>
-            </div>
-          </div>
-
-          {/* Right Col: ROI Snapshot */}
-          <div>
-            <div className="bg-re-accent/10 border border-re-accent/30 rounded-sm p-8">
-              <h2 className="text-xl font-bold uppercase tracking-widest mb-8 text-re-accent">ROI Snapshot</h2>
-              
-              <div className="space-y-6">
-                <div>
-                  <p className="text-xs text-re-gray uppercase tracking-widest mb-1">Projected Yield</p>
-                  <p className="font-mono text-2xl font-bold text-white">8.5% - 12%</p>
-                </div>
-                <div>
-                  <p className="text-xs text-re-gray uppercase tracking-widest mb-1">Capital Appreciation</p>
-                  <p className="font-mono text-2xl font-bold text-white">~15% p.a.</p>
-                </div>
-                <div>
-                  <p className="text-xs text-re-gray uppercase tracking-widest mb-1">Occupancy Rate</p>
-                  <p className="font-mono text-2xl font-bold text-white">92%</p>
-                </div>
-                <div className="pt-6 border-t border-re-accent/20">
-                  <button className="w-full py-4 bg-re-accent text-black font-bold uppercase tracking-widest hover:bg-white transition-colors">
-                    Request Brochure
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Inquiry Form */}
-            <div className="mt-12 bg-white/5 border border-white/10 rounded-sm p-8">
-              <h2 className="text-xl font-bold uppercase tracking-widest mb-8 text-white">Inquire Now</h2>
-              {submitSuccess ? (
-                <div className="bg-green-900/30 text-green-400 p-6 rounded-lg border border-green-800/50">
-                  <h4 className="font-bold text-lg mb-2">Inquiry Sent Successfully!</h4>
-                  <p>Thank you for your interest. A member of our team will contact you shortly.</p>
-                  <button 
-                    onClick={() => setSubmitSuccess(false)}
-                    className="mt-4 text-sm font-bold uppercase tracking-widest text-re-accent hover:text-white transition-colors"
-                  >
-                    Send another inquiry
-                  </button>
-                </div>
-              ) : (
-                <form className="space-y-6" onSubmit={handleSubmit}>
-                  {/* Honeypot — hidden from real users, bots fill it in */}
-                  <input
-                    type="text"
-                    name="website"
-                    autoComplete="off"
-                    tabIndex={-1}
-                    style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0 }}
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <label className="block text-xs font-bold tracking-widest uppercase mb-2 text-re-gray">Full Name</label>
-                    <input type="text" name="fullName" required className="w-full bg-transparent border-b border-white/20 pb-2 focus:outline-none focus:border-re-accent transition-colors text-white" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold tracking-widest uppercase mb-2 text-re-gray">Email Address</label>
-                    <input type="email" name="email" required className="w-full bg-transparent border-b border-white/20 pb-2 focus:outline-none focus:border-re-accent transition-colors text-white" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold tracking-widest uppercase mb-2 text-re-gray">Phone Number</label>
-                    <input type="tel" name="phone" className="w-full bg-transparent border-b border-white/20 pb-2 focus:outline-none focus:border-re-accent transition-colors text-white" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold tracking-widest uppercase mb-2 text-re-gray">Message</label>
-                    <textarea name="message" rows={3} defaultValue={`I am interested in ${property.name}. Please contact me with more information.`} className="w-full bg-transparent border-b border-white/20 pb-2 focus:outline-none focus:border-re-accent transition-colors resize-none text-white"></textarea>
-                  </div>
-                  <button 
-                    type="submit" 
-                    disabled={isSubmitting}
-                    className="w-full py-4 bg-transparent border border-re-accent text-re-accent font-bold uppercase tracking-widest hover:bg-re-accent hover:text-black transition-colors disabled:opacity-50"
-                  >
-                    {isSubmitting ? 'Submitting...' : 'Submit Inquiry'}
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
+}
+
+export default function PropertyDetailPage() {
+  const { id } = useParams();
+  const { data: firestoreProperty, isLoading } = useFirestoreDoc<Property>("properties", id || "");
+  const property = firestoreProperty || staticProperties.find((item) => item.id === id);
+  if (!property && isLoading) return <main className="property-detail-loading">Loading project details…</main>;
+  if (!property) return <main className="property-detail-loading"><h1>Project not found</h1><Link to="/property/projects">Back to projects</Link></main>;
+  return <PropertyDetailContent property={property} />;
 }

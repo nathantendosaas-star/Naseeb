@@ -1,96 +1,87 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
+import Lenis from "lenis";
 
-import React, { useEffect, useState, useRef } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
-import Lenis from 'lenis';
+import ZeroPage from "./pages/ZeroPage";
+const TrackingBridge = lazy(() => import("./components/TrackingBridge"));
+const CarLandingPage = lazy(() => import("./pages/cars/CarLandingPage"));
+const PropertyLandingPage = lazy(() => import("./pages/property/PropertyLandingPage"));
+const ShowroomPage = lazy(() => import("./pages/cars/ShowroomPage"));
+const InventoryPage = lazy(() => import("./pages/cars/InventoryPage"));
+const CarDetailPage = lazy(() => import("./pages/cars/CarDetailPage"));
+const WorkshopPage = lazy(() => import("./pages/cars/WorkshopPage"));
+const ImportPage = lazy(() => import("./pages/cars/ImportPage"));
+const ProjectsPage = lazy(() => import("./pages/property/ProjectsPage"));
+const PropertyDetailPage = lazy(() => import("./pages/property/PropertyDetailPage"));
+const LuxuryResidentialPage = lazy(() => import("./pages/property/LuxuryResidentialPage"));
+const OngoingDevelopmentsPage = lazy(() => import("./pages/property/OngoingDevelopmentsPage"));
+const CommercialPlazaPage = lazy(() => import("./pages/property/CommercialPlazaPage"));
+const FutureConceptsPage = lazy(() => import("./pages/property/FutureConceptsPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const AdminPage = lazy(() => import("./pages/AdminPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
-// Scroll to Top behavior for React Router + Lenis
+import GlobalHeader from "./components/GlobalHeader";
+import WhatsAppCTA from "./components/WhatsAppCTA";
+import Footer from "./components/Footer";
+import ErrorBoundary from "./components/ErrorBoundary";
+import BrandTransition from "./components/BrandTransition";
+
 function ScrollToTop({ lenisRef }: { lenisRef: React.MutableRefObject<Lenis | null> }) {
   const { pathname } = useLocation();
-
   useEffect(() => {
-    // Reset browser scroll
     window.scrollTo(0, 0);
-    
-    // Reset Lenis scroll if instance exists
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    }
+    lenisRef.current?.scrollTo(0, { immediate: true });
   }, [pathname, lenisRef]);
-
   return null;
 }
 
-import ZeroPage from './pages/ZeroPage';
-import CarLandingPage from './pages/cars/CarLandingPage';
-import PropertyLandingPage from './pages/property/PropertyLandingPage';
-import ShowroomPage from './pages/cars/ShowroomPage';
-
-import InventoryPage from './pages/cars/InventoryPage';
-import CarDetailPage from './pages/cars/CarDetailPage';
-import WorkshopPage from './pages/cars/WorkshopPage';
-import ImportPage from './pages/cars/ImportPage';
-import ProjectsPage from './pages/property/ProjectsPage';
-import PropertyDetailPage from './pages/property/PropertyDetailPage';
-import LuxuryResidentialPage from './pages/property/LuxuryResidentialPage';
-import OngoingDevelopmentsPage from './pages/property/OngoingDevelopmentsPage';
-import CommercialPlazaPage from './pages/property/CommercialPlazaPage';
-import FutureConceptsPage from './pages/property/FutureConceptsPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import AdminPage from './pages/AdminPage';
-import NotFoundPage from './pages/NotFoundPage';
-
-import GlobalHeader from './components/GlobalHeader';
-import WhatsAppCTA from './components/WhatsAppCTA';
-import Footer from './components/Footer';
-import LoadingScreen from './components/LoadingScreen';
-import ErrorBoundary from './components/ErrorBoundary';
-
 function AnimatedRoutes() {
   const location = useLocation();
-  
   return (
-    <AnimatePresence mode="wait">
-      {/* @ts-ignore */}
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<PageTransition><ZeroPage /></PageTransition>} />
-        <Route path="/cars" element={<PageTransition><CarLandingPage /></PageTransition>} />
-        <Route path="/cars/showroom" element={<PageTransition><ShowroomPage /></PageTransition>} />
-        <Route path="/cars/inventory" element={<PageTransition><InventoryPage /></PageTransition>} />
-        <Route path="/cars/inventory/:id" element={<PageTransition><CarDetailPage /></PageTransition>} />
-        <Route path="/cars/workshop" element={<PageTransition><WorkshopPage /></PageTransition>} />
-        <Route path="/cars/import" element={<PageTransition><ImportPage /></PageTransition>} />
-        <Route path="/property" element={<PageTransition><PropertyLandingPage /></PageTransition>} />
-        <Route path="/property/projects" element={<PageTransition><ProjectsPage /></PageTransition>} />
-        <Route path="/property/luxury" element={<PageTransition><LuxuryResidentialPage /></PageTransition>} />
-        <Route path="/property/ongoing" element={<PageTransition><OngoingDevelopmentsPage /></PageTransition>} />
-        <Route path="/property/commercial" element={<PageTransition><CommercialPlazaPage /></PageTransition>} />
-        <Route path="/property/future" element={<PageTransition><FutureConceptsPage /></PageTransition>} />
-        <Route path="/property/detail/:id" element={<PageTransition><PropertyDetailPage /></PageTransition>} />
-        <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
-        <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
-        <Route
-          path="/admin"
-          element={<PageTransition><AdminPage /></PageTransition>}
-        />
-        <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
-      </Routes>
-    </AnimatePresence>
+    <Suspense fallback={
+      <div role="status" aria-label="Loading page" className="fixed inset-0 z-[190] flex flex-col items-center justify-center gap-5 bg-[#1c201d]">
+        <svg viewBox="0 0 100 100" className="h-20 w-20 sm:h-24 sm:w-24" aria-hidden="true">
+          <path d="M 20 80 L 20 20 L 50 60 L 80 20 L 80 80" fill="none" stroke="#F2BE1A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="text-[9px] font-semibold uppercase tracking-[.36em] text-[#eceee8]/80">Masembe Group</span>
+      </div>
+    }>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<PageTransition><ZeroPage /></PageTransition>} />
+          <Route path="/cars" element={<PageTransition><CarLandingPage /></PageTransition>} />
+          <Route path="/cars/showroom" element={<PageTransition><ShowroomPage /></PageTransition>} />
+          <Route path="/cars/inventory" element={<PageTransition><InventoryPage /></PageTransition>} />
+          <Route path="/cars/inventory/:id" element={<PageTransition><CarDetailPage /></PageTransition>} />
+          <Route path="/cars/workshop" element={<PageTransition><WorkshopPage /></PageTransition>} />
+          <Route path="/cars/import" element={<PageTransition><ImportPage /></PageTransition>} />
+          <Route path="/property" element={<PageTransition><PropertyLandingPage /></PageTransition>} />
+          <Route path="/property/projects" element={<PageTransition><ProjectsPage /></PageTransition>} />
+          <Route path="/property/luxury" element={<PageTransition><LuxuryResidentialPage /></PageTransition>} />
+          <Route path="/property/ongoing" element={<PageTransition><OngoingDevelopmentsPage /></PageTransition>} />
+          <Route path="/property/commercial" element={<PageTransition><CommercialPlazaPage /></PageTransition>} />
+          <Route path="/property/future" element={<PageTransition><FutureConceptsPage /></PageTransition>} />
+          <Route path="/property/detail/:id" element={<PageTransition><PropertyDetailPage /></PageTransition>} />
+          <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
+          <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
+          <Route path="/admin" element={<PageTransition><AdminPage /></PageTransition>} />
+          <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
+        </Routes>
+      </AnimatePresence>
+    </Suspense>
   );
 }
 
 function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className="w-full h-full flex-grow flex flex-col"
     >
       {children}
@@ -98,64 +89,61 @@ function PageTransition({ children }: { children: React.ReactNode }) {
   );
 }
 
-import { useTracking } from './hooks/useTracking';
-
 function AppContent() {
   const location = useLocation();
   const lenisRef = useRef<Lenis | null>(null);
-  
-  // Initialize tracking
-  useTracking();
-
-  const isAuto = location.pathname.startsWith('/cars');
-  const isHome = location.pathname === '/';
-  const isAbout = location.pathname === '/about';
-  const isContact = location.pathname === '/contact';
+  const [trackingEnabled, setTrackingEnabled] = useState(false);
 
   useEffect(() => {
-    if (isHome) {
-      document.body.className = 'bg-black text-white';
-    } else if (isAbout || isContact) {
-      document.body.className = 'bg-black text-[#f5f5dc]'; // Neutral theme
-    } else if (isAuto) {
-      document.body.className = 'theme-auto';
-    } else {
-      document.body.className = 'theme-re';
-    }
-  }, [isAuto, isHome, isAbout, isContact]);
+    const timer = window.setTimeout(() => setTrackingEnabled(true), 1800);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
+    const path = location.pathname;
+    document.documentElement.dataset.vertical = path.startsWith("/property")
+      ? "estate"
+      : path.startsWith("/cars")
+        ? "motors"
+        : "group";
+    document.body.className = path === "/"
+      ? ""
+      : path.startsWith("/cars")
+        ? "theme-auto"
+        : "theme-re";
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (location.pathname === "/") return;
     const lenis = new Lenis({
       lerp: 0.07,
       smoothWheel: true,
-      orientation: 'vertical',
-      wheelMultiplier: 1.0,
+      orientation: "vertical",
+      wheelMultiplier: 1,
       touchMultiplier: 1.5,
     });
-
     lenisRef.current = lenis;
-
-    function raf(time: number) {
+    let frame = 0;
+    const raf = (time: number) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
+      frame = requestAnimationFrame(raf);
+    };
+    frame = requestAnimationFrame(raf);
     return () => {
+      cancelAnimationFrame(frame);
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [location.pathname]);
 
   return (
     <ErrorBoundary>
+      {trackingEnabled && <Suspense fallback={null}><TrackingBridge /></Suspense>}
       <ScrollToTop lenisRef={lenisRef} />
+      <BrandTransition />
       <GlobalHeader />
       <div className="min-h-screen flex flex-col">
-        <main className="flex-grow flex flex-col">
-          <AnimatedRoutes />
-        </main>
+        <main className="flex-grow flex flex-col"><AnimatedRoutes /></main>
         <Footer />
       </div>
       <WhatsAppCTA />
@@ -164,15 +152,5 @@ function AppContent() {
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-
-  return (
-    <Router>
-      {loading ? (
-        <LoadingScreen onComplete={() => setLoading(false)} />
-      ) : (
-        <AppContent />
-      )}
-    </Router>
-  );
+  return <Router><AppContent /></Router>;
 }

@@ -559,3 +559,12 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
 .car-detail-loading, .property-detail-loading { min-height: 70svh; display: grid; place-content: center; gap: 1rem; padding: 8rem 1.5rem; background: var(--color-chalk); color: var(--color-basalt); text-align: center; }
 @media (max-width: 850px) { .car-detail-content, .property-detail-content, .car-detail-enquiry, .property-detail-enquiry { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .car-detail-page, .property-detail-page { padding: 7rem 1.25rem 4rem; } .car-detail-title-row, .property-detail-title-row { flex-direction: column; align-items: flex-start; } .car-detail-title-row > div { text-align: left; } }
+
+
+.not-found-page { min-height: 75svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 8rem clamp(1.25rem, 8vw, 8rem); background: var(--color-chalk); color: var(--color-basalt); }
+.not-found-page h1 { font-size: clamp(3.8rem, 10vw, 8.5rem); line-height: .9; letter-spacing: -.075em; margin: 0; }
+.not-found-page h1 span { color: var(--color-slate); }
+.not-found-page > p:not(.vertical-eyebrow) { max-width: 48ch; color: var(--color-slate); font: 1.15rem/1.6 var(--font-serif); margin: 1.5rem 0 2rem; }
+.not-found-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.not-found-links a { font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 600px) { .not-found-page { min-height: 68svh; padding: 7rem 1.25rem; } .not-found-page h1 { font-size: clamp(3.3rem, 14vw, 5.3rem); } }

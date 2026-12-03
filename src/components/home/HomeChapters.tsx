@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { cars } from "../../data/cars";
 import { trackEvent } from "../../lib/trackEvent";
+import { getGitHubAssetUrl } from "../../lib/githubAssets";
 
 const fieldNotes = [
   {
@@ -47,7 +48,7 @@ export function EstateChapter() {
         <div className="field-notes">
           {fieldNotes.map((note) => (
             <article className="field-note" key={note.title}>
-              <img className={note.ratio} src={note.image} alt={note.alt} loading="lazy" decoding="async" width="1200" height="800" />
+              <img className={note.ratio} src={getGitHubAssetUrl(note.image)} alt={note.alt} loading="lazy" decoding="async" width="1200" height="800" />
               <p className="image-caption">{note.caption}</p>
               <h3>{note.title}</h3>
               <p>{note.body}</p>
@@ -77,7 +78,7 @@ export function MotorsChapter() {
                 key={car.id}
               >
                 <span className="car-slot">
-                  <img src={car.image} alt={car.year + " " + car.make + " " + car.model} loading="lazy" decoding="async" width="900" height="1125" />
+                  <img src={getGitHubAssetUrl(car.image)} alt={car.year + " " + car.make + " " + car.model} loading="lazy" decoding="async" width="900" height="1125" />
                 </span>
                 <span className="car-card-copy">
                   <strong>{car.year} {car.make} {car.model}</strong>

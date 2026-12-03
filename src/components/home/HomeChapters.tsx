@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { cars } from "../../data/cars";
+import { trackEvent } from "../../lib/trackEvent";
 
 const fieldNotes = [
   {
@@ -41,22 +42,12 @@ export function EstateChapter() {
           <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Real Estate</p>
           <h2 id="estate-heading">Built up, not out.</h2>
           <p className="chapter-lede">Real estate for a city that is growing upward.</p>
-          <Link className="survey-button" to="/property">
-            <span className="peg peg-estate" /> Explore developments
-          </Link>
+          <Link className="survey-button" to="/property"><span className="peg peg-estate" /> Explore developments</Link>
         </div>
         <div className="field-notes">
           {fieldNotes.map((note) => (
             <article className="field-note" key={note.title}>
-              <img
-                className={note.ratio}
-                src={note.image}
-                alt={note.alt}
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="800"
-              />
+              <img className={note.ratio} src={note.image} alt={note.alt} loading="lazy" decoding="async" width="1200" height="800" />
               <p className="image-caption">{note.caption}</p>
               <h3>{note.title}</h3>
               <p>{note.body}</p>
@@ -77,15 +68,10 @@ export function MotorsChapter() {
           <h2 id="motors-heading">Sourced anywhere. Delivered to your door.</h2>
           <p>Limited-run exotics and classic icons from a network that spans continents, handled from first enquiry to delivery.</p>
         </div>
-
         {featuredCars.length > 0 ? (
           <div className="starting-grid">
             {featuredCars.map((car, index) => (
-              <Link
-                className={\`starting-grid-card starting-grid-card-\${index + 1}\`}
-                to={\`/cars/inventory/\${car.id}\`}
-                key={car.id}
-              >
+              <Link className={\`starting-grid-card starting-grid-card-\${index + 1}\`} to={\`/cars/inventory/\${car.id}\`} key={car.id}>
                 <span className="car-slot">
                   <img src={car.image} alt={\`\${car.year} \${car.make} \${car.model}\`} loading="lazy" decoding="async" width="900" height="1125" />
                 </span>
@@ -99,16 +85,12 @@ export function MotorsChapter() {
         ) : (
           <p className="showroom-empty">Showroom updates are on the way. Message us for what is available.</p>
         )}
-
         <div className="route-steps" aria-label="How Grid Motors works">
           <article><span>1</span><h3>Source</h3><p>Tell us the car. We find it through our global network.</p></article>
           <article><span>2</span><h3>Configure</h3><p>Specification, finish and options set to your brief.</p></article>
           <article><span>3</span><h3>Deliver</h3><p>Door-to-door delivery, with the complexity of ownership handled.</p></article>
         </div>
-
-        <Link className="survey-button survey-button-dark" to="/cars">
-          <span className="peg peg-motors" /> Browse the showroom
-        </Link>
+        <Link className="survey-button survey-button-dark" to="/cars"><span className="peg peg-motors" /> Browse the showroom</Link>
       </div>
     </section>
   );
@@ -120,7 +102,7 @@ export function ClosingStatement({ onEnquire }: { onEnquire: () => void }) {
       <div className="closing-inner">
         <h2>Innovating urban density. Sustainable growth.</h2>
         <div className="closing-actions">
-          <a className="survey-button survey-button-light" href="https://wa.me/256750508658?text=Hello%20Masembe%20Group%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noreferrer">
+          <a className="survey-button survey-button-light" href="https://wa.me/256750508658?text=Hello%20Masembe%20Group%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noreferrer" onClick={() => void trackEvent("whatsapp_click", { source: "closing_statement" })}>
             <span className="peg peg-estate" /> Message us on WhatsApp
           </a>
           <button className="survey-button survey-button-outline-light" onClick={onEnquire}>Send an enquiry</button>

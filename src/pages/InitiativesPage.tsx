@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
-import OptimizedImage from "../components/OptimizedImage";
 import "../styles/foundation-editorial.css";
 
 export default function InitiativesPage() {

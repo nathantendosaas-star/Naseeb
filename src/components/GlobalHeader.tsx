@@ -4,8 +4,9 @@ import { Link, useLocation } from "react-router-dom";
 const links = [
   { label: "Real estate", descriptor: "Understand the place. Consider its purpose.", to: "/property", number: "01", vertical: "estate" },
   { label: "Motors", descriptor: "A clearer route to the right vehicle.", to: "/cars", number: "02", vertical: "motors" },
-  { label: "About", descriptor: "The thinking behind the two disciplines.", to: "/about", number: "03", vertical: "group" },
-  { label: "Contact", descriptor: "Bring us the decision you are considering.", to: "/contact", number: "04", vertical: "group" },
+  { label: "Our initiatives", descriptor: "Progress that reaches beyond business.", to: "/initiatives", number: "03", vertical: "group" },
+  { label: "About", descriptor: "The group behind the work.", to: "/about", number: "04", vertical: "group" },
+  { label: "Contact", descriptor: "Bring us the decision you are considering.", to: "/contact", number: "05", vertical: "group" },
 ];
 
 export default function GlobalHeader() {
@@ -69,14 +70,14 @@ export default function GlobalHeader() {
       <nav ref={menuRef} id="site-navigation" className={"editorial-navigation" + (menuOpen ? " is-open" : "")} aria-label="Main navigation" aria-hidden={!menuOpen} inert={!menuOpen}>
         <div className="editorial-nav-top"><span className="editorial-nav-eyebrow">Masembe Group of Companies</span><span className="editorial-nav-location">Kampala, Uganda <span className="peg peg-estate" /></span></div>
         <div className="editorial-nav-main">
-          <div className="editorial-nav-intro"><span className="editorial-nav-index">THE GROUP / KAMPALA</span><p>Two focused businesses.<br />One considered standard.</p></div>
+          <div className="editorial-nav-intro"><span className="editorial-nav-index">THE GROUP / KAMPALA</span><p>Building spaces.<br />Connecting people.<br />Creating opportunities.</p></div>
           <div className="editorial-nav-links">
             {links.map((link) => <Link key={link.to} to={link.to} onClick={closeMenu} className={"editorial-nav-link " + (activeVertical === link.vertical && link.vertical !== "group" ? "is-active" : "")} tabIndex={menuOpen ? 0 : -1}>
               <span className="editorial-nav-number">{link.number}</span><span className="editorial-nav-link-copy"><span className="editorial-nav-title">{link.label}</span><span className="editorial-nav-description">{link.descriptor}</span></span><span className="editorial-nav-arrow" aria-hidden="true">↗</span>
             </Link>)}
           </div>
         </div>
-        <div className="editorial-nav-bottom"><span>PROPERTY · AUTOMOTIVE · INVESTMENT</span><a href="mailto:info@masembegroup.com">Make an enquiry <span aria-hidden="true">↗</span></a></div>
+        <div className="editorial-nav-bottom"><span>PROPERTY · AUTOMOTIVE · COMMUNITY</span><a href="mailto:info@masembegroup.com">Make an enquiry <span aria-hidden="true">↗</span></a></div>
       </nav>
     </header>
   );

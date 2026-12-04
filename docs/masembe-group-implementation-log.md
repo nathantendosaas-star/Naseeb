@@ -12,26 +12,24 @@
 - Branch: `feat/masembe-real-estate-philosophy`
 - Status: merged into `main` on 2026-12-04; merge commit `89aac00375a741dd7264070fc999c3d6d6cb99d4`.
 - Rebuilt `/property` around Smart density, Eco-density and site-led development strategy.
-- Added site-reading considerations, retained property collections and enquiry routes, and aligned the group-home Real Estate chapter.
-- Avoids unverified plot dimensions, financial projections and environmental-performance claims.
+- Added site-reading considerations, retained existing property collections and enquiry routes, and aligned the group-home Real Estate chapter.
+- Content avoids unverified plot dimensions, financial projections and environmental-performance claims.
 - Vercel preview reported Ready by the deployment integration. Browser visual verification remains limited by Vercel Deployment Protection.
 
 ## PR 18 — Masembe Foundation editorial experience
 - PR: https://github.com/nathantendosaas-star/Naseeb/pull/18
 - Branch: `feat/masembe-foundation-editorial`
-- Base: `main` after merged PR #17.
-- Status: open, not merged. Owner review required.
+- Status: merged into `main` on 2026-12-04.
 - Reworked `/initiatives/masembe-foundation` around dignity, inclusion and opportunity; refined `/initiatives` as the group-level introduction.
-- Added a Wikimedia Commons photograph by Alex David Pratt under CC0 1.0, with author/source credit. It is explicitly labelled illustrative and not presented as a Foundation beneficiary, programme or activity.
+- Added a Wikimedia Commons photograph by Alex David Pratt under CC0 1.0. It is explicitly labelled illustrative and not presented as a Foundation beneficiary, programme or activity.
 - Added transparent copy that programme details and outcomes will only be shared once confirmed.
 - No invented programmes, donations, partnerships, locations, beneficiary counts or impact claims.
-- Automated build and preview checks pending.
 
 ## PR 19 — GRID MOTORS sourcing and import journey
 - PR: https://github.com/nathantendosaas-star/Naseeb/pull/19
 - Branch: `feat/grid-motors-sourcing-journey`
-- Base: `main` after merged PR #17 (independent of PR #18).
-- Status: implementation committed; PR creation and automated checks pending.
+- Base: latest `main`, including merged PR #18.
+- Reconciled the implementation log with the Foundation merge while retaining the GRID MOTORS implementation.
 - Refined `/cars` copy and process explanation, with a clearer route to sourcing information.
 - Rebuilt `/cars/import` as a five-stage journey: define the brief, review the vehicle, understand the numbers, plan shipping/clearance and arrange handover.
 - Added buyer checks for vehicle specification, condition/history information and a current vehicle-specific landed-cost estimate.
@@ -40,12 +38,12 @@
 - No invented prices, specifications, availability, duties, costs or delivery times.
 
 ### Validation
-- PR 18: GitHub commits and PR creation confirmed; automated build/preview status pending.
-- PR 19: GitHub code commits confirmed; automated build/preview status pending.
+- PR 19's merge conflict was isolated to this shared implementation log; the GRID MOTORS source files do not overlap with PR 18's Foundation changes.
+- TypeScript/Vite and Vercel checks must be verified on the updated PR before claiming success.
 - Live browser verification may be blocked by Vercel Deployment Protection. Do not bypass it or report the protected login page as the application.
 
 ## Delivery protocol
-- PRs are separate and based on the latest merged `main`; PR 19 does not depend on PR 18.
-- Do not merge PRs; the owner reviews and merges them.
+- Keep feature work in separate pull requests based on the latest merged `main`.
+- The owner reviews and merges PRs; any explicitly authorized exception is limited to the requested PR.
 - Record scope, branch, commit/PR link, checks, unresolved risks and next step here.
 - Never claim a build, deployment, indexing result or browser check succeeded unless it was actually verified.

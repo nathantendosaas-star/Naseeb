@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "rea
 import { Link } from "react-router-dom";
 import { trackEvent } from "../lib/trackEvent";
 import SEO from "../components/SEO";
-import { EstateChapter, MotorsChapter, ClosingStatement } from "../components/home/HomeChapters";
+import { GroupIntroduction, EstateChapter, MotorsChapter, FoundationChapter, ClosingStatement } from "../components/home/HomeChapters";
 
 const HomeCMSProbe = lazy(() => import("../components/home/HomeCMSProbe"));
 
@@ -172,8 +172,8 @@ export default function ZeroPage() {
           <div className="survey-hero-shade" aria-hidden="true" />
           <div className="hero-copy">
             <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group of Companies · Kampala, Uganda</p>
-            <h1 id="home-title">Where you live.<br />How you move.</h1>
-            <p className="hero-subtitle">Real estate and automotive, brought together.</p>
+            <h1 id="home-title">Building spaces.<br />Connecting people.<br />Creating opportunities.</h1>
+            <p className="hero-subtitle">One group. Distinct businesses. A wider purpose.</p>
             <div className="hero-actions">
               <Link className="survey-button premium-door-estate" to="/property" onClick={() => void trackEvent("door_estate_click")}>
                 <span className="peg peg-estate" /> Property
@@ -190,8 +190,10 @@ export default function ZeroPage() {
         </section>
         </div>
 
+        <GroupIntroduction />
         <EstateChapter />
         <MotorsChapter />
+        <FoundationChapter />
         <ClosingStatement onEnquire={openInquiry} />
 
         {loadCmsProbe && <Suspense fallback={null}><HomeCMSProbe /></Suspense>}

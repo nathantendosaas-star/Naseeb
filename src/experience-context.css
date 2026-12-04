@@ -50,3 +50,14 @@
  .experience-context-primary,.experience-context-primary span,.experience-context-secondary { transition:none; }
  .experience-context-primary:hover { transform:none; }
 }
+
+/* Scroll reveals use the individual translate property so existing transforms remain intact. */
+.masembe-reveal-pending { opacity:0; translate:0 18px; transition:opacity .78s cubic-bezier(.22,1,.36,1),translate .78s cubic-bezier(.22,1,.36,1); }
+.masembe-reveal-visible { opacity:1; translate:0 0; }
+.motors-car-card,.inventory-card,.showroom-card,.property-collection-row,.property-note,.about-division { transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease; }
+.motors-car-card:hover,.inventory-card:hover,.showroom-card:hover,.property-collection-row:hover,.property-note:hover,.about-division:hover { transform:translateY(-4px); }
+@media(prefers-reduced-motion:reduce) {
+ .masembe-reveal-pending,.masembe-reveal-visible { opacity:1; translate:none; transition:none; }
+ .motors-car-card,.inventory-card,.showroom-card,.property-collection-row,.property-note,.about-division { transition:none; }
+ .motors-car-card:hover,.inventory-card:hover,.showroom-card:hover,.property-collection-row:hover,.property-note:hover,.about-division:hover { transform:none; }
+}

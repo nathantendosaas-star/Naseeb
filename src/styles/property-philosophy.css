@@ -1,0 +1,78 @@
+.property-philosophy-page { padding-top: 0; background: var(--color-chalk); color: var(--color-basalt); }
+.property-philosophy-track { position: relative; }
+.property-philosophy-hero { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 7vw, 7rem); max-width: 1440px; min-height: min(850px, calc(100svh - 94px)); margin: 0 auto; padding: clamp(7rem, 12vw, 10rem) clamp(1.5rem, 6vw, 6rem) clamp(4rem, 7vw, 6rem); }
+.property-philosophy-hero-copy { max-width: 640px; }
+.property-philosophy-hero-copy h1 { margin: 0; font: 600 clamp(3.3rem, 7vw, 7.4rem)/.91 Manrope, sans-serif; letter-spacing: -.075em; }
+.property-philosophy-hero-copy h1 em { color: #6C756A; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -.055em; }
+.property-philosophy-hero-copy > p:not(.vertical-eyebrow) { max-width: 48ch; margin: 1.8rem 0 2rem; color: var(--color-slate); font: 1.22rem/1.65 'Cormorant Garamond', Georgia, serif; }
+.property-philosophy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.3rem; }
+.property-philosophy-text-link { color: var(--color-basalt); font-size: .82rem; font-weight: 700; text-decoration: none; }
+.property-philosophy-text-link span { margin-left: .45rem; color: #8A7A4C; }
+.property-philosophy-hero-image { position: relative; margin: 0; min-width: 0; }
+.property-philosophy-hero-img { display: block; width: 100%; height: clamp(360px, 56vw, 660px); object-fit: cover; }
+.property-philosophy-hero-image figcaption { display: flex; justify-content: space-between; gap: 1rem; padding-top: .8rem; color: var(--color-slate); font-size: .67rem; letter-spacing: .045em; }
+.property-philosophy-side-note { position: absolute; right: 1.25rem; bottom: 2rem; writing-mode: vertical-rl; color: var(--color-slate); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; }
+.property-philosophy-intro { display: grid; grid-template-columns: .7fr 1.3fr; gap: 5vw; padding: clamp(4.5rem, 8vw, 7rem) clamp(1.5rem, 8vw, 8rem); background: #E4E6DF; }
+.property-philosophy-intro > div { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.property-philosophy-intro h2 { max-width: 12ch; margin: 0; font: 600 clamp(2.3rem, 4.5vw, 4.4rem)/.98 Manrope, sans-serif; letter-spacing: -.06em; }
+.property-philosophy-intro > div > p { max-width: 48ch; margin: .4rem 0 0; color: var(--color-slate); font: 1.18rem/1.7 'Cormorant Garamond', Georgia, serif; }
+.property-principles { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(2rem, 7vw, 7rem); padding: clamp(5rem, 9vw, 8rem) clamp(1.5rem, 8vw, 8rem); }
+.property-principles-heading { align-self: start; position: sticky; top: 7rem; }
+.property-principles-heading h2 { margin: 1rem 0 0; font: 600 clamp(2.4rem, 5vw, 4.8rem)/.98 Manrope, sans-serif; letter-spacing: -.065em; }
+.property-principle { padding: 1.4rem 0 3.8rem; border-top: 1px solid rgb(90 97 89 / 35%); }
+.property-principle + .property-principle { margin-top: 1rem; }
+.property-principle-meta { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.4rem; color: var(--color-slate); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+.property-principle-meta span { color: #9A7C26; font-variant-numeric: tabular-nums; }
+.property-principle-meta p { margin: 0; }
+.property-principle-content { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(1.3rem, 3vw, 3rem); align-items: center; }
+.property-principle-figure { margin: 0; min-width: 0; }
+.property-principle-image-wide, .property-principle-image-tall { overflow: hidden; background: #D9DDD5; }
+.property-principle-image-wide { aspect-ratio: 16 / 11; }
+.property-principle-image-tall { aspect-ratio: 4 / 5; max-width: 86%; }
+.property-principle-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-principle-figure figcaption { margin-top: .65rem; color: var(--color-slate); font-size: .65rem; line-height: 1.5; }
+.property-principle-copy h3 { max-width: 12ch; margin: 0 0 1rem; font: 600 clamp(1.8rem, 3vw, 3rem)/1.04 Manrope, sans-serif; letter-spacing: -.055em; }
+.property-principle-copy p { max-width: 46ch; margin: 0; color: var(--color-slate); font: 1.08rem/1.7 'Cormorant Garamond', Georgia, serif; }
+.property-site-reading { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 8vw, 8rem); padding: clamp(5rem, 9vw, 8rem) clamp(1.5rem, 8vw, 8rem); background: #303630; color: var(--color-chalk); }
+.property-site-reading .vertical-eyebrow { color: rgb(236 238 232 / 65%); }
+.property-site-reading-heading h2 { max-width: 13ch; margin: 1rem 0 0; font: 600 clamp(2.5rem, 5vw, 5rem)/.98 Manrope, sans-serif; letter-spacing: -.065em; }
+.property-site-reading-body > p:first-child { max-width: 56ch; margin: 0 0 2rem; color: rgb(236 238 232 / 78%); font: 1.2rem/1.7 'Cormorant Garamond', Georgia, serif; }
+.property-site-factors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgb(236 238 232 / 30%); }
+.property-site-factors span { padding: 1rem .8rem 1rem 0; border-bottom: 1px solid rgb(236 238 232 / 25%); color: var(--color-chalk); font-size: .78rem; }
+.property-site-note { max-width: 60ch; margin: 1.6rem 0 0; color: rgb(236 238 232 / 58%); font-size: .72rem; line-height: 1.65; }
+.property-philosophy-page .property-collections { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+.property-philosophy-closing { padding-top: clamp(4rem, 8vw, 7rem); }
+.property-philosophy-closing > p:not(.vertical-eyebrow) { max-width: 50ch; margin: -1rem 0 2rem; color: rgb(236 238 232 / 72%); font: 1.15rem/1.65 'Cormorant Garamond', Georgia, serif; }
+@media (max-width: 900px) {
+  .property-philosophy-hero { grid-template-columns: 1fr; gap: 2.5rem; min-height: 0; padding-top: 7.5rem; }
+  .property-philosophy-hero-copy { max-width: 760px; }
+  .property-philosophy-hero-image { max-width: 760px; }
+  .property-philosophy-hero-img { height: clamp(320px, 68vw, 560px); }
+  .property-philosophy-intro, .property-principles, .property-site-reading { grid-template-columns: 1fr; }
+  .property-philosophy-intro > div { grid-template-columns: 1fr 1fr; }
+  .property-principles-heading { position: static; }
+}
+@media (max-width: 640px) {
+  .property-philosophy-hero { padding: 6.5rem 1.15rem 3rem; gap: 1.8rem; }
+  .property-philosophy-hero-copy h1 { font-size: clamp(2.65rem, 12vw, 4.6rem); }
+  .property-philosophy-hero-copy > p:not(.vertical-eyebrow) { font-size: 1.08rem; margin: 1.2rem 0 1.5rem; }
+  .property-philosophy-actions { align-items: stretch; flex-direction: column; gap: 1rem; }
+  .property-philosophy-actions .vertical-button { width: 100%; }
+  .property-philosophy-text-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .property-philosophy-hero-img { height: 76vw; max-height: 440px; min-height: 270px; }
+  .property-philosophy-hero-image figcaption { flex-direction: column; gap: .2rem; font-size: .6rem; }
+  .property-philosophy-side-note { display: none; }
+  .property-philosophy-intro, .property-principles, .property-site-reading { padding: 3.8rem 1.15rem; }
+  .property-philosophy-intro > div { grid-template-columns: 1fr; gap: 1rem; }
+  .property-principles { gap: 2.5rem; }
+  .property-principle { padding-bottom: 2.5rem; }
+  .property-principle-content { grid-template-columns: 1fr; gap: 1.2rem; }
+  .property-principle-image-tall { max-width: 100%; }
+  .property-principle-copy h3 { max-width: 18ch; font-size: 2rem; }
+  .property-principle-copy p { font-size: 1rem; }
+  .property-site-factors { grid-template-columns: 1fr; }
+  .property-philosophy-page .property-collections { padding-left: 1.15rem; padding-right: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .property-philosophy-page *, .property-philosophy-page *::before, .property-philosophy-page *::after { scroll-behavior: auto; animation: none !important; transition: none !important; }
+}

@@ -176,10 +176,10 @@ export default function ZeroPage() {
             <p className="hero-subtitle">Real estate and automotive, brought together.</p>
             <div className="hero-actions">
               <Link className="survey-button premium-door-estate" to="/property" onClick={() => void trackEvent("door_estate_click")}>
-                <span className="peg peg-estate" /> Explore developments
+                <span className="peg peg-estate" /> Property
               </Link>
               <Link className="survey-button survey-button-outline premium-door-motors" to="/cars" onClick={() => void trackEvent("door_motors_click")}>
-                <span className="peg peg-motors" /> Discover Grid Motors
+                <span className="peg peg-motors" /> Grid Motors
               </Link>
             </div>
           </div>

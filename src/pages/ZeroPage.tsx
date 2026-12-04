@@ -33,6 +33,10 @@ export default function ZeroPage() {
         const travel = Math.max(1, track.offsetHeight - window.innerHeight);
         const progress = Math.min(1, Math.max(0, -bounds.top / travel));
         track.style.setProperty("--hero-progress", progress.toFixed(4));
+        track.style.setProperty("--hero-image-y", (progress * -7).toFixed(2) + "%");
+        track.style.setProperty("--hero-image-scale", (1 + progress * .055).toFixed(4));
+        track.style.setProperty("--hero-copy-y", (progress * -1.2).toFixed(3) + "rem");
+        track.style.setProperty("--hero-caption-y", (progress * -.4).toFixed(3) + "rem");
       });
     };
 
@@ -44,6 +48,10 @@ export default function ZeroPage() {
       window.removeEventListener("scroll", updateParallax);
       window.removeEventListener("resize", updateParallax);
       track.style.removeProperty("--hero-progress");
+      track.style.removeProperty("--hero-image-y");
+      track.style.removeProperty("--hero-image-scale");
+      track.style.removeProperty("--hero-copy-y");
+      track.style.removeProperty("--hero-caption-y");
     };
   }, []);
 

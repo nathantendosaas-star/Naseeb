@@ -6,14 +6,14 @@ export default function AboutPage() {
   return (
     <main className="about-page">
       <SEO
-        title="About Masembe Group | Real Estate and Grid Motors"
-        description="Learn about Masembe Group of Companies, its real estate and automotive divisions, and its work in Kampala, Uganda."
+        title="About Masembe Group of Companies"
+        description="Learn about Masembe Group, its Masembe Real Estate and GRID MOTORS divisions, and its wider community initiatives in Uganda."
         canonical="/about"
       />
       <section className="about-hero">
         <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> Masembe Group of Companies · Established 2024</p>
-        <h1>Two disciplines.<br /><span>One considered standard.</span></h1>
-        <p>Masembe Group brings together property and automotive under a shared point of view: important decisions deserve clear information, considered options and a direct conversation.</p>
+        <h1>Building spaces.<br /><span>Connecting people. Creating opportunities.</span></h1>
+        <p>Masembe Group is a parent company connecting property development, automotive sourcing and wider community initiatives. Each area has its own focus and experience, connected by a shared group identity.</p>
       </section>
       <section className="about-story">
         <div className="about-story-image">
@@ -23,7 +23,7 @@ export default function AboutPage() {
         <div className="about-story-copy">
           <p className="vertical-eyebrow">The group</p>
           <h2>Different work. A shared way of thinking.</h2>
-          <p>Our work sits across two parts of everyday life: the places people live and work, and the vehicles that help them move. Each division has its own focus and customer journey, supported by a group that values clarity, useful information and considered decisions.</p>
+          <p>Our work spans the places people live and work, the vehicles that help them move and initiatives that extend into community support. Each area has its own focus and customer journey, connected by a group that values clarity, useful information and considered decisions.</p>
           <p>Based in Kampala, we aim to make the path from first question to next step easier to understand—without pretending that every decision is the same.</p>
         </div>
       </section>
@@ -40,6 +40,10 @@ export default function AboutPage() {
           <article className="about-division about-division-motors">
             <OptimizedImage src="/assets/Bentley Continental GT/main.jpg" alt="Vehicle from the Grid Motors collection" />
             <div><p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-motors" /> Automotive</p><h3>Grid Motors</h3><p>Vehicle selection, sourcing and import support, with a direct route to the showroom and sales team.</p><Link to="/cars">Explore Grid Motors</Link></div>
+          </article>
+          <article className="about-division about-division-foundation">
+            <div className="about-foundation-mark" aria-hidden="true">M</div>
+            <div><p className="vertical-eyebrow">Community and inclusion</p><h3>Masembe Foundation</h3><p>A group initiative with a public-facing focus on vulnerable children, orphans and children with disabilities.</p><Link to="/initiatives/masembe-foundation">Discover the Foundation</Link></div>
           </article>
         </div>
       </section>

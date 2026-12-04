@@ -13,12 +13,12 @@ export default function WorkshopPage() {
       <SEO title="Grid Workshop | Vehicle Styling and Tuning" description="Discuss vehicle wrapping, body styling and performance tuning with Grid Motors in Kampala." canonical="/cars/workshop" />
       <section className="workshop-hero">
         <p className="vertical-eyebrow vertical-eyebrow-light"><span className="vertical-peg vertical-peg-motors" /> Grid Motors · Workshop</p>
-        <h1>Make it<br />your own.</h1>
-        <p>From a change of finish to a considered performance setup, start with a conversation about your vehicle and what you want to achieve.</p>
+        <h1>Make the right<br />changes.</h1>
+        <p>From a change of finish to a considered performance setup, begin with the vehicle, the outcome you want and the details that determine what is suitable.</p>
         <a className="vertical-button vertical-button-red" href="https://wa.me/256750508658?text=Hello%20Grid%20Motors%2C%20I%27d%20like%20to%20ask%20about%20workshop%20services." target="_blank" rel="noreferrer">Ask about workshop services</a>
       </section>
       <section className="workshop-services">
-        <div className="workshop-services-heading"><p className="vertical-eyebrow">Workshop services</p><h2>Start with the right brief.</h2></div>
+        <div className="workshop-services-heading"><p className="vertical-eyebrow">Workshop services</p><h2>Clarity before the work begins.</h2></div>
         <div className="workshop-service-list">
           {services.map((service, index) => <article key={service.title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{service.title}</h3><p>{service.body}</p></div><Link to="/contact">Enquire</Link></article>)}
         </div>

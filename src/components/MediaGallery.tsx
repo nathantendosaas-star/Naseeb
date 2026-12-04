@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
@@ -13,8 +13,31 @@ interface MediaGalleryProps {
 export default function MediaGallery({ images, alt = "Media gallery item" }: MediaGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const activeMedia = images[activeIndex];
+  const activeMedia = images[activeIndex] || images[0] || "";
   const activeIsVideo = /\.(mp4|webm|mov)(?:$|\?)/i.test(activeMedia);
+
+  useEffect(() => {
+    if (activeIndex >= images.length) setActiveIndex(0);
+  }, [activeIndex, images.length]);
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsLightboxOpen(false);
+      if (event.key === "ArrowRight" && images.length > 1) handleNext();
+      if (event.key === "ArrowLeft" && images.length > 1) handlePrev();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isLightboxOpen, images.length]);
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % images.length);
@@ -78,15 +101,19 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
 
         {images.length > 1 && (
           <>
-            <button 
+            <button
+              type="button"
               onClick={handlePrev}
               className="media-gallery-control media-gallery-prev"
+              aria-label="Previous media"
             >
               <ChevronLeft size={24} />
             </button>
-            <button 
+            <button
+              type="button"
               onClick={handleNext}
               className="media-gallery-control media-gallery-next"
+              aria-label="Next media"
             >
               <ChevronRight size={24} />
             </button>
@@ -109,11 +136,14 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
         <div className="media-gallery-thumbnails">
           {images.map((img, idx) => (
             <button
+              type="button"
               key={idx}
               onClick={() => setActiveIndex(idx)}
               className={cn(
                 "media-gallery-thumb", activeIndex === idx ? "is-active" : ""
               )}
+              aria-label={`Show media ${idx + 1} of ${images.length}`}
+              aria-pressed={activeIndex === idx}
             >
               {/\.(mp4|webm|mov)(?:$|\?)/i.test(img) ? (
                 <video src={getGitHubAssetUrl(img)} muted playsInline preload="none" className="h-full w-full object-cover" aria-hidden="true" />
@@ -128,15 +158,20 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
       {/* Lightbox Modal (Simulated simple version) */}
       <AnimatePresence>
         {isLightboxOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="media-gallery-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${alt} full-screen media viewer`}
           >
-            <button 
+            <button
+              type="button"
               onClick={() => setIsLightboxOpen(false)}
               className="media-gallery-close"
+              aria-label="Close full-screen viewer"
             >
               <X size={40} />
             </button>
@@ -156,15 +191,19 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
                 />
               )}
 
-              <button 
+              <button
+                type="button"
                 onClick={handlePrev}
                 className="media-gallery-lightbox-control media-gallery-lightbox-prev"
+                aria-label="Previous media"
               >
                 <ChevronLeft size={60} />
               </button>
-              <button 
+              <button
+                type="button"
                 onClick={handleNext}
                 className="media-gallery-lightbox-control media-gallery-lightbox-next"
+                aria-label="Next media"
               >
                 <ChevronRight size={60} />
               </button>

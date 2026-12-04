@@ -28,8 +28,8 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setIsLightboxOpen(false);
-      if (event.key === "ArrowRight" && images.length > 1) handleNext();
-      if (event.key === "ArrowLeft" && images.length > 1) handlePrev();
+      if (event.key === "ArrowRight" && images.length > 1) setActiveIndex((current) => (current + 1) % images.length);
+      if (event.key === "ArrowLeft" && images.length > 1) setActiveIndex((current) => (current - 1 + images.length) % images.length);
     };
 
     window.addEventListener("keydown", handleKeyDown);

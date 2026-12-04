@@ -49,18 +49,18 @@ export default function InventoryPage() {
     <main className="inventory-page">
       <SEO title="Vehicle Inventory | Grid Motors" description="Browse the Grid Motors vehicle inventory in Kampala, Uganda." canonical="/cars/inventory" />
       <section className="inventory-heading">
-        <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-motors" /> Grid Motors · Inventory</p>
+        <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-motors" /> Grid Motors · Vehicle selection</p>
         <div className="inventory-heading-row">
           <h1>Find your<br />next vehicle.</h1>
-          <p>Browse the current catalogue. Open a vehicle to see its gallery, available specifications and enquiry details.</p>
+          <p>Start with the models and specifications that fit your brief. Open a vehicle to review the available information, then confirm the details that matter to ownership.</p>
         </div>
       </section>
 
       <section className="inventory-controls" aria-label="Filter vehicles">
-        <label className="inventory-search">Search vehicles<input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Make, model or year" /></label>
+        <label className="inventory-search">Find a vehicle<input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Make, model or year" /></label>
         <label className="inventory-brand">Make<select value={selectedBrand} onChange={(event) => setSelectedBrand(event.target.value)}><option>All makes</option>{brands.map((brand) => <option key={brand}>{brand}</option>)}</select></label>
-        <label className="inventory-range">Maximum price <output>{maxPrice.toLocaleString()}</output><input type="range" min="0" max={absoluteMaxPrice} step={Math.max(1000, Math.round(absoluteMaxPrice / 100))} value={Math.min(maxPrice, absoluteMaxPrice)} onChange={(event) => setMaxPrice(Number(event.target.value))} /></label>
-        <label className="inventory-range">Maximum power <output>{maxHp} hp</output><input type="range" min="0" max={absoluteMaxHp} step={5} value={Math.min(maxHp, absoluteMaxHp)} onChange={(event) => setMaxHp(Number(event.target.value))} /></label>
+        <label className="inventory-range">Price range <output>{maxPrice.toLocaleString()}</output><input type="range" min="0" max={absoluteMaxPrice} step={Math.max(1000, Math.round(absoluteMaxPrice / 100))} value={Math.min(maxPrice, absoluteMaxPrice)} onChange={(event) => setMaxPrice(Number(event.target.value))} /></label>
+        <label className="inventory-range">Power range <output>{maxHp} hp</output><input type="range" min="0" max={absoluteMaxHp} step={5} value={Math.min(maxHp, absoluteMaxHp)} onChange={(event) => setMaxHp(Number(event.target.value))} /></label>
         <button type="button" className="inventory-reset" onClick={resetFilters}>Reset filters</button>
       </section>
 

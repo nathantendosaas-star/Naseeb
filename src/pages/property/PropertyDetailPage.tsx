@@ -61,7 +61,7 @@ function PropertyDetailContent({ property }: { property: Property }) {
       <section className="property-detail-content">
         <div className="property-detail-gallery"><MediaGallery images={gallery} alt={property.name} /></div>
         <aside className="property-detail-specs">
-          <p className="vertical-eyebrow">Project information</p>
+          <p className="vertical-eyebrow">Details to review</p>
           <dl>
             <div><dt>Category</dt><dd>{property.type}</dd></div>
             <div><dt>Location</dt><dd>{property.location}</dd></div>
@@ -70,11 +70,11 @@ function PropertyDetailContent({ property }: { property: Property }) {
             {property.bedrooms > 0 && <div><dt>Bedrooms</dt><dd>{property.bedrooms}</dd></div>}
           </dl>
           <a className="vertical-button vertical-button-dark" href={`https://wa.me/256750508658?text=${whatsappMessage}`} target="_blank" rel="noreferrer" onClick={() => void trackEvent("whatsapp_click", { source: "property_detail", itemId: property.id })}>Ask about this project</a>
-          <p className="property-detail-disclaimer">Availability, specifications and project details are confirmed by the Masembe Real Estate team.</p>
+          <p className="property-detail-disclaimer">Use the information shown as a starting point. Confirm current availability, specifications and any decision-critical details with the Masembe Real Estate team.</p>
         </aside>
       </section>
       <section className="property-detail-enquiry">
-        <div><p className="vertical-eyebrow">Direct enquiry</p><h2>Would you like more information?</h2><p>Send a message about this project and the team will follow up.</p></div>
+        <div><p className="vertical-eyebrow">Direct enquiry</p><h2>What would help you decide?</h2><p>Send a message about this project and the team will follow up.</p></div>
         <div className="car-detail-form-panel">
           {submitSuccess ? <div className="contact-success" role="status"><h3>Enquiry received.</h3><p>The Masembe Real Estate team will be in touch.</p><button type="button" onClick={() => setSubmitSuccess(false)}>Send another enquiry</button></div> : (
             <form className="contact-form" onSubmit={handleSubmit}>

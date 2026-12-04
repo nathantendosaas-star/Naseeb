@@ -2,7 +2,7 @@ import type { Property } from '@/data/properties';
 import { useState } from 'react';
 import { submitInquiry } from '@/hooks/useRealtimeDB';
 import { motion } from 'motion/react';
-import OptimizedImage from './OptimizedImage';
+import MediaGallery from './MediaGallery';
 import { toast } from 'react-hot-toast';
 
 export default function PropertyModalContent({ property }: { property: Property }) {
@@ -122,16 +122,8 @@ export default function PropertyModalContent({ property }: { property: Property 
           </motion.div>
         )}
         {activeTab === 'gallery' && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {property.gallery?.map((img: string, i: number) => (
-              <div key={i} className="aspect-[4/3] overflow-hidden rounded-lg bg-gray-100">
-                <OptimizedImage 
-                  src={img} 
-                  alt={`${property.name} gallery ${i + 1}`} 
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" 
-                />
-              </div>
-            ))}
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="w-full">
+            <MediaGallery images={property.gallery?.length ? property.gallery : [property.image]} alt={property.name} />
           </motion.div>
         )}
         {activeTab === 'inquire' && (

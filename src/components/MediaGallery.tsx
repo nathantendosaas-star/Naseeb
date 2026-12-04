@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
 import { getGitHubAssetUrl } from '../lib/githubAssets';
 import { cn } from '@/lib/utils';
@@ -14,6 +14,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const activeVideoRef = useRef<HTMLVideoElement>(null);
+  const swipeStartX = useRef<number | null>(null);
   const activeMedia = images[activeIndex] || images[0] || "";
   const activeIsVideo = /\.(mp4|webm|mov)(?:$|\?)/i.test(activeMedia);
 
@@ -24,7 +25,6 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
   useEffect(() => {
     const video = activeVideoRef.current;
     if (!video || !activeIsVideo || isLightboxOpen) return;
-
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
@@ -52,7 +52,6 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
 
   useEffect(() => {
     if (!isLightboxOpen) return;
-
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -69,13 +68,25 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
     };
   }, [isLightboxOpen, images.length]);
 
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % images.length);
+  const moveImage = (direction: number) => {
+    if (images.length < 2) return;
+    setActiveIndex((current) => (current + direction + images.length) % images.length);
   };
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
+  const beginSwipe = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    swipeStartX.current = event.clientX;
   };
+
+  const finishSwipe = (event: PointerEvent<HTMLElement>) => {
+    if (swipeStartX.current === null) return;
+    const distance = event.clientX - swipeStartX.current;
+    swipeStartX.current = null;
+    if (Math.abs(distance) < 42 || images.length < 2) return;
+    moveImage(distance < 0 ? 1 : -1);
+  };
+
+  const clearSwipe = () => { swipeStartX.current = null; };
 
   if (!images || images.length === 0) {
     return <div className="media-gallery-empty">No media available</div>;
@@ -83,8 +94,20 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
 
   return (
     <div className="media-gallery">
-      {/* Main Viewer */}
-      <div className="media-gallery-viewer">
+      <div
+        className="media-gallery-viewer"
+        onPointerDown={beginSwipe}
+        onPointerUp={finishSwipe}
+        onPointerCancel={clearSwipe}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") moveImage(1);
+          if (event.key === "ArrowLeft") moveImage(-1);
+        }}
+        tabIndex={images.length > 1 ? 0 : undefined}
+        role={images.length > 1 ? "group" : undefined}
+        aria-label={images.length > 1 ? `Swipe gallery for ${alt}` : undefined}
+        style={{ touchAction: "pan-y pinch-zoom" }}
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeIndex}
@@ -122,44 +145,29 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
           </motion.div>
         </AnimatePresence>
 
-        {/* Overlay Controls */}
-        
-        
+        {images.length > 1 && (
+          <>
+            <button type="button" className="media-gallery-nav media-gallery-prev" onClick={() => moveImage(-1)} aria-label="Previous media"><ChevronLeft size={24} /></button>
+            <button type="button" className="media-gallery-nav media-gallery-next" onClick={() => moveImage(1)} aria-label="Next media"><ChevronRight size={24} /></button>
+          </>
+        )}
+
         {!activeIsVideo && (
           <div className="media-gallery-controls">
-            <button
-              onClick={() => setIsLightboxOpen(true)}
-              className="media-gallery-control"
-              title="Expand View"
-            >
+            <button type="button" onClick={() => setIsLightboxOpen(true)} className="media-gallery-control" title="Expand View" aria-label="Expand image gallery">
               <Maximize2 size={18} />
             </button>
           </div>
         )}
 
         {images.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={handlePrev}
-              className="media-gallery-control media-gallery-prev"
-              aria-label="Previous media"
-            >
-              <ChevronLeft size={24} />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              className="media-gallery-control media-gallery-next"
-              aria-label="Next media"
-            >
-              <ChevronRight size={24} />
-            </button>
-          </>
+          <div className="media-gallery-swipe-cue" aria-live="polite">
+            <span>Explore gallery</span>
+            <span className="media-gallery-counter">{String(activeIndex + 1).padStart(2, "0")} <i>/</i> {String(images.length).padStart(2, "0")}</span>
+          </div>
         )}
       </div>
 
-      {/* Thumbnails */}
       {images.length > 1 && (
         <div className="media-gallery-thumbnails">
           {images.map((img, idx) => (
@@ -167,9 +175,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
               type="button"
               key={idx}
               onClick={() => setActiveIndex(idx)}
-              className={cn(
-                "media-gallery-thumb", activeIndex === idx ? "is-active" : ""
-              )}
+              className={cn("media-gallery-thumb", activeIndex === idx ? "is-active" : "")}
               aria-label={`Show media ${idx + 1} of ${images.length}`}
               aria-pressed={activeIndex === idx}
             >
@@ -183,7 +189,6 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
         </div>
       )}
 
-      {/* Lightbox Modal (Simulated simple version) */}
       <AnimatePresence>
         {isLightboxOpen && (
           <motion.div
@@ -195,16 +200,17 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
             aria-modal="true"
             aria-label={`${alt} full-screen media viewer`}
           >
-            <button
-              type="button"
-              onClick={() => setIsLightboxOpen(false)}
-              className="media-gallery-close"
-              aria-label="Close full-screen viewer"
-            >
+            <button type="button" onClick={() => setIsLightboxOpen(false)} className="media-gallery-close" aria-label="Close full-screen viewer">
               <X size={40} />
             </button>
 
-            <div className="media-gallery-lightbox-stage">
+            <div
+              className="media-gallery-lightbox-stage"
+              onPointerDown={beginSwipe}
+              onPointerUp={finishSwipe}
+              onPointerCancel={clearSwipe}
+              style={{ touchAction: "pan-y pinch-zoom" }}
+            >
               {activeIsVideo ? (
                 <video
                   key={activeMedia}
@@ -231,23 +237,15 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
                   referrerPolicy="no-referrer"
                 />
               )}
-
-              <button
-                type="button"
-                onClick={handlePrev}
-                className="media-gallery-lightbox-control media-gallery-lightbox-prev"
-                aria-label="Previous media"
-              >
-                <ChevronLeft size={60} />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                className="media-gallery-lightbox-control media-gallery-lightbox-next"
-                aria-label="Next media"
-              >
-                <ChevronRight size={60} />
-              </button>
+              {images.length > 1 && (
+                <>
+                  <button type="button" className="media-gallery-nav media-gallery-lightbox-nav media-gallery-prev" onClick={() => moveImage(-1)} aria-label="Previous media"><ChevronLeft size={30} /></button>
+                  <button type="button" className="media-gallery-nav media-gallery-lightbox-nav media-gallery-next" onClick={() => moveImage(1)} aria-label="Next media"><ChevronRight size={30} /></button>
+                  <div className="media-gallery-lightbox-counter">
+                    {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")} · Explore gallery
+                  </div>
+                </>
+              )}
             </div>
           </motion.div>
         )}
@@ -255,5 +253,3 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
     </div>
   );
 }
-
-import { X } from 'lucide-react';

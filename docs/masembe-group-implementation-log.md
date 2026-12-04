@@ -6,7 +6,8 @@
 - Branch: `feat/masembe-group-architecture`
 - Base: `main` (after merged PR #15)
 - Preview deployment: https://masembe-git-feat-masembe-7efdf7-nathantendosaas-9027s-projects.vercel.app
-- Deployment ID: `dpl_7FepcLTrNBka4ukUxC5WbASnmMTX`
+- Latest preview deployment ID: `dpl_6oLHkayDNjZa7gTzM9TgawTYskx3` (READY; includes the execution-log commit)
+- Initial code preview deployment ID: `dpl_7FepcLTrNBka4ukUxC5WbASnmMTX` (READY)
 - Build commit: `1f88089d06a348103b2ab5931fdc89f8b506c53d`
 - Status: PR open; not merged.
 
@@ -26,7 +27,7 @@
 - Vercel `tsc -b` completed successfully (the Vite build ran afterward, confirming the TypeScript stage passed).
 - Vite production build completed successfully.
 - `scripts/prerender-seo.mjs` generated static SEO entry points for 16 routes.
-- Vercel preview reached `READY`.
+- Vercel preview reached `READY` on the initial code commit and again after the documentation-only execution-log commit.
 - Browser route verification was attempted but Vercel Deployment Protection redirected the browser to Vercel login. No login or protection bypass was attempted; page rendering and live head metadata remain unverified in the browser.
 - Build output emitted the existing Vite warning about JavaScript chunks larger than 500 kB. Track bundle optimisation separately; do not expand this PR into a dependency or architecture rewrite.
 

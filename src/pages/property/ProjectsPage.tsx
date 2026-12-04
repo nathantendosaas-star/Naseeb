@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import OptimizedImage from "../../components/OptimizedImage";
 import SEO from "../../components/SEO";
@@ -30,54 +30,68 @@ function ProjectCard({
     return stills.length ? stills : [project.image];
   }, [project.gallery, project.image]);
   const [activeImage, setActiveImage] = useState(0);
+  const swipeStartX = useRef<number | null>(null);
+
   const moveImage = (direction: number) => {
     setActiveImage((current) => (current + direction + images.length) % images.length);
   };
 
+  const finishSwipe = (endX: number) => {
+    if (swipeStartX.current === null) return;
+    const distance = endX - swipeStartX.current;
+    swipeStartX.current = null;
+    if (Math.abs(distance) < 42 || images.length < 2) return;
+    moveImage(distance < 0 ? 1 : -1);
+  };
+
+  const reversed = index % 2 === 1;
+
   return (
-    <article className="group grid min-w-0 gap-5 border-t border-[#1c201d]/20 pt-5 md:grid-cols-[minmax(0,1.2fr)_minmax(260px,.8fr)] md:gap-10 md:pt-7">
-      <div className="relative min-w-0 overflow-hidden bg-[#dfe2da]">
-        <div className="relative aspect-[16/10] overflow-hidden">
+    <article className={`group grid min-w-0 items-center gap-7 border-t border-[#1c201d]/20 pt-7 md:gap-10 md:pt-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(280px,.88fr)] lg:gap-14 ${reversed ? "lg:grid-cols-[minmax(280px,.88fr)_minmax(0,1.12fr)]" : ""}`}>
+      <div
+        className={`relative min-w-0 overflow-hidden bg-[#dfe2da] ${reversed ? "lg:order-2 lg:translate-y-10" : "lg:-translate-y-2"}`}
+        role="group"
+        aria-label={`Swipe gallery for ${project.name}`}
+        tabIndex={0}
+        onPointerDown={(event) => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          swipeStartX.current = event.clientX;
+        }}
+        onPointerUp={(event) => finishSwipe(event.clientX)}
+        onPointerCancel={() => { swipeStartX.current = null; }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") moveImage(1);
+          if (event.key === "ArrowLeft") moveImage(-1);
+        }}
+        style={{ touchAction: "pan-y pinch-zoom" }}
+      >
+        <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[5/4]">
           <OptimizedImage
             key={images[activeImage]}
             src={images[activeImage]}
             alt={project.name}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+            className="absolute inset-0 h-full w-full"
+            priority={index < 2}
           />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111713]/65 via-transparent to-[#111713]/10" />
           <span className="absolute left-4 top-4 bg-[#eceee8] px-3 py-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#1c201d]">
             {label}
           </span>
-          {images.length > 1 && (
-            <div className="absolute bottom-4 right-4 flex gap-2">
-              <button
-                type="button"
-                onClick={() => moveImage(-1)}
-                aria-label={`Previous image for ${project.name}`}
-                className="grid h-10 w-10 place-items-center bg-[#eceee8] text-[#1c201d] transition-colors hover:bg-[#f2be1a]"
-              >
-                <ArrowLeft size={17} />
-              </button>
-              <button
-                type="button"
-                onClick={() => moveImage(1)}
-                aria-label={`Next image for ${project.name}`}
-                className="grid h-10 w-10 place-items-center bg-[#eceee8] text-[#1c201d] transition-colors hover:bg-[#f2be1a]"
-              >
-                <ArrowRight size={17} />
-              </button>
-            </div>
-          )}
-        </div>
-        <div className="flex items-center justify-between border-t border-[#1c201d]/15 px-3 py-2 text-[10px] uppercase tracking-[.16em] text-[#5a6159]">
-          <span>Masembe Real Estate</span>
-          <span>{String(activeImage + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span>
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-4 pb-4 pt-12 text-[#eceee8] sm:px-5 sm:pb-5">
+            <span className="text-[9px] font-semibold uppercase tracking-[.2em] text-white/75">
+              {images.length > 1 ? "Swipe to explore" : "Project gallery"}
+            </span>
+            <span className="font-mono text-xs tabular-nums">
+              {String(activeImage + 1).padStart(2, "0")} <span className="text-white/50">/</span> {String(images.length).padStart(2, "0")}
+            </span>
+          </div>
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col justify-between gap-8 py-1 md:py-3">
+      <div className={`flex min-w-0 flex-col justify-between gap-8 py-1 md:py-3 ${reversed ? "lg:order-1 lg:pl-5" : "lg:pr-8"}`}>
         <div>
-          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[.2em] text-[#777f75]">
-            Project {String(index + 1).padStart(2, "0")} <span className="mx-2 text-[#f2be1a]">/</span> {project.type}
+          <p className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.2em] text-[#777f75]">
+            Project {String(index + 1).padStart(2, "0")} <span className="h-px w-8 bg-[#f2be1a]" /> {project.type}
           </p>
           <h2 className="max-w-[13ch] text-3xl font-semibold leading-[.98] tracking-[-.055em] text-[#1c201d] sm:text-4xl lg:text-5xl">
             {project.name}
@@ -116,7 +130,7 @@ export default function ProjectsPage() {
   const filters: Filter[] = ["All", "Residential", "Developments", "Commercial", "Future concepts"];
 
   return (
-    <main className="min-h-screen bg-[#eceee8] px-5 pb-24 pt-28 text-[#1c201d] sm:px-8 lg:px-14">
+    <main className="min-h-screen overflow-x-clip bg-[#eceee8] px-5 pb-24 pt-28 text-[#1c201d] sm:px-8 lg:px-14">
       <SEO
         title="Explore Projects | Masembe Real Estate"
         description="Explore the Masembe Real Estate project collection, from residential properties and ongoing developments to commercial and future concepts."
@@ -162,7 +176,7 @@ export default function ProjectsPage() {
           </div>
         </div>
 
-        <div className="space-y-12">
+        <div className="space-y-14 lg:space-y-24">
           {displayProjects.map((item) => (
             <ProjectCard
               key={item.project.id}

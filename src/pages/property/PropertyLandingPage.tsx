@@ -1,162 +1,84 @@
-import { motion } from 'motion/react';
-import { Link } from 'react-router-dom';
-import { Building2, MapPin, Key } from 'lucide-react';
-import OptimizedImage from '../../components/OptimizedImage';
-import SEO from '../../components/SEO';
+import { Link } from "react-router-dom";
+import SEO from "../../components/SEO";
+import OptimizedImage from "../../components/OptimizedImage";
+import { properties } from "../../data/properties";
+
+const fieldNotes = [
+  { title: "Build with the plot", body: "We look at what a site can support, then shape the development around the land, the surrounding area and the people who will use it.", image: "/assets/new_re/IMG-20260408-WA0007.jpg", alt: "Masembe residential development concept", caption: "Masembe Real Estate · Residential development", ratio: "property-note-wide" },
+  { title: "From ground to structure", body: "The work is visible at every stage: site preparation, construction and the decisions that turn a drawing into a usable place.", image: "/assets/new_re/IMG-20260408-WA0012.jpg", alt: "Concrete being poured during construction work", caption: "Masembe Real Estate · Construction", ratio: "property-note-tall" },
+  { title: "A place in the city", body: "Residential and commercial spaces should respond to how Kampala is growing, making careful use of land without losing sight of everyday life.", image: "/assets/new_re/IMG-20260408-WA0024.jpg", alt: "Architectural rendering of a modern Masembe residential building", caption: "Masembe Real Estate · Architectural concept", ratio: "property-note-wide" },
+];
+const collectionRoutes = [
+  { id: "luxury-apartments", path: "/property/luxury", label: "Residential", description: "Homes and apartment concepts." },
+  { id: "construction-portfolio", path: "/property/ongoing", label: "Developments", description: "Work in progress and construction." },
+  { id: "commercial-plaza", path: "/property/commercial", label: "Commercial", description: "Commercial and mixed-use spaces." },
+  { id: "innovation-plans", path: "/property/future", label: "Future concepts", description: "Ideas and architectural concepts." },
+];
 
 export default function PropertyLandingPage() {
   return (
-    <div className="flex-grow flex flex-col bg-[#0a0a0a] text-white pt-24">
-      <SEO 
-        title="Masembe Real Estate | Luxury Living"
-        description="Visionary real estate development in Uganda. Specializing in Smart Density, vertical integration, and sustainable urban landmarks."
-        canonical="/property"
-      />
-      {/* Hero Section */}
-      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden px-6">
-        <div className="absolute inset-0 z-0 opacity-30">
-          <video 
-            src="/re-bg.mp4" 
-            autoPlay 
-            loop 
-            muted 
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover"
-          />
-        </div>
-        
-        <div className="relative z-10 max-w-5xl text-center">
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-xs font-black uppercase tracking-[0.4em] text-[#d4af37] mb-6"
-          >
-            Luxury Living Reimagined
-          </motion.p>
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter leading-[0.85]"
-          >
-            Masembe <br /> <span className="text-[#d4af37]">Real Estate</span>
-          </motion.h1>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="mt-12 flex flex-col md:flex-row items-center justify-center gap-6"
-          >
-            <Link
-              to="/property/projects"
-              className="px-12 py-5 border-2 border-[#d4af37] text-[#d4af37] text-sm font-black uppercase tracking-widest hover:bg-[#d4af37] hover:text-black transition-all"
-            >
-              Explore Projects
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Stats/Features */}
-      <section className="py-24 px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-12 max-w-7xl mx-auto w-full">
-        <div className="space-y-4">
-          <div className="w-12 h-12 bg-[#d4af37]/10 flex items-center justify-center text-[#d4af37] rounded-full">
-            <Building2 size={24} />
-          </div>
-          <h3 className="text-xl font-black uppercase tracking-tighter">Iconic Developments</h3>
-          <p className="text-gray-400 text-sm leading-relaxed">
-            We build landmarks that reshape the skyline, combining modern innovation with structural excellence.
-          </p>
-        </div>
-        <div className="space-y-4">
-          <div className="w-12 h-12 bg-[#d4af37]/10 flex items-center justify-center text-[#d4af37] rounded-full">
-            <MapPin size={24} />
-          </div>
-          <h3 className="text-xl font-black uppercase tracking-tighter">Prime Locations</h3>
-          <p className="text-gray-400 text-sm leading-relaxed">
-            Strategically positioning our commercial and residential projects in the most high-value zones across the city.
-          </p>
-        </div>
-        <div className="space-y-4">
-          <div className="w-12 h-12 bg-[#d4af37]/10 flex items-center justify-center text-[#d4af37] rounded-full">
-            <Key size={24} />
-          </div>
-          <h3 className="text-xl font-black uppercase tracking-tighter">Integrated Construction</h3>
-          <p className="text-gray-400 text-sm leading-relaxed">
-            Mastering the development lifecycle from initial design to final realization of world-class commercial plazas.
-          </p>
-        </div>
-      </section>
-
-      {/* The Masembe Standard */}
-      <section className="py-24 px-6 md:px-12 bg-white/5 border-y border-white/10 overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row gap-16 items-center">
-            <div className="w-full md:w-1/2">
-              <span className="text-xs font-black uppercase tracking-[0.4em] text-[#d4af37] mb-8 block">The Masembe Standard</span>
-              <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-8 leading-none">Smart Density <br />Development</h2>
-              <p className="text-lg text-gray-400 leading-relaxed mb-12">
-                By recognizing that land is a finite resource while the economy continues to expand, we focus on maximizing the utility of small land parcels (e.g., 100x100) to create high-value, sustainable urban environments.
-              </p>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                <div>
-                  <h4 className="text-[#d4af37] font-bold uppercase tracking-widest text-xs mb-4">Vertical Integration</h4>
-                  <p className="text-sm text-gray-500 leading-relaxed">Utilizing multi-story designs like 4-story commercial hubs and 12-unit apartment blocks to increase density without sacrificing quality.</p>
-                </div>
-                <div>
-                  <h4 className="text-[#d4af37] font-bold uppercase tracking-widest text-xs mb-4">Eco-Density</h4>
-                  <p className="text-sm text-gray-500 leading-relaxed">Integrating LED lighting, modern glass holdings, and green urbanism to ensure high-density areas remain breathable and aesthetic.</p>
-                </div>
-                <div>
-                  <h4 className="text-[#d4af37] font-bold uppercase tracking-widest text-xs mb-4">Precision Engineering</h4>
-                  <p className="text-sm text-gray-500 leading-relaxed">Maximizing foundation strength and structural integrity to support vertical growth on smaller footprints.</p>
-                </div>
-                <div>
-                  <h4 className="text-[#d4af37] font-bold uppercase tracking-widest text-xs mb-4">Economic Catalyst</h4>
-                  <p className="text-sm text-gray-500 leading-relaxed">Turning underutilized small plots into profitable commercial centers directly supporting Uganda’s economic trajectory.</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="w-full md:w-1/2 relative">
-                <div className="aspect-[4/5] bg-white/10 rounded-sm overflow-hidden relative">
-                    <OptimizedImage 
-                        src="/assets/realestate/construction/IMG-20260408-WA0011 (1).jpg" 
-                        alt="Smart Density" 
-                        className="w-full h-full grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent opacity-60" />
-                </div>
-                {/* Decorative element */}
-                <div className="absolute -bottom-8 -right-8 w-48 h-48 border border-[#d4af37]/30 -z-10" />
-            </div>
+    <main className="property-page">
+      <SEO title="Masembe Real Estate | Developments in Kampala" description="Explore Masembe Real Estate's residential, commercial and development work in Kampala, Uganda." canonical="/property" />
+      <div className="premium-vertical-track premium-vertical-track-estate">
+      <section className="property-hero property-hero-premium">
+        <div className="property-hero-copy">
+          <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> Masembe Real Estate · Kampala, Uganda</p>
+          <h1>Built up,<br />not out.</h1>
+          <p>We develop residential and commercial spaces with a clear view of the land they stand on and the city around them.</p>
+          <div className="vertical-actions">
+            <Link to="/property/projects" className="vertical-button vertical-button-dark">Explore projects</Link>
+            <Link to="/contact" className="vertical-text-link">Discuss a site or development</Link>
           </div>
         </div>
+        <figure className="property-hero-figure">
+          <OptimizedImage src="/assets/new_re/IMG-20260408-WA0007.jpg" alt="Masembe residential development concept" priority className="property-hero-image" />
+          <figcaption>Residential development · Masembe Real Estate</figcaption>
+        </figure>
+        <span className="property-hero-side-note">Land / Design / Development</span>
       </section>
-
-      {/* Showcase Call to Action */}
-      <section className="relative py-40 px-6 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <OptimizedImage 
-            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=2000" 
-            alt="Luxury Interior" 
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-transparent to-[#0a0a0a]" />
+      </div>
+      <section className="property-intro">
+        <div className="property-intro-title">
+          <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> The approach</p>
+          <h2>Land is fixed.<br />Cities grow.</h2>
         </div>
-        
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-12 italic">"Architecture should speak of its time and place, but yearn for timelessness."</h2>
-          <Link 
-            to="/property/projects"
-            className="inline-block px-16 py-6 bg-white text-black text-sm font-black uppercase tracking-widest hover:bg-[#d4af37] transition-colors"
-          >
-            Discover Your Next Investment
-          </Link>
+        <p className="property-intro-copy">Our work starts with a site and a question: how can this land serve its purpose well? From residential concepts to commercial development, we focus on thoughtful use of space and a clear route from idea to delivery.</p>
+      </section>
+      <section className="property-fieldnotes">
+        <div className="property-section-heading"><p className="vertical-eyebrow">Field notes</p><h2>Consider the whole site.</h2></div>
+        <div className="property-note-grid">
+          {fieldNotes.map((note) => (
+            <article className="property-note" key={note.title}>
+              <div className={note.ratio}><OptimizedImage src={note.image} alt={note.alt} className="property-note-image" /></div>
+              <p className="property-caption">{note.caption}</p><h3>{note.title}</h3><p>{note.body}</p>
+            </article>
+          ))}
         </div>
       </section>
-    </div>
+      <section className="property-collections">
+        <div className="property-section-heading"><p className="vertical-eyebrow">The collection</p><h2>Explore the work.</h2></div>
+        <div className="property-collection-list">
+          {collectionRoutes.map((item) => {
+            const project = properties.find((property) => property.id === item.id);
+            if (!project) return null;
+            return (
+              <Link className="property-collection-row" to={item.path} key={item.id}>
+                <div className="property-collection-image"><OptimizedImage src={project.image} alt={project.name} /></div>
+                <div className="property-collection-copy"><span>{item.label}</span><h3>{project.name}</h3><p>{item.description}</p></div>
+                <span className="property-collection-open" aria-hidden="true">↗</span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+      <section className="property-closing">
+        <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> Start a conversation</p>
+        <h2>Have a site in mind?</h2>
+        <div className="vertical-actions">
+          <a className="vertical-button vertical-button-light" href="https://wa.me/256750508658?text=Hello%20Masembe%20Real%20Estate%2C%20I%27d%20like%20to%20discuss%20a%20property%20project." target="_blank" rel="noreferrer">Message the team</a>
+          <Link className="vertical-text-link vertical-text-link-light" to="/contact">Send an enquiry</Link>
+        </div>
+      </section>
+    </main>
   );
 }

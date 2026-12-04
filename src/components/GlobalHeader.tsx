@@ -27,7 +27,7 @@ export default function GlobalHeader() {
   useEffect(() => setMenuOpen(false), [location.pathname]);
 
   return (
-    <header className={"site-header " + (scrolled || !isHome ? "site-header-solid" : "site-header-clear")}>
+    <header className={"site-header " + (scrolled || !isHome ? "site-header-solid" : "site-header-clear site-header-home")}>
       <Link to="/" className="site-wordmark" aria-label="Masembe Group home">Masembe<span>.</span></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         {links.map((link) => (

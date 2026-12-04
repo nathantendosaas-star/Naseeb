@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { cn } from '../lib/utils';
+import { getGitHubAssetUrl } from '../lib/githubAssets';
 
 interface OptimizedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   priority?: boolean;
@@ -77,7 +78,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
         <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-black/5 via-black/10 to-black/5" />
       )}
       <img
-        src={src}
+        src={getGitHubAssetUrl(src)}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         // @ts-ignore

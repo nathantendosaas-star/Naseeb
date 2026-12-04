@@ -1,17 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { useMotionValue, useScroll, useTransform } from "motion/react";
 import { trackEvent } from "../lib/trackEvent";
 import SEO from "../components/SEO";
-import PlotExtrusion from "../components/home/PlotExtrusion";
 import { EstateChapter, MotorsChapter, ClosingStatement } from "../components/home/HomeChapters";
 
 const HomeCMSProbe = lazy(() => import("../components/home/HomeCMSProbe"));
 
 export default function ZeroPage() {
-  const heroTrack = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const [staticMotion, setStaticMotion] = useState(false);
   const [loadCmsProbe, setLoadCmsProbe] = useState(false);
   const [showInquiry, setShowInquiry] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -23,19 +19,6 @@ export default function ZeroPage() {
     message: "",
     preferredContact: "whatsapp",
   });
-
-  const { scrollYProgress } = useScroll({
-    target: heroTrack,
-    offset: ["start start", "end end"],
-  });
-  const heroProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const finishedProgress = useMotionValue(1);
-
-  useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setStaticMotion(reducedMotion || Boolean(connection?.saveData));
-  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLoadCmsProbe(true), 2400);
@@ -140,26 +123,38 @@ export default function ZeroPage() {
         canonical="/"
       />
       <main className="survey-home">
-        <div className={staticMotion ? "hero-track hero-track-static" : "hero-track"} ref={heroTrack}>
-          <section className="survey-hero" aria-labelledby="home-title">
-            <div className="hero-copy">
-              <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group of Companies</p>
-              <h1 id="home-title">One plot.<br />Twelve homes.</h1>
-              <p className="hero-subtitle">We build up, not out: four-storey commercial hubs and twelve-unit apartment blocks on small Ugandan plots.</p>
-              <div className="hero-actions">
-                <Link className="survey-button" to="/property" onClick={() => void trackEvent("door_estate_click")}>
-                  <span className="peg peg-estate" /> Explore developments
-                </Link>
-                <Link className="survey-button survey-button-outline" to="/cars" onClick={() => void trackEvent("door_motors_click")}>
-                  <span className="peg peg-motors" /> Browse the showroom
-                </Link>
-              </div>
-              <p className="hero-scroll-note"><span className="peg peg-estate" /> Scroll to build the plot</p>
+        <div className="premium-home-track">
+        <section className="survey-hero survey-hero-media survey-hero-premium" aria-labelledby="home-title">
+          <img
+            className="survey-hero-image"
+            src="https://raw.githubusercontent.com/nathantendosaas-star/Naseeb/main/public/assets/new_re/IMG-20260408-WA0024.jpg"
+            alt="Architectural rendering of a Masembe residential development"
+            fetchPriority="high"
+            decoding="async"
+            width="1080"
+            height="1440"
+          />
+          <div className="survey-hero-shade" aria-hidden="true" />
+          <div className="hero-copy">
+            <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group of Companies · Kampala, Uganda</p>
+            <h1 id="home-title">One plot.<br />Twelve homes.</h1>
+            <p className="premium-hero-slogan">Innovating urban density.<br />Sustainable growth.</p>
+            <p className="hero-subtitle">We build up, not out — creating considered spaces and sourcing exceptional vehicles through two focused businesses.</p>
+            <div className="hero-actions">
+              <Link className="survey-button premium-door-estate" to="/property" onClick={() => void trackEvent("door_estate_click")}>
+                <span className="peg peg-estate" /> Explore developments
+              </Link>
+              <Link className="survey-button survey-button-outline premium-door-motors" to="/cars" onClick={() => void trackEvent("door_motors_click")}>
+                <span className="peg peg-motors" /> Browse the showroom
+              </Link>
             </div>
-            <div className="hero-visual">
-              <PlotExtrusion progress={staticMotion ? finishedProgress : heroProgress} />
-            </div>
-          </section>
+            <p className="hero-scroll-note"><span className="peg peg-estate" /> Kampala, Uganda · Real estate and motors</p>
+          </div>
+          <div className="survey-hero-caption">
+            <span>Masembe Group</span>
+            <span>Real Estate · Grid Motors</span>
+          </div>
+        </section>
         </div>
 
         <EstateChapter />

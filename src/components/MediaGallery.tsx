@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
+import { getGitHubAssetUrl } from '../lib/githubAssets';
 import { cn } from '@/lib/utils';
 
 interface MediaGalleryProps {
@@ -12,6 +13,61 @@ interface MediaGalleryProps {
 export default function MediaGallery({ images, alt = "Media gallery item" }: MediaGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const activeVideoRef = useRef<HTMLVideoElement>(null);
+  const activeMedia = images[activeIndex] || images[0] || "";
+  const activeIsVideo = /\.(mp4|webm|mov)(?:$|\?)/i.test(activeMedia);
+
+  useEffect(() => {
+    if (activeIndex >= images.length) setActiveIndex(0);
+  }, [activeIndex, images.length]);
+
+  useEffect(() => {
+    const video = activeVideoRef.current;
+    if (!video || !activeIsVideo || isLightboxOpen) return;
+
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+          if (video.currentTime > 0 && video.ended) video.currentTime = 0;
+          const playback = video.play();
+          if (playback) playback.catch(() => {});
+        } else {
+          video.pause();
+          video.currentTime = 0;
+        }
+      });
+    }, { threshold: [0, 0.25, 0.6, 1] });
+
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+      video.currentTime = 0;
+    };
+  }, [activeIndex, activeIsVideo, isLightboxOpen]);
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsLightboxOpen(false);
+      if (event.key === "ArrowRight" && images.length > 1) setActiveIndex((current) => (current + 1) % images.length);
+      if (event.key === "ArrowLeft" && images.length > 1) setActiveIndex((current) => (current - 1 + images.length) % images.length);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isLightboxOpen, images.length]);
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % images.length);
@@ -22,17 +78,13 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
   };
 
   if (!images || images.length === 0) {
-    return (
-      <div className="aspect-[16/9] w-full bg-zinc-100 dark:bg-zinc-900 rounded-2xl flex items-center justify-center border border-dashed border-zinc-300 dark:border-zinc-800">
-        <p className="text-zinc-400 font-bold uppercase tracking-widest text-xs">No media available</p>
-      </div>
-    );
+    return <div className="media-gallery-empty">No media available</div>;
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="media-gallery">
       {/* Main Viewer */}
-      <div className="relative aspect-[16/9] w-full bg-zinc-100 dark:bg-zinc-900 rounded-2xl overflow-hidden group shadow-2xl">
+      <div className="media-gallery-viewer">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeIndex}
@@ -40,77 +92,92 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full"
+            className="media-gallery-active"
           >
-            <OptimizedImage 
-              src={images[activeIndex]} 
-              alt={`${alt} ${activeIndex + 1}`} 
-              priority
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
+            {activeIsVideo ? (
+              <video
+                key={activeMedia}
+                src={getGitHubAssetUrl(activeMedia)}
+                ref={activeVideoRef}
+                muted
+                playsInline
+                loop
+                preload="metadata"
+                controlsList="nodownload noplaybackrate noremoteplayback"
+                disablePictureInPicture
+                disableRemotePlayback
+                onContextMenu={(event) => event.preventDefault()}
+                className="h-full w-full bg-black object-contain"
+                aria-label={`${alt} video ${activeIndex + 1}`}
+              />
+            ) : (
+              <OptimizedImage
+                src={activeMedia}
+                alt={`${alt} ${activeIndex + 1}`}
+                priority
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+            )}
           </motion.div>
         </AnimatePresence>
 
         {/* Overlay Controls */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
         
-        <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <button 
-            onClick={() => setIsLightboxOpen(true)}
-            className="p-3 bg-white/10 backdrop-blur-md hover:bg-white/20 text-white rounded-full transition-all pointer-events-auto"
-            title="Expand View"
-          >
-            <Maximize2 size={18} />
-          </button>
-        </div>
+        
+        {!activeIsVideo && (
+          <div className="media-gallery-controls">
+            <button
+              onClick={() => setIsLightboxOpen(true)}
+              className="media-gallery-control"
+              title="Expand View"
+            >
+              <Maximize2 size={18} />
+            </button>
+          </div>
+        )}
 
         {images.length > 1 && (
           <>
-            <button 
+            <button
+              type="button"
               onClick={handlePrev}
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-4 bg-white/10 backdrop-blur-md hover:bg-white/20 text-white rounded-full transition-all opacity-0 group-hover:opacity-100 pointer-events-auto"
+              className="media-gallery-control media-gallery-prev"
+              aria-label="Previous media"
             >
               <ChevronLeft size={24} />
             </button>
-            <button 
+            <button
+              type="button"
               onClick={handleNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-4 bg-white/10 backdrop-blur-md hover:bg-white/20 text-white rounded-full transition-all opacity-0 group-hover:opacity-100 pointer-events-auto"
+              className="media-gallery-control media-gallery-next"
+              aria-label="Next media"
             >
               <ChevronRight size={24} />
             </button>
           </>
         )}
-        
-        {/* Progress Bar */}
-        <div className="absolute bottom-0 left-0 h-1 bg-white/10 w-full z-20">
-          <motion.div 
-            className="h-full bg-white"
-            initial={{ width: 0 }}
-            animate={{ width: `${((activeIndex + 1) / images.length) * 100}%` }}
-            transition={{ duration: 0.3 }}
-          />
-        </div>
       </div>
 
       {/* Thumbnails */}
       {images.length > 1 && (
-        <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+        <div className="media-gallery-thumbnails">
           {images.map((img, idx) => (
             <button
+              type="button"
               key={idx}
               onClick={() => setActiveIndex(idx)}
               className={cn(
-                "relative shrink-0 w-24 md:w-32 aspect-[16/9] rounded-lg overflow-hidden border-2 transition-all duration-300",
-                activeIndex === idx ? "border-white ring-2 ring-black/5 scale-105 z-10" : "border-transparent opacity-50 hover:opacity-100"
+                "media-gallery-thumb", activeIndex === idx ? "is-active" : ""
               )}
+              aria-label={`Show media ${idx + 1} of ${images.length}`}
+              aria-pressed={activeIndex === idx}
             >
-              <OptimizedImage 
-                src={img} 
-                alt={`${alt} thumb ${idx + 1}`} 
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
+              {/\.(mp4|webm|mov)(?:$|\?)/i.test(img) ? (
+                <video src={getGitHubAssetUrl(img)} muted playsInline preload="none" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback onContextMenu={(event) => event.preventDefault()} className="h-full w-full object-cover" aria-hidden="true" />
+              ) : (
+                <OptimizedImage src={img} alt={`${alt} thumb ${idx + 1}`} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+              )}
             </button>
           ))}
         </div>
@@ -119,39 +186,65 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
       {/* Lightbox Modal (Simulated simple version) */}
       <AnimatePresence>
         {isLightboxOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[1000] bg-black/95 backdrop-blur-2xl flex items-center justify-center p-4 md:p-12"
+            className="media-gallery-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${alt} full-screen media viewer`}
           >
-            <button 
+            <button
+              type="button"
               onClick={() => setIsLightboxOpen(false)}
-              className="absolute top-8 right-8 text-white/40 hover:text-white transition-colors"
+              className="media-gallery-close"
+              aria-label="Close full-screen viewer"
             >
               <X size={40} />
             </button>
 
-            <div className="relative w-full h-full flex items-center justify-center">
-              <motion.img 
-                key={activeIndex}
-                src={images[activeIndex]} 
-                alt={`${alt} full`}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="max-w-full max-h-full object-contain"
-                referrerPolicy="no-referrer"
-              />
+            <div className="media-gallery-lightbox-stage">
+              {activeIsVideo ? (
+                <video
+                  key={activeMedia}
+                  src={getGitHubAssetUrl(activeMedia)}
+                  autoPlay
+                  muted
+                  playsInline
+                  loop
+                  controlsList="nodownload noplaybackrate noremoteplayback"
+                  disablePictureInPicture
+                  disableRemotePlayback
+                  onContextMenu={(event) => event.preventDefault()}
+                  className="max-w-full max-h-full object-contain"
+                  aria-label={`${alt} video`}
+                />
+              ) : (
+                <motion.img
+                  key={activeIndex}
+                  src={getGitHubAssetUrl(activeMedia)}
+                  alt={`${alt} full`}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="max-w-full max-h-full object-contain"
+                  referrerPolicy="no-referrer"
+                />
+              )}
 
-              <button 
+              <button
+                type="button"
                 onClick={handlePrev}
-                className="absolute left-0 top-1/2 -translate-y-1/2 text-white/20 hover:text-white transition-all"
+                className="media-gallery-lightbox-control media-gallery-lightbox-prev"
+                aria-label="Previous media"
               >
                 <ChevronLeft size={60} />
               </button>
-              <button 
+              <button
+                type="button"
                 onClick={handleNext}
-                className="absolute right-0 top-1/2 -translate-y-1/2 text-white/20 hover:text-white transition-all"
+                className="media-gallery-lightbox-control media-gallery-lightbox-next"
+                aria-label="Next media"
               >
                 <ChevronRight size={60} />
               </button>

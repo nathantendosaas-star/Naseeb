@@ -25,6 +25,16 @@ function resolveContext(path: string): ContextCopy {
     ],
     primary: { label: "Discuss this project", to: "/contact" }, secondary: { label: "Return to projects", to: "/property/projects" }
   };
+  if (path === "/property/projects") return {
+    eyebrow: "The Masembe project collection", title: "Compare each project by what matters to you.",
+    body: "Use the collection to find a relevant starting point, then look at location, intended use and project stage. The team can help clarify details that are not captured in a gallery or summary.",
+    signals: [
+      { title: "Find your category", body: "Start with residential, development, commercial or future concepts." },
+      { title: "Read the details", body: "Consider location, area and the status shown for each collection." },
+      { title: "Ask what is missing", body: "Confirm current availability and any project-specific information before deciding." }
+    ],
+    primary: { label: "Discuss a project", to: "/contact" }, secondary: { label: "Return to real estate", to: "/property" }
+  };
   if (path.startsWith("/property")) return {
     eyebrow: "A more considered property decision", title: "Every project makes more sense in context.",
     body: "A development should be understood through the site, its intended use, its stage and the needs of the people it is meant to serve. Explore the work, then ask the questions that are specific to your decision.",

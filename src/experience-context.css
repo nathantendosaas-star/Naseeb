@@ -61,3 +61,33 @@
  .motors-car-card,.inventory-card,.showroom-card,.property-collection-row,.property-note,.about-division { transition:none; }
  .motors-car-card:hover,.inventory-card:hover,.showroom-card:hover,.property-collection-row:hover,.property-note:hover,.about-division:hover { transform:none; }
 }
+
+/* Property detail mobile containment: keep intrinsic gallery/spec content inside the viewport. */
+@media(max-width:760px) {
+ .property-detail-page {
+   width:100%; max-width:100%; min-width:0; overflow-x:clip;
+   padding:7rem 1.15rem 3rem;
+ }
+ .property-detail-heading,.property-detail-content,.property-detail-enquiry {
+   width:100%; max-width:100%; min-width:0;
+ }
+ .property-detail-title-row {
+   display:grid; grid-template-columns:minmax(0,1fr); align-items:start;
+   gap:.8rem; width:100%; min-width:0;
+ }
+ .property-detail-title-row h1 {
+   min-width:0; max-width:100%; font-size:clamp(2.75rem,11vw,4.4rem);
+   overflow-wrap:anywhere;
+ }
+ .property-detail-title-row>p { max-width:100%; }
+ .property-detail-content { grid-template-columns:minmax(0,1fr); gap:1.6rem; }
+ .property-detail-gallery,.property-detail-specs,.property-detail-specs dl,
+ .property-detail-specs dl>div,.media-gallery,.media-gallery-viewer,.media-gallery-active {
+   width:100%; min-width:0; max-width:100%;
+ }
+ .media-gallery-thumbnails { max-width:100%; }
+ .property-detail-specs dl>div { flex-wrap:wrap; }
+ .property-detail-specs dd { max-width:65%; overflow-wrap:anywhere; }
+ .property-detail-enquiry { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+ .property-detail-enquiry>div,.property-detail-enquiry .car-detail-form-panel { min-width:0; max-width:100%; }
+}

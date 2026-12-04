@@ -115,6 +115,27 @@ function AppContent() {
   }, [location.pathname]);
 
   useEffect(() => {
+    const pageRoot = document.querySelector(".min-h-screen > main");
+    if (!pageRoot || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const targets = Array.from(pageRoot.querySelectorAll<HTMLElement>("section:not(.survey-hero), article"));
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("masembe-reveal-visible");
+          entry.target.classList.remove("masembe-reveal-pending");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    targets.forEach((target) => {
+      target.classList.add("masembe-reveal-pending");
+      observer.observe(target);
+    });
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
+  useEffect(() => {
     if (location.pathname === "/") return;
     const lenis = new Lenis({
       lerp: 0.07,

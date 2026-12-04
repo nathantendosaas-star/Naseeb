@@ -3,6 +3,13 @@ import { Link } from "react-router-dom";
 export default function Footer() {
   return (
     <footer className="title-block-footer">
+      <section className="footer-narrative" aria-labelledby="footer-narrative-title">
+        <div>
+          <p className="footer-narrative-kicker">Masembe Group · Kampala, Uganda</p>
+          <h2 id="footer-narrative-title">A more considered way to move through the world.</h2>
+        </div>
+        <p className="footer-narrative-copy">Property shapes where life happens. Mobility shapes how it moves. We bring both disciplines together with a focus on clear information, thoughtful choices and conversations that begin with what matters to you.</p>
+      </section>
       <div className="title-block-grid">
         <section className="title-block-cell title-block-project">
           <span>Project</span>

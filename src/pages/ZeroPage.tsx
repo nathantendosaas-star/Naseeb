@@ -123,7 +123,8 @@ export default function ZeroPage() {
         canonical="/"
       />
       <main className="survey-home">
-        <section className="survey-hero survey-hero-media" aria-labelledby="home-title">
+        <div className="premium-home-track">
+        <section className="survey-hero survey-hero-media survey-hero-premium" aria-labelledby="home-title">
           <img
             className="survey-hero-image"
             src="https://raw.githubusercontent.com/nathantendosaas-star/Naseeb/main/public/assets/new_re/IMG-20260408-WA0024.jpg"
@@ -135,9 +136,10 @@ export default function ZeroPage() {
           />
           <div className="survey-hero-shade" aria-hidden="true" />
           <div className="hero-copy">
-            <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group of Companies</p>
+            <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group of Companies · Kampala, Uganda</p>
             <h1 id="home-title">One plot.<br />Twelve homes.</h1>
-            <p className="hero-subtitle">We build up, not out: four-storey commercial hubs and twelve-unit apartment blocks on small Ugandan plots.</p>
+            <p className="premium-hero-slogan">Innovating urban density.<br />Sustainable growth.</p>
+            <p className="hero-subtitle">We build up, not out — creating considered spaces and sourcing exceptional vehicles through two focused businesses.</p>
             <div className="hero-actions">
               <Link className="survey-button" to="/property" onClick={() => void trackEvent("door_estate_click")}>
                 <span className="peg peg-estate" /> Explore developments
@@ -149,10 +151,11 @@ export default function ZeroPage() {
             <p className="hero-scroll-note"><span className="peg peg-estate" /> Kampala, Uganda · Real estate and motors</p>
           </div>
           <div className="survey-hero-caption">
-            <span>Masembe Real Estate</span>
-            <span>Residential development</span>
+            <span>Masembe Group</span>
+            <span>Real Estate · Grid Motors</span>
           </div>
         </section>
+        </div>
 
         <EstateChapter />
         <MotorsChapter />

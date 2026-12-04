@@ -19,7 +19,8 @@ export default function PropertyLandingPage() {
   return (
     <main className="property-page">
       <SEO title="Masembe Real Estate | Developments in Kampala" description="Explore Masembe Real Estate's residential, commercial and development work in Kampala, Uganda." canonical="/property" />
-      <section className="property-hero">
+      <div className="premium-vertical-track premium-vertical-track-estate">
+      <section className="property-hero property-hero-premium">
         <div className="property-hero-copy">
           <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> Masembe Real Estate · Kampala, Uganda</p>
           <h1>Built up,<br />not out.</h1>
@@ -35,6 +36,7 @@ export default function PropertyLandingPage() {
         </figure>
         <span className="property-hero-side-note">Land / Design / Development</span>
       </section>
+      </div>
       <section className="property-intro">
         <div className="property-intro-title">
           <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> The approach</p>

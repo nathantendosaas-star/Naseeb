@@ -20,10 +20,12 @@ const CommercialPlazaPage = lazy(() => import("./pages/property/CommercialPlazaP
 const FutureConceptsPage = lazy(() => import("./pages/property/FutureConceptsPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
+const InitiativesPage = lazy(() => import("./pages/InitiativesPage"));
+const MasembeFoundationPage = lazy(() => import("./pages/MasembeFoundationPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
-import GlobalHeader from "./components/GlobalHeader";
+import HeaderRouter from "./components/HeaderRouter";
 import WhatsAppCTA from "./components/WhatsAppCTA";
 import Footer from "./components/Footer";
 import ExperienceContext from "./components/ExperienceContext";
@@ -66,6 +68,8 @@ function AnimatedRoutes() {
           <Route path="/property/commercial" element={<PageTransition><CommercialPlazaPage /></PageTransition>} />
           <Route path="/property/future" element={<PageTransition><FutureConceptsPage /></PageTransition>} />
           <Route path="/property/detail/:id" element={<PageTransition><PropertyDetailPage /></PageTransition>} />
+          <Route path="/initiatives" element={<PageTransition><InitiativesPage /></PageTransition>} />
+          <Route path="/initiatives/masembe-foundation" element={<PageTransition><MasembeFoundationPage /></PageTransition>} />
           <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
           <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
           <Route path="/admin" element={<PageTransition><AdminPage /></PageTransition>} />
@@ -106,12 +110,16 @@ function AppContent() {
       ? "estate"
       : path.startsWith("/cars")
         ? "motors"
-        : "group";
+        : path.startsWith("/initiatives")
+          ? "foundation"
+          : "group";
     document.body.className = path === "/"
       ? ""
       : path.startsWith("/cars")
         ? "theme-auto"
-        : "theme-re";
+        : path.startsWith("/initiatives")
+          ? "theme-foundation"
+          : "theme-re";
   }, [location.pathname]);
 
   useEffect(() => {
@@ -163,13 +171,13 @@ function AppContent() {
       {trackingEnabled && <Suspense fallback={null}><TrackingBridge /></Suspense>}
       <ScrollToTop lenisRef={lenisRef} />
       <BrandTransition />
-      <GlobalHeader />
+      <HeaderRouter />
       <div className="min-h-screen flex flex-col">
         <main className="flex-grow flex flex-col"><AnimatedRoutes /></main>
         <ExperienceContext />
         <Footer />
       </div>
-      <WhatsAppCTA />
+      {!location.pathname.startsWith("/admin") && <WhatsAppCTA />}
     </ErrorBoundary>
   );
 }

@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 
 interface SEOProps {
   title?: string;
+  siteName?: string;
   description?: string;
   canonical?: string;
   ogType?: string;
@@ -12,6 +13,7 @@ interface SEOProps {
 
 const SEO = ({
   title,
+  siteName,
   description,
   canonical,
   ogType = "website",
@@ -19,10 +21,10 @@ const SEO = ({
   ogDescription,
   ogImage,
 }: SEOProps) => {
-  const siteTitle = "Masembe Group";
   const defaultDescription = "Masembe Group brings together real estate development and Grid Motors in Kampala, Uganda.";
   const siteUrl = "https://masembe.vercel.app";
-  const fullTitle = title ? title + " | " + siteTitle : siteTitle;
+  const brandName = siteName || (canonical?.startsWith("/property") ? "Masembe Real Estate" : canonical?.startsWith("/cars") ? "GRID MOTORS" : canonical?.startsWith("/initiatives/masembe-foundation") ? "Masembe Foundation" : "Masembe Group");
+  const fullTitle = title ? title + " | " + brandName : brandName;
   const metaDescription = description || defaultDescription;
   const pageUrl = canonical ? siteUrl + canonical : siteUrl;
 

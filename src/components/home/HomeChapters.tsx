@@ -35,6 +35,42 @@ const featuredCars = featuredCarIds
   .map((id) => cars.find((car) => car.id === id))
   .filter((car): car is NonNullable<typeof car> => Boolean(car));
 
+export function GroupIntroduction() {
+  return (
+    <section className="group-introduction" aria-labelledby="group-introduction-title">
+      <p className="chapter-kicker">MASEMBE GROUP / KAMPALA, UGANDA</p>
+      <div className="group-introduction-grid">
+        <h2 id="group-introduction-title">One group.<br />Three areas of purpose.</h2>
+        <div>
+          <p>Masembe Group brings together businesses and initiatives shaped around how people live, move and participate in the world around them.</p>
+          <p>Through Masembe Real Estate, GRID MOTORS and Masembe Foundation, the group connects property development, automotive sourcing and a wider commitment to community.</p>
+        </div>
+      </div>
+      <div className="group-introduction-links">
+        <Link to="/property"><span>01</span> Masembe Real Estate <b>↗</b></Link>
+        <Link to="/cars"><span>02</span> GRID MOTORS <b>↗</b></Link>
+        <Link to="/initiatives"><span>03</span> Our initiatives <b>↗</b></Link>
+      </div>
+    </section>
+  );
+}
+
+export function FoundationChapter() {
+  return (
+    <section className="foundation-chapter" aria-labelledby="foundation-chapter-title">
+      <div className="foundation-chapter-copy">
+        <p className="chapter-kicker">MASEMBE GROUP / OUR INITIATIVES</p>
+        <h2 id="foundation-chapter-title">Beyond business.<br />Towards a greater purpose.</h2>
+        <p>Meaningful progress extends beyond the businesses we build. Through Masembe Foundation, we recognise the importance of dignity, opportunity and inclusion for vulnerable children, orphans and children with disabilities.</p>
+        <Link className="survey-button survey-button-outline-light" to="/initiatives">Discover our initiatives <span aria-hidden="true">↗</span></Link>
+      </div>
+      <div className="foundation-chapter-note">
+        <span>MASEMBE FOUNDATION</span>
+        <p>Success means more when it creates opportunities for others.</p>
+      </div>
+    </section>
+  );
+}
 export function EstateChapter() {
   return (
     <section className="estate-chapter" aria-labelledby="estate-heading">
@@ -105,7 +141,7 @@ export function ClosingStatement({ onEnquire }: { onEnquire: () => void }) {
   return (
     <section className="closing-statement">
       <div className="closing-inner">
-        <h2>Two considered decisions. One group.</h2>
+        <h2>Building spaces. Connecting people. Creating opportunities.</h2>
         <div className="closing-actions">
           <a
             className="survey-button survey-button-light"

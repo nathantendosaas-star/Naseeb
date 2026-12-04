@@ -5,24 +5,24 @@ import { getGitHubAssetUrl } from "../../lib/githubAssets";
 
 const fieldNotes = [
   {
-    title: "Space with a longer view",
-    body: "The value of a site is not only its size. It is how thoughtfully the space can serve the people who will live, work or gather there.",
+    title: "Smart density",
+    body: "Build up when the site and its surroundings support it. Access, circulation, daylight and the scale of neighbouring buildings belong in the same conversation.",
     image: "/assets/realestate/apartments/IMG-20260408-WA0007 (1).jpg",
-    alt: "Masembe apartment development photography",
-    caption: "Masembe Real Estate · Apartment portfolio",
+    alt: "Masembe apartment development concept",
+    caption: "Masembe Real Estate · Residential development",
     ratio: "field-image-wide",
   },
   {
-    title: "Design for everyday use",
-    body: "Light, circulation and the relationship between rooms and shared areas shape how a development feels long after the first impression.",
+    title: "Eco-density",
+    body: "Natural light, ventilation, efficient lighting choices, shade and shared spaces are considered as part of how a building works every day.",
     image: "/assets/realestate/construction/IMG-20260408-WA0010 (1).jpg",
     alt: "Construction and development work from the Masembe archive",
     caption: "Masembe Real Estate · Development archive",
     ratio: "field-image-tall",
   },
   {
-    title: "Read the wider setting",
-    body: "A project belongs to its surroundings. Location, access and intended use should be understood together—not treated as separate details.",
+    title: "A site-led strategy",
+    body: "The location, access, surrounding activity and intended use should shape whether a residential, commercial or mixed-use brief makes sense.",
     image: "/assets/realestate/plaza/TikVideo.App_7604206572641799442_2.jpeg",
     alt: "Commercial property imagery from the Masembe archive",
     caption: "Masembe Real Estate · Commercial portfolio",
@@ -71,15 +71,16 @@ export function FoundationChapter() {
     </section>
   );
 }
+
 export function EstateChapter() {
   return (
     <section className="estate-chapter" aria-labelledby="estate-heading">
       <div className="chapter-layout">
         <div className="chapter-intro">
           <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Real Estate</p>
-          <h2 id="estate-heading">Built up, not out.</h2>
-          <p className="chapter-lede">For people thinking carefully about where life and work take place.</p>
-          <Link className="survey-button" to="/property"><span className="peg peg-estate" /> Explore the property collection</Link>
+          <h2 id="estate-heading">Build up.<br />Think further.</h2>
+          <p className="chapter-lede">Smart density, everyday environmental considerations and development shaped around the site.</p>
+          <Link className="survey-button" to="/property"><span className="peg peg-estate" /> Explore the property approach</Link>
         </div>
         <div className="field-notes">
           {fieldNotes.map((note) => (

@@ -660,7 +660,7 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
 .survey-hero-premium .survey-button {
   width: auto;
   min-height: 54px;
-  padding: 0 1.35rem;
+  padding: 0 .85rem;
   font: 600 .82rem "DM Sans", sans-serif;
   letter-spacing: .01em;
 }

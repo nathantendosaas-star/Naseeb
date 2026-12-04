@@ -944,3 +944,150 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
   .premium-vertical-track-estate + .property-intro,
   .premium-vertical-track-motors + .motors-collection { margin-top: 0; }
 }
+
+
+/* Mobile-first collection layouts and naturally proportioned vehicle cards. */
+.property-intro {
+  position: relative;
+  z-index: 4;
+  background: #e5e9e1;
+  color: #202722;
+  border-top: 0;
+  box-shadow: 0 -22px 70px rgb(0 0 0 / 16%);
+}
+.property-intro h2 { color: #202722; }
+.property-intro-copy { color: #465149; }
+
+.inventory-grid,
+.motors-grid { align-items: start; }
+.inventory-card,
+.motors-car-card {
+  min-width: 0;
+  align-self: start;
+}
+.inventory-card-image,
+.motors-car-image {
+  height: auto;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: #e1e4dc;
+}
+.inventory-card-image img,
+.motors-car-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  transition: transform .45s var(--ease-out);
+}
+.inventory-card:nth-child(even) .inventory-card-image,
+.motors-car-card:nth-child(even) .motors-car-image {
+  background: #d9ded6;
+}
+.motors-car-card-2,
+.motors-car-card-4 { margin-top: 3.5rem; }
+
+@media (max-width: 760px) {
+  .property-intro {
+    padding: 3.5rem 1.15rem;
+    border-radius: 18px 18px 0 0;
+  }
+  .property-intro h2 {
+    font-size: clamp(2.8rem, 12vw, 4.4rem);
+  }
+  .property-intro-copy {
+    font-size: 1.02rem;
+    line-height: 1.6;
+  }
+  .property-collection-page {
+    padding: 6rem 1rem 4rem;
+    overflow-x: clip;
+  }
+  .property-collection-heading,
+  .property-collection-content { width: 100%; min-width: 0; }
+  .property-collection-heading .property-back-link { margin-bottom: 1.5rem; }
+  .property-collection-title-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .9rem;
+    padding-bottom: 1.4rem;
+  }
+  .property-collection-title-row h1 {
+    font-size: clamp(2.8rem, 12vw, 4.5rem);
+    overflow-wrap: anywhere;
+  }
+  .property-collection-title-row > p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .property-collection-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-top: 1.5rem;
+  }
+  .property-collection-gallery,
+  .media-gallery { width: 100%; min-width: 0; }
+  .media-gallery-viewer {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 68svh;
+  }
+  .media-gallery-active img,
+  .media-gallery-active video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .media-gallery-thumbnails {
+    gap: .5rem;
+    max-width: 100%;
+  }
+  .media-gallery-thumb {
+    flex-basis: 76px;
+    height: 58px;
+  }
+  .property-collection-facts { width: 100%; }
+  .inventory-page { padding: 6rem 1rem 4rem; }
+  .inventory-heading-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .inventory-heading h1 { font-size: clamp(3rem, 12vw, 4.8rem); }
+  .inventory-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+  }
+  .inventory-search { grid-column: 1 / -1; }
+  .inventory-range { min-width: 0; }
+  .inventory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem .85rem;
+  }
+  .inventory-card h2 {
+    font-size: clamp(1.05rem, 4.2vw, 1.45rem);
+    overflow-wrap: anywhere;
+  }
+  .inventory-card-specs {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+    font-size: .78rem;
+  }
+  .motors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem .85rem;
+  }
+  .motors-car-card-2,
+  .motors-car-card-4 { margin-top: 2.2rem; }
+  .motors-car-card h3 {
+    font-size: clamp(1.05rem, 4.2vw, 1.45rem);
+    overflow-wrap: anywhere;
+  }
+  .motors-car-card > p { font-size: .88rem; }
+}
+@media (max-width: 380px) {
+  .inventory-grid,
+  .motors-grid { grid-template-columns: minmax(0, 1fr); }
+  .inventory-card-specs { flex-direction: row; align-items: center; }
+}

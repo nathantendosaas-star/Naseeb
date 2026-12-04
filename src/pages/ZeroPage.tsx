@@ -173,8 +173,7 @@ export default function ZeroPage() {
           <div className="hero-copy">
             <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group of Companies · Kampala, Uganda</p>
             <h1 id="home-title">Where you live.<br />How you move.</h1>
-            <p className="premium-hero-slogan">Two parts of life.<br />One considered approach.</p>
-            <p className="hero-subtitle">Masembe brings together real estate and automotive around a simple belief: important decisions deserve clear information, considered options and a direct conversation.</p>
+            <p className="hero-subtitle">Real estate and automotive, brought together.</p>
             <div className="hero-actions">
               <Link className="survey-button premium-door-estate" to="/property" onClick={() => void trackEvent("door_estate_click")}>
                 <span className="peg peg-estate" /> Explore developments
@@ -183,7 +182,6 @@ export default function ZeroPage() {
                 <span className="peg peg-motors" /> Discover Grid Motors
               </Link>
             </div>
-            <p className="hero-scroll-note"><span className="peg peg-estate" /> Kampala, Uganda · Property and automotive</p>
           </div>
           <div className="survey-hero-caption">
             <span>Masembe Group</span>

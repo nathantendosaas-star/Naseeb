@@ -1538,3 +1538,4 @@ a:focus-visible, button:focus-visible { outline-offset: 4px; }
 .division-footer-bottom a { color: var(--color-basalt); font-weight: 700; text-decoration: none; }
 @media (max-width: 720px) { .division-footer-main { grid-template-columns: 1fr 1fr; gap: 2rem; } .division-footer-main > div:first-child { grid-column: 1 / -1; } }
 @media (max-width: 460px) { .division-footer-main { grid-template-columns: 1fr; } .division-footer-main > div:first-child { grid-column: auto; } .division-footer-bottom { flex-direction: column; } }
+@media (max-width: 640px) { .survey-hero-premium h1 { max-width: 13ch; font-size: clamp(2.55rem, 10vw, 4.2rem); } }

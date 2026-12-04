@@ -26,6 +26,7 @@ const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 import GlobalHeader from "./components/GlobalHeader";
 import WhatsAppCTA from "./components/WhatsAppCTA";
 import Footer from "./components/Footer";
+import ExperienceContext from "./components/ExperienceContext";
 import ErrorBoundary from "./components/ErrorBoundary";
 import BrandTransition from "./components/BrandTransition";
 
@@ -144,6 +145,7 @@ function AppContent() {
       <GlobalHeader />
       <div className="min-h-screen flex flex-col">
         <main className="flex-grow flex flex-col"><AnimatedRoutes /></main>
+        <ExperienceContext />
         <Footer />
       </div>
       <WhatsAppCTA />

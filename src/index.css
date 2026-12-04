@@ -1289,7 +1289,7 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
 /* Editorial motion system — restrained, tactile and brand-led. */
 :root { --motion-out: cubic-bezier(.22, 1, .36, 1); --motion-enter: cubic-bezier(.16, 1, .3, 1); }
 .site-header { z-index: 80; min-height: 76px; transition: background-color .45s var(--motion-out), border-color .45s var(--motion-out), color .35s var(--motion-out); }
-.site-header.menu-is-open { background: var(--color-chalk); border-color: transparent; color: var(--color-basalt); }
+.site-header.menu-is-open { background: var(--color-chalk); border-color: transparent; color: var(--color-basalt); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .site-wordmark { position: relative; z-index: 82; transition: color .3s var(--motion-out); }
 .header-actions { position: relative; z-index: 82; display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.5rem); }
 .nav-trigger { min-height: 44px; display: inline-flex; align-items: center; gap: 14px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -1306,7 +1306,7 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
 .header-enquire:hover span { transform: translate(2px, -2px); }
 
 /* A single full-screen composition replaces the usual dropdown menu. */
-.editorial-navigation { position: fixed; inset: 0; z-index: 79; display: flex; flex-direction: column; padding: clamp(6.5rem, 11vh, 8.5rem) clamp(1.25rem, 7vw, 7rem) clamp(1.5rem, 4vh, 3rem); overflow-y: auto; background: var(--color-chalk); color: var(--color-basalt); clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; transition: clip-path .85s var(--motion-enter), visibility 0s linear .85s; }
+.editorial-navigation { position: fixed; inset: 0; z-index: 81; box-sizing: border-box; width: 100%; height: 100vh; height: 100dvh; max-height: 100dvh; display: flex; flex-direction: column; padding: clamp(6.5rem, 11vh, 8.5rem) clamp(1.25rem, 7vw, 7rem) clamp(1.5rem, 4vh, 3rem); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: var(--color-chalk); color: var(--color-basalt); clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; transition: clip-path .85s var(--motion-enter), visibility 0s linear .85s; }
 .editorial-navigation.is-open { clip-path: inset(0 0 0 0); visibility: visible; pointer-events: auto; transition: clip-path .85s var(--motion-enter), visibility 0s; }
 .editorial-nav-top, .editorial-nav-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--color-slate); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .editorial-nav-top { padding-bottom: 1.1rem; border-bottom: 1px solid rgb(90 97 89 / 28%); }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Maximize2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
 import { getGitHubAssetUrl } from '../lib/githubAssets';
 import { cn } from '@/lib/utils';
@@ -145,6 +145,13 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
           </motion.div>
         </AnimatePresence>
 
+        {images.length > 1 && (
+          <>
+            <button type="button" className="media-gallery-nav media-gallery-prev" onClick={() => moveImage(-1)} aria-label="Previous media"><ChevronLeft size={24} /></button>
+            <button type="button" className="media-gallery-nav media-gallery-next" onClick={() => moveImage(1)} aria-label="Next media"><ChevronRight size={24} /></button>
+          </>
+        )}
+
         {!activeIsVideo && (
           <div className="media-gallery-controls">
             <button type="button" onClick={() => setIsLightboxOpen(true)} className="media-gallery-control" title="Expand View" aria-label="Expand image gallery">
@@ -155,7 +162,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
 
         {images.length > 1 && (
           <div className="media-gallery-swipe-cue" aria-live="polite">
-            <span>Swipe to explore</span>
+            <span>Explore gallery</span>
             <span className="media-gallery-counter">{String(activeIndex + 1).padStart(2, "0")} <i>/</i> {String(images.length).padStart(2, "0")}</span>
           </div>
         )}
@@ -231,9 +238,13 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
                 />
               )}
               {images.length > 1 && (
-                <div className="media-gallery-lightbox-counter">
-                  {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")} · Swipe to explore
-                </div>
+                <>
+                  <button type="button" className="media-gallery-nav media-gallery-lightbox-nav media-gallery-prev" onClick={() => moveImage(-1)} aria-label="Previous media"><ChevronLeft size={30} /></button>
+                  <button type="button" className="media-gallery-nav media-gallery-lightbox-nav media-gallery-next" onClick={() => moveImage(1)} aria-label="Next media"><ChevronRight size={30} /></button>
+                  <div className="media-gallery-lightbox-counter">
+                    {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")} · Explore gallery
+                  </div>
+                </>
               )}
             </div>
           </motion.div>

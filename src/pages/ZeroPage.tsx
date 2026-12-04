@@ -153,8 +153,8 @@ export default function ZeroPage() {
   return (
     <>
       <SEO
-        title="Real Estate and Grid Motors in Kampala"
-        description="Masembe Group brings together real estate development and Grid Motors. Explore real estate and the showroom in Kampala, Uganda."
+        title="Property, Automotive and Community Initiatives in Uganda"
+        description="Masembe Group brings together Masembe Real Estate, GRID MOTORS and wider community initiatives in Uganda."
         canonical="/"
       />
       <main className="survey-home">

@@ -1331,11 +1331,25 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
 .editorial-nav-bottom a span { display: inline-block; margin-left: .5rem; transition: transform .3s var(--motion-out); }
 .editorial-nav-bottom a:hover span { transform: translate(3px, -3px); }
 
+
+.editorial-nav-top, .editorial-nav-intro, .editorial-nav-link, .editorial-nav-bottom { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity .55s var(--motion-out), transform .65s var(--motion-out); }
+.editorial-navigation.is-open .editorial-nav-top,
+.editorial-navigation.is-open .editorial-nav-intro,
+.editorial-navigation.is-open .editorial-nav-link,
+.editorial-navigation.is-open .editorial-nav-bottom { opacity: 1; transform: translate3d(0, 0, 0); }
+.editorial-navigation.is-open .editorial-nav-top { transition-delay: .18s; }
+.editorial-navigation.is-open .editorial-nav-intro { transition-delay: .24s; }
+.editorial-navigation.is-open .editorial-nav-link:nth-child(1) { transition-delay: .27s; }
+.editorial-navigation.is-open .editorial-nav-link:nth-child(2) { transition-delay: .33s; }
+.editorial-navigation.is-open .editorial-nav-link:nth-child(3) { transition-delay: .39s; }
+.editorial-navigation.is-open .editorial-nav-link:nth-child(4) { transition-delay: .45s; }
+.editorial-navigation.is-open .editorial-nav-bottom { transition-delay: .5s; }
+
 /* A slow image drift and near-imperceptible copy shift reward the scroll. */
 .premium-home-track { --hero-progress: 0; }
-.survey-hero-premium .survey-hero-image { transform: translate3d(0, calc(var(--hero-progress, 0) * -7%), 0) scale(calc(1 + var(--hero-progress, 0) * .055)); transform-origin: center center; will-change: transform; }
-.survey-hero-premium .hero-copy { transform: translate3d(0, calc(var(--hero-progress, 0) * -1.2rem), 0); }
-.survey-hero-premium .survey-hero-caption { transform: translate3d(0, calc(var(--hero-progress, 0) * -.4rem), 0); }
+.survey-hero-premium .survey-hero-image { transform: translate3d(0, var(--hero-image-y, 0%), 0) scale(var(--hero-image-scale, 1)); transform-origin: center center; will-change: transform; }
+.survey-hero-premium .hero-copy { transform: translate3d(0, var(--hero-copy-y, 0rem), 0); }
+.survey-hero-premium .survey-hero-caption { transform: translate3d(0, var(--hero-caption-y, 0rem), 0); }
 .survey-hero-premium .chapter-kicker, .survey-hero-premium h1, .survey-hero-premium .premium-hero-slogan, .survey-hero-premium .hero-subtitle, .survey-hero-premium .hero-actions { animation: editorial-rise .9s var(--motion-enter) both; }
 .survey-hero-premium h1 { animation-delay: .08s; }
 .survey-hero-premium .premium-hero-slogan { animation-delay: .14s; }
@@ -1362,11 +1376,14 @@ a:focus-visible, button:focus-visible { outline-offset: 4px; }
   .editorial-nav-title { font-size: clamp(2rem, 10vw, 3.3rem); }
   .editorial-nav-description { font-size: .68rem; }
   .editorial-nav-bottom { align-items: flex-start; flex-direction: column; gap: .75rem; font-size: .58rem; }
-  .survey-hero-premium .survey-hero-image { transform: translate3d(0, calc(var(--hero-progress, 0) * -3%), 0) scale(calc(1 + var(--hero-progress, 0) * .025)); }
+  .survey-hero-premium .survey-hero-image { transform: translate3d(0, var(--hero-image-y, 0%), 0) scale(var(--hero-image-scale, 1)); }
   .survey-hero-premium .hero-copy { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .editorial-navigation, .editorial-navigation.is-open { clip-path: none; transition: none; }
+  .editorial-nav-top, .editorial-nav-intro, .editorial-nav-link, .editorial-nav-bottom,
+  .editorial-navigation.is-open .editorial-nav-top, .editorial-navigation.is-open .editorial-nav-intro,
+  .editorial-navigation.is-open .editorial-nav-link, .editorial-navigation.is-open .editorial-nav-bottom { opacity: 1; transform: none; transition: none; }
   .editorial-nav-link, .editorial-nav-arrow, .nav-trigger-icon i, .header-enquire, .survey-button { transition: none; }
   .survey-hero-premium .survey-hero-image, .survey-hero-premium .hero-copy, .survey-hero-premium .survey-hero-caption { transform: none; will-change: auto; }
   .survey-hero-premium .chapter-kicker, .survey-hero-premium h1, .survey-hero-premium .premium-hero-slogan, .survey-hero-premium .hero-subtitle, .survey-hero-premium .hero-actions { animation: none; }

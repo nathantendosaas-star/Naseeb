@@ -91,7 +91,7 @@ function ProjectCard({
       <div className={`flex min-w-0 flex-col justify-between gap-8 py-1 md:py-3 ${reversed ? "lg:order-1 lg:pl-5" : "lg:pr-8"}`}>
         <div>
           <p className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.2em] text-[#777f75]">
-            Project {String(index + 1).padStart(2, "0")} <span className="h-px w-8 bg-[#f2be1a]" /> {project.type}
+            Portfolio <span className="h-px w-8 bg-[#f2be1a]" /> {project.type}
           </p>
           <h2 className="max-w-[13ch] text-3xl font-semibold leading-[.98] tracking-[-.055em] text-[#1c201d] sm:text-4xl lg:text-5xl">
             {project.name}
@@ -103,7 +103,7 @@ function ProjectCard({
             to={path}
             className="inline-flex min-h-12 items-center gap-3 bg-[#1c201d] px-5 text-xs font-semibold uppercase tracking-[.12em] text-[#eceee8] transition-colors hover:bg-[#343b35]"
           >
-            Explore project <ArrowUpRight size={16} />
+            Explore details <ArrowUpRight size={16} />
           </Link>
           <Link
             to="/contact"
@@ -145,11 +145,11 @@ export default function ProjectsPage() {
               Masembe Real Estate <span className="text-[#a2a89f]">/</span> The collection
             </p>
             <h1 className="max-w-[10ch] text-[clamp(3.5rem,9vw,8.5rem)] font-semibold leading-[.82] tracking-[-.075em]">
-              Projects<span className="text-[#d2a512]">.</span>
+              A considered<br />collection<span className="text-[#d2a512]">.</span>
             </h1>
           </div>
           <p className="max-w-sm text-base leading-relaxed text-[#5a6159] lg:pb-2">
-            A closer look at the residential, commercial and development work represented across the Masembe portfolio.
+            Explore each collection in context: its location, intended use and the information available about its current stage.
           </p>
         </div>
 
@@ -198,7 +198,7 @@ export default function ProjectsPage() {
           <div>
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[.2em] text-[#5a6159]">Start a conversation</p>
             <h2 className="max-w-[12ch] text-4xl font-semibold leading-[.95] tracking-[-.055em] sm:text-5xl">
-              Have a project in mind?
+              Have a place or project in mind?
             </h2>
           </div>
           <Link

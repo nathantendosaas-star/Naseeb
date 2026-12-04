@@ -81,6 +81,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
   const beginSwipe = (event: React.PointerEvent<HTMLElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     swipeStartX.current = event.clientX;
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const finishSwipe = (event: React.PointerEvent<HTMLElement>) => {

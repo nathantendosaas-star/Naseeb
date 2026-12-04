@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Project** | Naseeb repo, live at masembe.vercel.app (Masembe Group of Companies: Masembe Real Estate and Grid Motors) |
+| **Project** | Naseeb repo, live at masembe.vercel.app (Masembe Group of Companies: Masembe Real Estate, GRID MOTORS and Masembe Foundation) |
 | **Repo** | github.com/nathantendosaas-star/Naseeb |
 | **Owner** | Nathan |
 | **Built by** | Nathan with AI coding agents (Gemini CLI / Claude Code) |
@@ -241,11 +241,11 @@ Contrast 4.5:1 for text. Visible 2px focus ring with 2px offset. 44px touch targ
 
 ## 8. Information architecture
 
-Keep all routes in App.tsx `[repo]`: `/`, `/property` and children, `/cars` and children, `/about`, `/contact`, `/admin`.
+Keep all existing routes in App.tsx `[repo]`, and add `/initiatives` plus `/initiatives/masembe-foundation`. Preserve `/admin` separately from public navigation.
 
-**Header (all pages):** wordmark left, links Real estate, Motors, About, Contact, and an Enquire button. A peg under the active vertical in its marker colour. Transparent over the hero, chalk with a 1px bottom line after scrolling. One header component, replacing the separate home header.
+**Headers:** the group homepage and group-level pages use Masembe Group navigation. `/property/*`, `/cars/*` and `/initiatives/*` each use their own responsive division navigation, identity marker and enquiry route, plus a visible link back to the Masembe Group homepage. Admin is not part of public navigation.
 
-**Footer (all pages):** the title block (see the homepage file).
+**Footers:** group pages use the group title block. Each division uses its own footer navigation and a clear link back to Masembe Group.
 
 ---
 
@@ -260,7 +260,7 @@ Keep all routes in App.tsx `[repo]`: `/`, `/property` and children, `/cars` and 
 | **Cars landing** | Basalt hero with the starting-grid layout, red pegs |
 | **Inventory** | Chalk base, red pegs. Filters for make, price in UGX, year, with live result count. Grid of uniform 4:5 photos with caption lines |
 | **Car detail** | Gallery, spec lines from the existing spec JSON files, "Ask about this car" via WhatsApp |
-| **About** | Long-form Aesop-style reading page. Est. 2024 story, two divisions, plain copy |
+| **About** | Long-form Aesop-style reading page. Est. 2024 story, three areas of activity, plain copy |
 | **Contact** | WhatsApp first, call, then form. Map only if location matters |
 | **404** | Plain direction: what happened and where to go |
 
@@ -273,7 +273,7 @@ Keep all routes in App.tsx `[repo]`: `/`, `/property` and children, `/cars` and 
 - **Fonts:** self-hosted variable fonts, `font-display: swap`, subset to Latin.
 - **Hero:** SVG plus `motion` MotionValues, transform and opacity only. No three.js.
 - **Images and video:** lazy by default, `loading="lazy"`, explicit dimensions to prevent layout shift, video only on user intent or when in view after LCP.
-- **SEO:** one title, "Masembe Group | Real Estate and Grid Motors in Kampala". Fix the conflicting OG titles in `index.html` and `SEO.tsx`.
+- **SEO:** unique titles, descriptions and canonical URLs for every public route. Use static route-specific HTML entry points at build time so crawlers receive division metadata before client-side hydration. Fix the conflicting OG titles in `index.html` and `SEO.tsx`.
 - **Tracking:** use the existing `useTracking` hook, inspect its API first, add the events listed in section 3.
 - **Do not touch:** `firebase.ts`, `firestore.rules`, `AdminPage.tsx`, hook signatures, Firestore content contracts (keep fallback strings when documents are missing).
 - **Audit and decide:** `IdentitySwitcher`, `WatermarkLayer`, `FloatingControls`, `LoadingScreen`. Keep, restyle or remove each deliberately and report why.
@@ -304,7 +304,7 @@ Ship each phase on its own branch and Vercel preview.
 | Pinned SVG animation janks on low-end phones | Transform and opacity only, about 6 animated groups, static fallback, test on a real mid-range Android |
 | Removing Lenis changes feel on other pages | Remove on home first, review others separately |
 | Inconsistent photography weakens the Aesop-style calm | Asset audit before Phase 3. Nathan approves the 12-image shortlist |
-| The "100 × 100" plot has no unit in the source copy | **Nathan to confirm** feet or metres. Default in the build: feet |
+| Plot dimensions and measurement units are not verified | Do not publish any dimensions until the company confirms both the size and unit |
 | Claims in old copy (3x to 5x ROI, "premier") | **Nathan to confirm** before they appear anywhere |
 | `LOGO.jpg` is a JPEG with a background | Create a text wordmark in Bricolage now, request a vector logo later |
 | Bricolage or Newsreader package names or axes differ from expectation | Agent verifies on npm before installing |

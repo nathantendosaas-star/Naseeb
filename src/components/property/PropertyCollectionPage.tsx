@@ -32,7 +32,7 @@ export default function PropertyCollectionPage({ collectionId, title, descriptio
           <MediaGallery images={collection.gallery} alt={collection.name} />
         </div>
         <aside className="property-collection-facts">
-          <p className="vertical-eyebrow">Collection details</p>
+          <p className="vertical-eyebrow">Details to consider</p>
           <h2>{collection.name}</h2>
           <dl>
             <div><dt>Location</dt><dd>{collection.location}</dd></div>
@@ -41,7 +41,7 @@ export default function PropertyCollectionPage({ collectionId, title, descriptio
             <div><dt>Status</dt><dd>{collection.completionDate}</dd></div>
             {collection.bedrooms > 0 && <div><dt>Bedrooms</dt><dd>{collection.bedrooms}</dd></div>}
           </dl>
-          <p className="property-collection-disclaimer">Availability and project details are confirmed by the Masembe team when you enquire.</p>
+          <p className="property-collection-disclaimer">Use this collection as a starting point. Confirm current availability, specifications, project stage and any details relevant to your plans with the Masembe team.</p>
           <a className="vertical-button vertical-button-dark" href={`https://wa.me/256750508658?text=${whatsappMessage}`} target="_blank" rel="noreferrer">Ask about this collection</a>
         </aside>
       </section>

@@ -154,7 +154,7 @@ export default function ZeroPage() {
     <>
       <SEO
         title="Real Estate and Grid Motors in Kampala"
-        description="Masembe Group brings together real estate development and Grid Motors. Explore developments and the showroom in Kampala, Uganda."
+        description="Masembe Group brings together real estate development and Grid Motors. Explore real estate and the showroom in Kampala, Uganda."
         canonical="/"
       />
       <main className="survey-home">
@@ -172,18 +172,18 @@ export default function ZeroPage() {
           <div className="survey-hero-shade" aria-hidden="true" />
           <div className="hero-copy">
             <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group of Companies · Kampala, Uganda</p>
-            <h1 id="home-title">One plot.<br />Twelve homes.</h1>
-            <p className="premium-hero-slogan">Innovating urban density.<br />Sustainable growth.</p>
-            <p className="hero-subtitle">We build up, not out — creating considered spaces and sourcing exceptional vehicles through two focused businesses.</p>
+            <h1 id="home-title">Where you live.<br />How you move.</h1>
+            <p className="premium-hero-slogan">Two parts of life.<br />One considered approach.</p>
+            <p className="hero-subtitle">Masembe brings together real estate and automotive around a simple belief: important decisions deserve clear information, considered options and a direct conversation.</p>
             <div className="hero-actions">
               <Link className="survey-button premium-door-estate" to="/property" onClick={() => void trackEvent("door_estate_click")}>
                 <span className="peg peg-estate" /> Explore developments
               </Link>
               <Link className="survey-button survey-button-outline premium-door-motors" to="/cars" onClick={() => void trackEvent("door_motors_click")}>
-                <span className="peg peg-motors" /> Browse the showroom
+                <span className="peg peg-motors" /> Discover Grid Motors
               </Link>
             </div>
-            <p className="hero-scroll-note"><span className="peg peg-estate" /> Kampala, Uganda · Real estate and motors</p>
+            <p className="hero-scroll-note"><span className="peg peg-estate" /> Kampala, Uganda · Property and automotive</p>
           </div>
           <div className="survey-hero-caption">
             <span>Masembe Group</span>

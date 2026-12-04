@@ -23,11 +23,11 @@ export default function PropertyLandingPage() {
       <section className="property-hero property-hero-premium">
         <div className="property-hero-copy">
           <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> Masembe Real Estate · Kampala, Uganda</p>
-          <h1>Built up,<br />not out.</h1>
-          <p>We develop residential and commercial spaces with a clear view of the land they stand on and the city around them.</p>
+          <h1>Space with<br />a longer view.</h1>
+          <p>We look beyond the plot itself—at how a place will be used, how it sits within its surroundings and what the next decision needs to make clear.</p>
           <div className="vertical-actions">
-            <Link to="/property/projects" className="vertical-button vertical-button-dark">Explore projects</Link>
-            <Link to="/contact" className="vertical-text-link">Discuss a site or development</Link>
+            <Link to="/property/projects" className="vertical-button vertical-button-dark">Explore the collection</Link>
+            <Link to="/contact" className="vertical-text-link">Discuss a site or opportunity</Link>
           </div>
         </div>
         <figure className="property-hero-figure">
@@ -40,12 +40,12 @@ export default function PropertyLandingPage() {
       <section className="property-intro">
         <div className="property-intro-title">
           <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> The approach</p>
-          <h2>Land is fixed.<br />Cities grow.</h2>
+          <h2>Start with the site.<br />Understand the setting.</h2>
         </div>
-        <p className="property-intro-copy">Our work starts with a site and a question: how can this land serve its purpose well? From residential concepts to commercial development, we focus on thoughtful use of space and a clear route from idea to delivery.</p>
+        <p className="property-intro-copy">A property decision is shaped by more than a drawing. Location, intended use, access, project stage and the needs of future occupants all matter. We make those considerations part of the conversation from the beginning.</p>
       </section>
       <section className="property-fieldnotes">
-        <div className="property-section-heading"><p className="vertical-eyebrow">Field notes</p><h2>Consider the whole site.</h2></div>
+        <div className="property-section-heading"><p className="vertical-eyebrow">Field notes</p><h2>Read the place as a whole.</h2></div>
         <div className="property-note-grid">
           {fieldNotes.map((note) => (
             <article className="property-note" key={note.title}>
@@ -56,7 +56,7 @@ export default function PropertyLandingPage() {
         </div>
       </section>
       <section className="property-collections">
-        <div className="property-section-heading"><p className="vertical-eyebrow">The collection</p><h2>Explore the work.</h2></div>
+        <div className="property-section-heading"><p className="vertical-eyebrow">The collection</p><h2>Find the work that fits your question.</h2></div>
         <div className="property-collection-list">
           {collectionRoutes.map((item) => {
             const project = properties.find((property) => property.id === item.id);
@@ -73,7 +73,7 @@ export default function PropertyLandingPage() {
       </section>
       <section className="property-closing">
         <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> Start a conversation</p>
-        <h2>Have a site in mind?</h2>
+        <h2>Have a place or opportunity in mind?</h2>
         <div className="vertical-actions">
           <a className="vertical-button vertical-button-light" href="https://wa.me/256750508658?text=Hello%20Masembe%20Real%20Estate%2C%20I%27d%20like%20to%20discuss%20a%20property%20project." target="_blank" rel="noreferrer">Message the team</a>
           <Link className="vertical-text-link vertical-text-link-light" to="/contact">Send an enquiry</Link>

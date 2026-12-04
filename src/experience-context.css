@@ -1,0 +1,93 @@
+
+/* Identity-led experience layer: context, clarity and a confident next step. */
+.experience-context { position:relative; overflow:hidden; padding:clamp(4.5rem,8vw,8.5rem) clamp(1.25rem,7vw,7rem); background:#1c201d; color:#eceee8; }
+.experience-context::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:rgb(236 238 232 / 18%); }
+.experience-context-inner { width:100%; max-width:1440px; margin:0 auto; }
+.experience-context-heading { display:grid; grid-template-columns:minmax(180px,.72fr) minmax(0,1.28fr); gap:clamp(2rem,7vw,8rem); align-items:start; }
+.experience-context-eyebrow { display:flex; align-items:center; gap:.75rem; margin:.5rem 0 0; color:rgb(236 238 232 / 64%); font-size:.68rem; font-weight:700; letter-spacing:.17em; line-height:1.5; text-transform:uppercase; }
+.experience-context-eyebrow span { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:#f2be1a; }
+.experience-context-copy h2 { max-width:15ch; margin:0; font:500 clamp(2.5rem,5.7vw,5.9rem)/.96 "Manrope",sans-serif; letter-spacing:-.075em; text-wrap:balance; }
+.experience-context-copy>p { max-width:62ch; margin:1.6rem 0 0; color:rgb(236 238 232 / 72%); font-size:clamp(.95rem,1.15vw,1.08rem); line-height:1.8; }
+.experience-context-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1.5rem; margin-top:2rem; }
+.experience-context-primary { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:1rem; padding:0 1.2rem; background:#f2be1a; color:#1c201d; text-decoration:none; font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; transition:background .3s ease,color .3s ease,transform .3s ease; }
+.experience-context-primary:hover { background:#eceee8; transform:translateY(-2px); }
+.experience-context-primary span { transition:transform .3s ease; }
+.experience-context-primary:hover span { transform:translate(3px,-3px); }
+.experience-context-secondary { color:#eceee8; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-decoration:underline; text-decoration-color:#f2be1a; text-underline-offset:5px; text-transform:uppercase; transition:color .25s ease; }
+.experience-context-secondary:hover { color:#f2be1a; }
+.experience-context-signals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.2rem,3vw,3rem); margin-top:clamp(3.5rem,7vw,6.5rem); }
+.experience-context-signals article { min-width:0; padding-top:1.1rem; border-top:1px solid rgb(236 238 232 / 28%); }
+.experience-context-number { color:#f2be1a; font-size:.65rem; font-weight:700; letter-spacing:.12em; font-variant-numeric:tabular-nums; }
+.experience-context-signals h3 { margin:1.1rem 0 .55rem; color:#eceee8; font:600 clamp(1.1rem,1.8vw,1.5rem)/1.1 "Manrope",sans-serif; letter-spacing:-.04em; }
+.experience-context-signals p { max-width:34ch; margin:0; color:rgb(236 238 232 / 65%); font-size:.84rem; line-height:1.75; }
+.title-block-footer { padding-top:0; background:#111512; color:#eceee8; }
+.footer-narrative { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,.7fr); gap:2rem 5vw; align-items:end; padding:clamp(3.5rem,7vw,6.5rem) clamp(1.25rem,7vw,7rem); border-bottom:1px solid rgb(236 238 232 / 18%); }
+.footer-narrative-kicker { margin:0 0 1.2rem; color:rgb(236 238 232 / 56%); font-size:.65rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.footer-narrative h2 { max-width:13ch; margin:0; color:#eceee8; font:500 clamp(2.5rem,5.8vw,6rem)/.94 "Manrope",sans-serif; letter-spacing:-.075em; }
+.footer-narrative-copy { max-width:42ch; margin:0 0 .3rem; color:rgb(236 238 232 / 68%); font-size:.9rem; line-height:1.8; }
+.title-block-footer .title-block-grid { padding:2.5rem clamp(1.25rem,7vw,7rem); border-bottom:1px solid rgb(236 238 232 / 18%); }
+.title-block-footer .title-block-cell>span { color:rgb(236 238 232 / 48%); }
+.title-block-footer .title-block-cell strong,.title-block-footer .title-block-cell a { color:#eceee8; }
+.title-block-footer .title-block-cell a:hover { color:#f2be1a; }
+.title-block-footer .title-block-bottom { padding:1.25rem clamp(1.25rem,7vw,7rem); color:rgb(236 238 232 / 55%); }
+.title-block-footer .title-block-bottom a { color:#eceee8; }
+@media(max-width:760px) {
+ .experience-context { padding:4.25rem 1.25rem 4.75rem; }
+ .experience-context-heading { grid-template-columns:minmax(0,1fr); gap:1.6rem; }
+ .experience-context-copy h2 { max-width:13ch; font-size:clamp(2.55rem,12vw,4rem); }
+ .experience-context-copy>p { margin-top:1.15rem; font-size:.9rem; }
+ .experience-context-signals { grid-template-columns:minmax(0,1fr); gap:1.5rem; margin-top:3rem; }
+ .experience-context-signals article { display:grid; grid-template-columns:2rem minmax(0,1fr); column-gap:.75rem; }
+ .experience-context-number { grid-row:span 2; padding-top:.2rem; }
+ .experience-context-signals h3 { margin:0 0 .45rem; }
+ .experience-context-signals p { grid-column:2; max-width:48ch; }
+ .footer-narrative { grid-template-columns:minmax(0,1fr); gap:1.5rem; padding:3.5rem 1.25rem; }
+ .footer-narrative h2 { font-size:clamp(2.8rem,13vw,4.4rem); }
+ .title-block-footer .title-block-grid { padding:2rem 1.25rem; }
+ .title-block-footer .title-block-bottom { padding:1.1rem 1.25rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .experience-context-primary,.experience-context-primary span,.experience-context-secondary { transition:none; }
+ .experience-context-primary:hover { transform:none; }
+}
+
+/* Scroll reveals use the individual translate property so existing transforms remain intact. */
+.masembe-reveal-pending { opacity:0; translate:0 18px; transition:opacity .78s cubic-bezier(.22,1,.36,1),translate .78s cubic-bezier(.22,1,.36,1); }
+.masembe-reveal-visible { opacity:1; translate:0 0; }
+.motors-car-card,.inventory-card,.showroom-card,.property-collection-row,.property-note,.about-division { transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease; }
+.motors-car-card:hover,.inventory-card:hover,.showroom-card:hover,.property-collection-row:hover,.property-note:hover,.about-division:hover { transform:translateY(-4px); }
+@media(prefers-reduced-motion:reduce) {
+ .masembe-reveal-pending,.masembe-reveal-visible { opacity:1; translate:none; transition:none; }
+ .motors-car-card,.inventory-card,.showroom-card,.property-collection-row,.property-note,.about-division { transition:none; }
+ .motors-car-card:hover,.inventory-card:hover,.showroom-card:hover,.property-collection-row:hover,.property-note:hover,.about-division:hover { transform:none; }
+}
+
+/* Property detail mobile containment: keep intrinsic gallery/spec content inside the viewport. */
+@media(max-width:760px) {
+ .property-detail-page {
+   width:100%; max-width:100%; min-width:0; overflow-x:clip;
+   padding:7rem 1.15rem 3rem;
+ }
+ .property-detail-heading,.property-detail-content,.property-detail-enquiry {
+   width:100%; max-width:100%; min-width:0;
+ }
+ .property-detail-title-row {
+   display:grid; grid-template-columns:minmax(0,1fr); align-items:start;
+   gap:.8rem; width:100%; min-width:0;
+ }
+ .property-detail-title-row h1 {
+   min-width:0; max-width:100%; font-size:clamp(2.75rem,11vw,4.4rem);
+   overflow-wrap:anywhere;
+ }
+ .property-detail-title-row>p { max-width:100%; }
+ .property-detail-content { grid-template-columns:minmax(0,1fr); gap:1.6rem; }
+ .property-detail-gallery,.property-detail-specs,.property-detail-specs dl,
+ .property-detail-specs dl>div,.media-gallery,.media-gallery-viewer,.media-gallery-active {
+   width:100%; min-width:0; max-width:100%;
+ }
+ .media-gallery-thumbnails { max-width:100%; }
+ .property-detail-specs dl>div { flex-wrap:wrap; }
+ .property-detail-specs dd { max-width:65%; overflow-wrap:anywhere; }
+ .property-detail-enquiry { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+ .property-detail-enquiry>div,.property-detail-enquiry .car-detail-form-panel { min-width:0; max-width:100%; }
+}

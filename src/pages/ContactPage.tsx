@@ -65,8 +65,8 @@ export default function ContactPage() {
       />
       <section className="contact-heading">
         <p className="vertical-eyebrow">Masembe Group · Kampala, Uganda</p>
-        <h1>Let's talk.</h1>
-        <p>Choose the team you want to reach. WhatsApp is the quickest way to start; you can also call or send a written enquiry.</p>
+        <h1>Start with<br />what matters.</h1>
+        <p>Tell us what you are considering, what you already know and what you need clarified. Choose the relevant team and the channel that works best for you.</p>
       </section>
 
       <section className="contact-layout">
@@ -96,7 +96,7 @@ export default function ContactPage() {
 
         <div className="contact-form-panel">
           <p className="vertical-eyebrow">Send an enquiry</p>
-          <h2>Tell us what you need.</h2>
+          <h2>Give us the context.</h2>
           {submitSuccess ? (
             <div className="contact-success" role="status">
               <h3>Enquiry received.</h3>

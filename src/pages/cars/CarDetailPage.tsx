@@ -71,14 +71,14 @@ function CarDetailContent({ car }: { car: Car }) {
       <section className="car-detail-content">
         <div className="car-detail-gallery"><MediaGallery images={gallery} alt={`${car.make} ${car.model}`} /></div>
         <aside className="car-detail-specs">
-          <p className="vertical-eyebrow">Vehicle specifications</p>
+          <p className="vertical-eyebrow">Vehicle details</p>
           <dl>{specs.length ? specs.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>) : <p>Contact the team for the current specification sheet.</p>}</dl>
           <a className="vertical-button vertical-button-red" href={`https://wa.me/256750508658?text=${whatsappMessage}`} target="_blank" rel="noreferrer" onClick={() => void trackEvent("whatsapp_click", { source: "car_detail", itemId: car.id })}>Ask about this vehicle</a>
-          <p className="car-detail-disclaimer">Availability and final vehicle details are confirmed by the Grid Motors team.</p>
+          <p className="car-detail-disclaimer">The listed information is a starting point. Confirm current availability, condition, history, specification and terms with the Grid Motors team before proceeding.</p>
         </aside>
       </section>
       <section className="car-detail-enquiry">
-        <div><p className="vertical-eyebrow">Direct enquiry</p><h2>Interested in this vehicle?</h2><p>Leave your details and the team will follow up using your preferred contact method.</p></div>
+        <div><p className="vertical-eyebrow">Direct enquiry</p><h2>What would you like to confirm?</h2><p>Leave your details and the team will follow up using your preferred contact method.</p></div>
         <div className="car-detail-form-panel">
           {submitSuccess ? <div className="contact-success" role="status"><h3>Enquiry received.</h3><p>The Grid Motors team will be in touch.</p><button type="button" onClick={() => setSubmitSuccess(false)}>Send another enquiry</button></div> : (
             <form className="contact-form" onSubmit={handleSubmit}>

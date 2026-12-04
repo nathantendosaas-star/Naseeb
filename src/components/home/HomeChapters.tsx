@@ -5,24 +5,24 @@ import { getGitHubAssetUrl } from "../../lib/githubAssets";
 
 const fieldNotes = [
   {
-    title: "Smart density",
-    body: "A 100 × 100 plot can carry a four-storey commercial hub or a twelve-unit apartment block. The same land houses more people.",
+    title: "Space with a longer view",
+    body: "The value of a site is not only its size. It is how thoughtfully the space can serve the people who will live, work or gather there.",
     image: "/assets/realestate/apartments/IMG-20260408-WA0007 (1).jpg",
     alt: "Masembe apartment development photography",
     caption: "Masembe Real Estate · Apartment portfolio",
     ratio: "field-image-wide",
   },
   {
-    title: "Eco-density",
-    body: "LED lighting and generous glass keep tall buildings bright and breathable, so density never means cramped.",
+    title: "Design for everyday use",
+    body: "Light, circulation and the relationship between rooms and shared areas shape how a development feels long after the first impression.",
     image: "/assets/realestate/construction/IMG-20260408-WA0010 (1).jpg",
     alt: "Construction and development work from the Masembe archive",
     caption: "Masembe Real Estate · Development archive",
     ratio: "field-image-tall",
   },
   {
-    title: "The strategy",
-    body: "Uganda's land is fixed, but its economy is growing. We turn underused plots into commercial and hospitality hubs.",
+    title: "Read the wider setting",
+    body: "A project belongs to its surroundings. Location, access and intended use should be understood together—not treated as separate details.",
     image: "/assets/realestate/plaza/TikVideo.App_7604206572641799442_2.jpeg",
     alt: "Commercial property imagery from the Masembe archive",
     caption: "Masembe Real Estate · Commercial portfolio",
@@ -42,8 +42,8 @@ export function EstateChapter() {
         <div className="chapter-intro">
           <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Real Estate</p>
           <h2 id="estate-heading">Built up, not out.</h2>
-          <p className="chapter-lede">Real estate for a city that is growing upward.</p>
-          <Link className="survey-button" to="/property"><span className="peg peg-estate" /> Explore developments</Link>
+          <p className="chapter-lede">For people thinking carefully about where life and work take place.</p>
+          <Link className="survey-button" to="/property"><span className="peg peg-estate" /> Explore the property collection</Link>
         </div>
         <div className="field-notes">
           {fieldNotes.map((note) => (
@@ -66,8 +66,8 @@ export function MotorsChapter() {
       <div className="motors-inner">
         <div className="motors-heading">
           <p className="chapter-kicker"><span className="peg peg-motors" /> Grid Motors</p>
-          <h2 id="motors-heading">Sourced anywhere. Delivered to your door.</h2>
-          <p>Limited-run exotics and classic icons from a network that spans continents, handled from first enquiry to delivery.</p>
+          <h2 id="motors-heading">The vehicle that fits your brief.</h2>
+          <p>A vehicle choice carries more than a specification sheet. We bring the brief, available information and next steps into one clear conversation.</p>
         </div>
         {featuredCars.length > 0 ? (
           <div className="starting-grid">
@@ -91,11 +91,11 @@ export function MotorsChapter() {
           <p className="showroom-empty">Showroom updates are on the way. Message us for what is available.</p>
         )}
         <div className="route-steps" aria-label="How Grid Motors works">
-          <article><span>1</span><h3>Source</h3><p>Tell us the car. We find it through our global network.</p></article>
-          <article><span>2</span><h3>Configure</h3><p>Specification, finish and options set to your brief.</p></article>
-          <article><span>3</span><h3>Deliver</h3><p>Door-to-door delivery, with the complexity of ownership handled.</p></article>
+          <article><span>1</span><h3>Source</h3><p>Clarify the brief. Share the vehicle, specification and priorities that matter to you.</p></article>
+          <article><span>2</span><h3>Configure</h3><p>Review the available options and confirm the details that fit your requirements.</p></article>
+          <article><span>3</span><h3>Deliver</h3><p>Understand the route to delivery, including the steps and details that need to be confirmed.</p></article>
         </div>
-        <Link className="survey-button survey-button-dark" to="/cars"><span className="peg peg-motors" /> Browse the showroom</Link>
+        <Link className="survey-button survey-button-dark" to="/cars"><span className="peg peg-motors" /> Discover Grid Motors</Link>
       </div>
     </section>
   );
@@ -105,7 +105,7 @@ export function ClosingStatement({ onEnquire }: { onEnquire: () => void }) {
   return (
     <section className="closing-statement">
       <div className="closing-inner">
-        <h2>Innovating urban density. Sustainable growth.</h2>
+        <h2>Two considered decisions. One group.</h2>
         <div className="closing-actions">
           <a
             className="survey-button survey-button-light"

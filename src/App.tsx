@@ -177,7 +177,7 @@ function AppContent() {
         <ExperienceContext />
         <Footer />
       </div>
-      <WhatsAppCTA />
+      {!location.pathname.startsWith("/admin") && <WhatsAppCTA />}
     </ErrorBoundary>
   );
 }

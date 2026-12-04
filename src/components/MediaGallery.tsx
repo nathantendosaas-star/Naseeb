@@ -99,11 +99,14 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
                 key={activeMedia}
                 src={getGitHubAssetUrl(activeMedia)}
                 ref={activeVideoRef}
-                controls
                 muted
                 playsInline
                 loop
                 preload="metadata"
+                controlsList="nodownload noplaybackrate noremoteplayback"
+                disablePictureInPicture
+                disableRemotePlayback
+                onContextMenu={(event) => event.preventDefault()}
                 className="h-full w-full bg-black object-contain"
                 aria-label={`${alt} video ${activeIndex + 1}`}
               />
@@ -122,15 +125,17 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
         {/* Overlay Controls */}
         
         
-        <div className="media-gallery-controls">
-          <button 
-            onClick={() => setIsLightboxOpen(true)}
-            className="media-gallery-control"
-            title="Expand View"
-          >
-            <Maximize2 size={18} />
-          </button>
-        </div>
+        {!activeIsVideo && (
+          <div className="media-gallery-controls">
+            <button
+              onClick={() => setIsLightboxOpen(true)}
+              className="media-gallery-control"
+              title="Expand View"
+            >
+              <Maximize2 size={18} />
+            </button>
+          </div>
+        )}
 
         {images.length > 1 && (
           <>
@@ -152,16 +157,6 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
             </button>
           </>
         )}
-        
-        {/* Progress Bar */}
-        <div className="media-gallery-progress">
-          <motion.div 
-            className="h-full bg-white"
-            initial={{ width: 0 }}
-            animate={{ width: `${((activeIndex + 1) / images.length) * 100}%` }}
-            transition={{ duration: 0.3 }}
-          />
-        </div>
       </div>
 
       {/* Thumbnails */}
@@ -179,7 +174,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
               aria-pressed={activeIndex === idx}
             >
               {/\.(mp4|webm|mov)(?:$|\?)/i.test(img) ? (
-                <video src={getGitHubAssetUrl(img)} muted playsInline preload="none" className="h-full w-full object-cover" aria-hidden="true" />
+                <video src={getGitHubAssetUrl(img)} muted playsInline preload="none" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback onContextMenu={(event) => event.preventDefault()} className="h-full w-full object-cover" aria-hidden="true" />
               ) : (
                 <OptimizedImage src={img} alt={`${alt} thumb ${idx + 1}`} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
               )}
@@ -211,7 +206,20 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
 
             <div className="media-gallery-lightbox-stage">
               {activeIsVideo ? (
-                <video key={activeMedia} src={getGitHubAssetUrl(activeMedia)} controls autoPlay muted playsInline loop className="max-w-full max-h-full object-contain" aria-label={`${alt} video`} />
+                <video
+                  key={activeMedia}
+                  src={getGitHubAssetUrl(activeMedia)}
+                  autoPlay
+                  muted
+                  playsInline
+                  loop
+                  controlsList="nodownload noplaybackrate noremoteplayback"
+                  disablePictureInPicture
+                  disableRemotePlayback
+                  onContextMenu={(event) => event.preventDefault()}
+                  className="max-w-full max-h-full object-contain"
+                  aria-label={`${alt} video`}
+                />
               ) : (
                 <motion.img
                   key={activeIndex}

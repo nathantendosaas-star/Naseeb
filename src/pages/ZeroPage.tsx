@@ -141,10 +141,10 @@ export default function ZeroPage() {
             <p className="premium-hero-slogan">Innovating urban density.<br />Sustainable growth.</p>
             <p className="hero-subtitle">We build up, not out — creating considered spaces and sourcing exceptional vehicles through two focused businesses.</p>
             <div className="hero-actions">
-              <Link className="survey-button" to="/property" onClick={() => void trackEvent("door_estate_click")}>
+              <Link className="survey-button premium-door-estate" to="/property" onClick={() => void trackEvent("door_estate_click")}>
                 <span className="peg peg-estate" /> Explore developments
               </Link>
-              <Link className="survey-button survey-button-outline" to="/cars" onClick={() => void trackEvent("door_motors_click")}>
+              <Link className="survey-button survey-button-outline premium-door-motors" to="/cars" onClick={() => void trackEvent("door_motors_click")}>
                 <span className="peg peg-motors" /> Browse the showroom
               </Link>
             </div>

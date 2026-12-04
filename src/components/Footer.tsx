@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 
 export default function Footer() {
   const { pathname } = useLocation();
+  if (pathname.startsWith("/admin")) return null;
   const division = pathname.startsWith("/property") ? "estate" : pathname.startsWith("/cars") ? "motors" : pathname.startsWith("/initiatives") ? "foundation" : "group";
   if (division !== "group") {
     const config = division === "estate"

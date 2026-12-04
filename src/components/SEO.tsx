@@ -13,7 +13,7 @@ interface SEOProps {
 
 const SEO = ({
   title,
-  siteName = "Masembe Group",
+  siteName,
   description,
   canonical,
   ogType = "website",
@@ -23,7 +23,8 @@ const SEO = ({
 }: SEOProps) => {
   const defaultDescription = "Masembe Group brings together real estate development and Grid Motors in Kampala, Uganda.";
   const siteUrl = "https://masembe.vercel.app";
-  const fullTitle = title ? title + " | " + siteName : siteName;
+  const brandName = siteName || (canonical?.startsWith("/property") ? "Masembe Real Estate" : canonical?.startsWith("/cars") ? "GRID MOTORS" : canonical?.startsWith("/initiatives/masembe-foundation") ? "Masembe Foundation" : "Masembe Group");
+  const fullTitle = title ? title + " | " + brandName : brandName;
   const metaDescription = description || defaultDescription;
   const pageUrl = canonical ? siteUrl + canonical : siteUrl;
 

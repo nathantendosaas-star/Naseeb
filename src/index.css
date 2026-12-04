@@ -1524,3 +1524,17 @@ a:focus-visible, button:focus-visible { outline-offset: 4px; }
   .initiatives-closing { align-items: flex-start; flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { .division-mobile-nav { transition: none; } }
+.division-footer { padding: 3.5rem clamp(1.25rem, 5vw, 5rem) 1.25rem; background: #E4E6DF; color: var(--color-basalt); }
+.division-footer-motors { background: #fff; border-top: 2px solid #C8281E; }
+.division-footer-foundation { background: #E7E8E1; }
+.division-footer-main { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 3rem; padding-bottom: 3rem; }
+.division-footer-brand { font: 700 1.3rem Manrope, sans-serif; text-decoration: none; }
+.division-footer-main p { max-width: 32ch; color: var(--color-slate); font: 1.05rem/1.5 'Cormorant Garamond', Georgia, serif; }
+.division-footer-main nav, .division-footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; }
+.division-footer-main nav a, .division-footer-contact a { color: var(--color-slate); text-decoration: none; font-size: .82rem; }
+.division-footer-contact span { color: var(--color-basalt); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.division-footer-motors .division-footer-brand, .division-footer-motors .division-footer-contact span { color: #C8281E; }
+.division-footer-bottom { max-width: 1280px; margin: 0 auto; padding-top: 1.2rem; border-top: 1px solid rgb(28 32 29 / 20%); display: flex; justify-content: space-between; gap: 1rem; color: var(--color-slate); font-size: .7rem; }
+.division-footer-bottom a { color: var(--color-basalt); font-weight: 700; text-decoration: none; }
+@media (max-width: 720px) { .division-footer-main { grid-template-columns: 1fr 1fr; gap: 2rem; } .division-footer-main > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 460px) { .division-footer-main { grid-template-columns: 1fr; } .division-footer-main > div:first-child { grid-column: auto; } .division-footer-bottom { flex-direction: column; } }

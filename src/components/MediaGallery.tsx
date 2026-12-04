@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { Maximize2 } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
 import { getGitHubAssetUrl } from '../lib/githubAssets';
 import { cn } from '@/lib/utils';
@@ -14,6 +14,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const activeVideoRef = useRef<HTMLVideoElement>(null);
+  const swipeStartX = useRef<number | null>(null);
   const activeMedia = images[activeIndex] || images[0] || "";
   const activeIsVideo = /\.(mp4|webm|mov)(?:$|\?)/i.test(activeMedia);
 
@@ -77,6 +78,19 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
     setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
+  const beginSwipe = (event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    swipeStartX.current = event.clientX;
+  };
+
+  const finishSwipe = (event: React.PointerEvent<HTMLElement>) => {
+    if (swipeStartX.current === null) return;
+    const distance = event.clientX - swipeStartX.current;
+    swipeStartX.current = null;
+    if (Math.abs(distance) < 42 || images.length < 2) return;
+    setActiveIndex((current) => (current + (distance < 0 ? 1 : -1) + images.length) % images.length);
+  };
+
   if (!images || images.length === 0) {
     return <div className="media-gallery-empty">No media available</div>;
   }
@@ -84,7 +98,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
   return (
     <div className="media-gallery">
       {/* Main Viewer */}
-      <div className="media-gallery-viewer">
+      <div className="media-gallery-viewer" onPointerDown={beginSwipe} onPointerUp={finishSwipe} onPointerCancel={() => { swipeStartX.current = null; }} onKeyDown={(event) => { if (event.key === "ArrowRight") handleNext(); if (event.key === "ArrowLeft") handlePrev(); }} tabIndex={images.length > 1 ? 0 : undefined} role={images.length > 1 ? "group" : undefined} aria-label={images.length > 1 ? `Swipe gallery for ${alt}` : undefined} style={{ touchAction: "pan-y pinch-zoom" }}>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeIndex}
@@ -138,24 +152,10 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
         )}
 
         {images.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={handlePrev}
-              className="media-gallery-control media-gallery-prev"
-              aria-label="Previous media"
-            >
-              <ChevronLeft size={24} />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              className="media-gallery-control media-gallery-next"
-              aria-label="Next media"
-            >
-              <ChevronRight size={24} />
-            </button>
-          </>
+          <div className="media-gallery-swipe-cue" aria-live="polite">
+            <span>Swipe to explore</span>
+            <span className="media-gallery-counter">{String(activeIndex + 1).padStart(2, "0")} <i>/</i> {String(images.length).padStart(2, "0")}</span>
+          </div>
         )}
       </div>
 
@@ -204,7 +204,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
               <X size={40} />
             </button>
 
-            <div className="media-gallery-lightbox-stage">
+            <div className="media-gallery-lightbox-stage" onPointerDown={beginSwipe} onPointerUp={finishSwipe} onPointerCancel={() => { swipeStartX.current = null; }} style={{ touchAction: "pan-y pinch-zoom" }}>
               {activeIsVideo ? (
                 <video
                   key={activeMedia}
@@ -232,22 +232,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
                 />
               )}
 
-              <button
-                type="button"
-                onClick={handlePrev}
-                className="media-gallery-lightbox-control media-gallery-lightbox-prev"
-                aria-label="Previous media"
-              >
-                <ChevronLeft size={60} />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                className="media-gallery-lightbox-control media-gallery-lightbox-next"
-                aria-label="Next media"
-              >
-                <ChevronRight size={60} />
-              </button>
+              {images.length > 1 && <div className="media-gallery-lightbox-counter">{String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")} · Swipe to explore</div>}
             </div>
           </motion.div>
         )}

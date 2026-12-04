@@ -772,3 +772,175 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
   .survey-hero-premium { position: relative; top: auto; }
   .premium-home-track + .estate-chapter { margin-top: 0; }
 }
+
+
+/* Matching full-screen editorial heroes for the two specialist divisions. */
+.premium-vertical-track {
+  position: relative;
+  height: 158svh;
+  isolation: isolate;
+}
+.property-hero-premium,
+.motors-hero-premium {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  height: 100svh;
+  min-height: 680px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.property-hero-premium { background: #29362f; color: var(--color-chalk); }
+.motors-hero-premium { background: #1c201d; color: var(--color-chalk); }
+.property-hero-premium .property-hero-copy,
+.motors-hero-premium .motors-hero-copy {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  max-width: none;
+  padding: clamp(4rem, 7vw, 7.5rem);
+}
+.property-hero-premium .property-hero-figure,
+.motors-hero-premium .motors-hero-figure {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  height: 100%;
+  margin: 0;
+}
+.property-hero-premium .property-hero-image,
+.motors-hero-premium .motors-hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: saturate(.84) contrast(1.05);
+}
+.property-hero-premium::after,
+.motors-hero-premium::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgb(10 14 11 / 38%), transparent 55%);
+}
+.property-hero-premium .property-hero-copy .vertical-eyebrow,
+.motors-hero-premium .motors-hero-copy .vertical-eyebrow {
+  color: rgb(236 238 232 / 68%);
+  font-size: .72rem;
+  letter-spacing: .13em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.property-hero-premium h1,
+.motors-hero-premium h1 {
+  max-width: 9ch;
+  color: var(--color-chalk);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(3.5rem, 6.2vw, 7.2rem);
+  font-weight: 600;
+  letter-spacing: -.075em;
+  line-height: .88;
+}
+.property-hero-premium .property-hero-copy > p:not(.vertical-eyebrow),
+.motors-hero-premium .motors-hero-copy > p:not(.vertical-eyebrow) {
+  max-width: 38ch;
+  margin: 1.5rem 0 2rem;
+  color: rgb(236 238 232 / 74%);
+  font: 400 clamp(1rem, 1.15vw, 1.15rem)/1.65 "DM Sans", sans-serif;
+}
+.property-hero-premium .vertical-button-dark {
+  background: #d7b45e;
+  color: #1c201d;
+}
+.property-hero-premium .vertical-button-dark:hover { background: #e8c978; }
+.property-hero-premium .vertical-text-link,
+.motors-hero-premium .vertical-text-link { color: var(--color-chalk); }
+.motors-hero-premium .vertical-button-light {
+  background: #c8281e;
+  color: white;
+}
+.motors-hero-premium .vertical-button-light:hover { background: #a91f18; }
+.property-hero-premium .property-hero-figure figcaption,
+.motors-hero-premium .motors-hero-figure figcaption {
+  position: absolute;
+  left: clamp(1.5rem, 4vw, 4rem);
+  bottom: 2rem;
+  z-index: 1;
+  color: rgb(255 255 255 / 75%);
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.property-hero-premium .property-hero-side-note,
+.motors-hero-premium .motors-hero-side-note { display: none; }
+.premium-vertical-track-estate + .property-intro,
+.premium-vertical-track-motors + .motors-collection {
+  position: relative;
+  z-index: 2;
+  margin-top: -58svh;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -24px 80px rgb(0 0 0 / 12%);
+}
+@media (max-width: 760px) {
+  .premium-vertical-track { height: 150svh; }
+  .property-hero-premium,
+  .motors-hero-premium {
+    display: flex;
+    align-items: flex-end;
+    min-height: 100svh;
+    height: 100svh;
+    padding: 0;
+  }
+  .property-hero-premium .property-hero-figure,
+  .motors-hero-premium .motors-hero-figure {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .property-hero-premium .property-hero-image,
+  .motors-hero-premium .motors-hero-image { object-position: center 40%; }
+  .property-hero-premium::after,
+  .motors-hero-premium::after {
+    inset: 0;
+    width: 100%;
+    background: linear-gradient(0deg, rgb(13 17 14 / 94%) 0%, rgb(13 17 14 / 68%) 38%, rgb(13 17 14 / 8%) 80%);
+  }
+  .property-hero-premium .property-hero-copy,
+  .motors-hero-premium .motors-hero-copy {
+    width: 100%;
+    padding: 7.5rem 1.25rem max(3rem, env(safe-area-inset-bottom));
+    align-self: flex-end;
+  }
+  .property-hero-premium h1,
+  .motors-hero-premium h1 {
+    font-size: clamp(3.2rem, 14vw, 5.2rem);
+  }
+  .property-hero-premium .property-hero-copy > p:not(.vertical-eyebrow),
+  .motors-hero-premium .motors-hero-copy > p:not(.vertical-eyebrow) {
+    margin: 1rem 0 1.35rem;
+    font-size: .94rem;
+  }
+  .property-hero-premium .property-hero-figure figcaption,
+  .motors-hero-premium .motors-hero-figure figcaption { display: none; }
+  .premium-vertical-track-estate + .property-intro,
+  .premium-vertical-track-motors + .motors-collection {
+    margin-top: -50svh;
+    border-radius: 18px 18px 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .premium-vertical-track { height: auto; }
+  .property-hero-premium,
+  .motors-hero-premium { position: relative; top: auto; }
+  .premium-vertical-track-estate + .property-intro,
+  .premium-vertical-track-motors + .motors-collection { margin-top: 0; }
+}

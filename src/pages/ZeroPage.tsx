@@ -8,6 +8,7 @@ const HomeCMSProbe = lazy(() => import("../components/home/HomeCMSProbe"));
 
 export default function ZeroPage() {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const heroTrackRef = useRef<HTMLDivElement>(null);
   const [loadCmsProbe, setLoadCmsProbe] = useState(false);
   const [showInquiry, setShowInquiry] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -19,6 +20,40 @@ export default function ZeroPage() {
     message: "",
     preferredContact: "whatsapp",
   });
+
+  useEffect(() => {
+    const track = heroTrackRef.current;
+    if (!track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    const updateParallax = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const bounds = track.getBoundingClientRect();
+        const travel = Math.max(1, track.offsetHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, -bounds.top / travel));
+        track.style.setProperty("--hero-progress", progress.toFixed(4));
+        track.style.setProperty("--hero-image-y", (progress * -7).toFixed(2) + "%");
+        track.style.setProperty("--hero-image-scale", (1 + progress * .055).toFixed(4));
+        track.style.setProperty("--hero-copy-y", (progress * -1.2).toFixed(3) + "rem");
+        track.style.setProperty("--hero-caption-y", (progress * -.4).toFixed(3) + "rem");
+      });
+    };
+
+    updateParallax();
+    window.addEventListener("scroll", updateParallax, { passive: true });
+    window.addEventListener("resize", updateParallax);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateParallax);
+      window.removeEventListener("resize", updateParallax);
+      track.style.removeProperty("--hero-progress");
+      track.style.removeProperty("--hero-image-y");
+      track.style.removeProperty("--hero-image-scale");
+      track.style.removeProperty("--hero-copy-y");
+      track.style.removeProperty("--hero-caption-y");
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLoadCmsProbe(true), 2400);
@@ -123,7 +158,7 @@ export default function ZeroPage() {
         canonical="/"
       />
       <main className="survey-home">
-        <div className="premium-home-track">
+        <div className="premium-home-track" ref={heroTrackRef}>
         <section className="survey-hero survey-hero-media survey-hero-premium" aria-labelledby="home-title">
           <img
             className="survey-hero-image"

@@ -1,17 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 const links = [
-  { label: "Real estate", to: "/property", vertical: "estate" },
-  { label: "Motors", to: "/cars", vertical: "motors" },
-  { label: "About", to: "/about", vertical: "group" },
-  { label: "Contact", to: "/contact", vertical: "group" },
+  { label: "Real estate", descriptor: "Considered spaces. Lasting value.", to: "/property", number: "01", vertical: "estate" },
+  { label: "Motors", descriptor: "A more considered way to move.", to: "/cars", number: "02", vertical: "motors" },
+  { label: "About", descriptor: "The people and principles behind the group.", to: "/about", number: "03", vertical: "group" },
+  { label: "Contact", descriptor: "Begin a conversation with our team.", to: "/contact", number: "04", vertical: "group" },
 ];
 
 export default function GlobalHeader() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const isHome = location.pathname === "/";
   const isMotors = location.pathname.startsWith("/cars");
   const isEstate = location.pathname.startsWith("/property");
@@ -24,40 +26,58 @@ export default function GlobalHeader() {
     return () => window.removeEventListener("scroll", update);
   }, [location.pathname]);
 
-  useEffect(() => setMenuOpen(false), [location.pathname]);
+  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const firstLink = menuRef.current?.querySelector<HTMLElement>("a[href]");
+    document.body.style.overflow = "hidden";
+    firstLink?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+        triggerRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !menuRef.current) return;
+      const focusable = Array.from(menuRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"));
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
   return (
-    <header className={"site-header " + (scrolled || !isHome ? "site-header-solid" : "site-header-clear site-header-home")}>
-      <Link to="/" className="site-wordmark" aria-label="Masembe Group home">Masembe<span>.</span></Link>
-      <nav className="desktop-nav" aria-label="Main navigation">
-        {links.map((link) => (
-          <Link
-            key={link.to}
-            to={link.to}
-            className={"site-nav-link " + (activeVertical === link.vertical && link.vertical !== "group" ? "is-active" : "")}
-          >
-            {link.label}
-            {activeVertical === link.vertical && link.vertical !== "group" && <span className={"nav-peg nav-peg-" + link.vertical} />}
-          </Link>
-        ))}
+    <header className={"site-header " + (scrolled || !isHome || menuOpen ? "site-header-solid" : "site-header-clear site-header-home") + (menuOpen ? " menu-is-open" : "")}>
+      <Link to="/" className="site-wordmark" aria-label="Masembe Group home" onClick={closeMenu}>Masembe<span>.</span></Link>
+      <div className="header-actions">
+        <button ref={triggerRef} type="button" className="nav-trigger" aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen((open) => !open)}>
+          <span className="nav-trigger-label">{menuOpen ? "Close" : "Discover"}</span>
+          <span className="nav-trigger-icon" aria-hidden="true"><i /><i /></span>
+        </button>
+        <Link className="header-enquire" to="/contact">Enquire <span aria-hidden="true">↗</span></Link>
+      </div>
+      <nav ref={menuRef} id="site-navigation" className={"editorial-navigation" + (menuOpen ? " is-open" : "")} aria-label="Main navigation" aria-hidden={!menuOpen} inert={!menuOpen}>
+        <div className="editorial-nav-top"><span className="editorial-nav-eyebrow">Masembe Group of Companies</span><span className="editorial-nav-location">Kampala, Uganda <span className="peg peg-estate" /></span></div>
+        <div className="editorial-nav-main">
+          <div className="editorial-nav-intro"><span className="editorial-nav-index">THE GROUP / 2026</span><p>Two focused businesses.<br />One considered standard.</p></div>
+          <div className="editorial-nav-links">
+            {links.map((link) => <Link key={link.to} to={link.to} onClick={closeMenu} className={"editorial-nav-link " + (activeVertical === link.vertical && link.vertical !== "group" ? "is-active" : "")} tabIndex={menuOpen ? 0 : -1}>
+              <span className="editorial-nav-number">{link.number}</span><span className="editorial-nav-link-copy"><span className="editorial-nav-title">{link.label}</span><span className="editorial-nav-description">{link.descriptor}</span></span><span className="editorial-nav-arrow" aria-hidden="true">↗</span>
+            </Link>)}
+          </div>
+        </div>
+        <div className="editorial-nav-bottom"><span>PROPERTY · AUTOMOTIVE · INVESTMENT</span><a href="mailto:info@masembegroup.com">Make an enquiry <span aria-hidden="true">↗</span></a></div>
       </nav>
-      <Link className="header-enquire" to="/contact">Enquire</Link>
-      <button
-        type="button"
-        className="mobile-menu-toggle"
-        aria-expanded={menuOpen}
-        aria-controls="mobile-navigation"
-        aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        <span /><span />
-      </button>
-      {menuOpen && (
-        <nav id="mobile-navigation" className="mobile-navigation" aria-label="Mobile navigation">
-          {links.map((link) => <Link key={link.to} to={link.to}>{link.label}</Link>)}
-          <Link to="/contact">Enquire</Link>
-        </nav>
-      )}
     </header>
   );
 }

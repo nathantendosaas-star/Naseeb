@@ -26,9 +26,9 @@ export default function ShowroomPage() {
       <SEO title="Grid Motors Showroom | Selected Vehicles" description="Explore selected vehicles from the Grid Motors showroom in Kampala, Uganda." canonical="/cars/showroom" />
       <section className="showroom-heading">
         <p className="vertical-eyebrow vertical-eyebrow-light"><span className="vertical-peg vertical-peg-motors" /> Grid Motors · Showroom</p>
-        <h1>Selected<br />machines.</h1>
-        <p>A closer look at a selection of vehicles from the Grid Motors catalogue. Open a vehicle for its details and to enquire.</p>
-        <Link to="/cars/inventory" className="vertical-button vertical-button-light">Browse full inventory</Link>
+        <h1>Selected<br />vehicles.</h1>
+        <p>Take time with the design, specification and character of each vehicle. Open a listing to review its available details and begin a conversation with the team.</p>
+        <Link to="/cars/inventory" className="vertical-button vertical-button-light">Compare all vehicles</Link>
       </section>
       <section className="showroom-grid">
         {featured.map((car, index) => (

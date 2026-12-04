@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
@@ -13,12 +13,42 @@ interface MediaGalleryProps {
 export default function MediaGallery({ images, alt = "Media gallery item" }: MediaGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const activeVideoRef = useRef<HTMLVideoElement>(null);
   const activeMedia = images[activeIndex] || images[0] || "";
   const activeIsVideo = /\.(mp4|webm|mov)(?:$|\?)/i.test(activeMedia);
 
   useEffect(() => {
     if (activeIndex >= images.length) setActiveIndex(0);
   }, [activeIndex, images.length]);
+
+  useEffect(() => {
+    const video = activeVideoRef.current;
+    if (!video || !activeIsVideo || isLightboxOpen) return;
+
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+          if (video.currentTime > 0 && video.ended) video.currentTime = 0;
+          const playback = video.play();
+          if (playback) playback.catch(() => {});
+        } else {
+          video.pause();
+          video.currentTime = 0;
+        }
+      });
+    }, { threshold: [0, 0.25, 0.6, 1] });
+
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+      video.currentTime = 0;
+    };
+  }, [activeIndex, activeIsVideo, isLightboxOpen]);
 
   useEffect(() => {
     if (!isLightboxOpen) return;
@@ -68,8 +98,11 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
               <video
                 key={activeMedia}
                 src={getGitHubAssetUrl(activeMedia)}
+                ref={activeVideoRef}
                 controls
+                muted
                 playsInline
+                loop
                 preload="metadata"
                 className="h-full w-full bg-black object-contain"
                 aria-label={`${alt} video ${activeIndex + 1}`}
@@ -178,7 +211,7 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
 
             <div className="media-gallery-lightbox-stage">
               {activeIsVideo ? (
-                <video key={activeMedia} src={getGitHubAssetUrl(activeMedia)} controls autoPlay playsInline className="max-w-full max-h-full object-contain" aria-label={`${alt} video`} />
+                <video key={activeMedia} src={getGitHubAssetUrl(activeMedia)} controls autoPlay muted playsInline loop className="max-w-full max-h-full object-contain" aria-label={`${alt} video`} />
               ) : (
                 <motion.img
                   key={activeIndex}

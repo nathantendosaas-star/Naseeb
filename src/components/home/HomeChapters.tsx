@@ -43,7 +43,7 @@ export function EstateChapter() {
           <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Real Estate</p>
           <h2 id="estate-heading">Built up, not out.</h2>
           <p className="chapter-lede">For people thinking carefully about where life and work take place.</p>
-          <Link className="survey-button" to="/property"><span className="peg peg-estate" /> Explore developments</Link>
+          <Link className="survey-button" to="/property"><span className="peg peg-estate" /> Explore the property collection</Link>
         </div>
         <div className="field-notes">
           {fieldNotes.map((note) => (
@@ -66,7 +66,7 @@ export function MotorsChapter() {
       <div className="motors-inner">
         <div className="motors-heading">
           <p className="chapter-kicker"><span className="peg peg-motors" /> Grid Motors</p>
-          <h2 id="motors-heading">Sourced anywhere. Delivered to your door.</h2>
+          <h2 id="motors-heading">The vehicle that fits your brief.</h2>
           <p>A vehicle choice carries more than a specification sheet. We bring the brief, available information and next steps into one clear conversation.</p>
         </div>
         {featuredCars.length > 0 ? (
@@ -95,7 +95,7 @@ export function MotorsChapter() {
           <article><span>2</span><h3>Configure</h3><p>Review the available options and confirm the details that fit your requirements.</p></article>
           <article><span>3</span><h3>Deliver</h3><p>Understand the route to delivery, including the steps and details that need to be confirmed.</p></article>
         </div>
-        <Link className="survey-button survey-button-dark" to="/cars"><span className="peg peg-motors" /> Browse the showroom</Link>
+        <Link className="survey-button survey-button-dark" to="/cars"><span className="peg peg-motors" /> Discover Grid Motors</Link>
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import SEO from "../components/SEO";
 export default function MasembeFoundationPage() {
   return (
     <main className="foundation-page">
-      <SEO siteName="Masembe Foundation" title="Masembe Foundation | Community and Inclusion in Uganda" description="Learn about Masembe Foundation, the charitable and community-oriented initiative of Masembe Group, with a focus on vulnerable children, orphans and children with disabilities." canonical="/initiatives/masembe-foundation" />
+      <SEO siteName="Masembe Foundation" title="Community and Inclusion in Uganda" description="Learn about Masembe Foundation, the charitable and community-oriented initiative of Masembe Group, with a focus on vulnerable children, orphans and children with disabilities." canonical="/initiatives/masembe-foundation" />
       <section className="foundation-hero">
         <p className="vertical-eyebrow">A Masembe Group initiative</p>
         <h1>Beyond business.<br />Towards a greater purpose.</h1>

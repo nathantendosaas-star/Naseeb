@@ -8,7 +8,7 @@ Paste this whole file into Gemini CLI or Claude Code, run from the repo root. It
 
 You are a senior front-end designer-engineer. Rebuild the **home page** of the Masembe Group of Companies site (Vite + React 19 + TypeScript + Tailwind v4 + `motion/react` + Firebase) so that it is one coherent, distinctive design and not the current mix of a dark blue SaaS-template hero and a bone-and-gold editorial body.
 
-Masembe Group has two divisions: **Masembe Real Estate** (smart-density development on small Ugandan plots: four-storey commercial hubs and twelve-unit apartment blocks) and **Grid Motors** (sourcing, configuring and delivering exotic and classic cars). The audience is investors, buyers and importers in and around Kampala, mostly on mid-range Android phones over metered data. Pricing is in UGX, WhatsApp is the main channel and many sales happen in person.
+Masembe Group is the parent identity connecting three areas: **Masembe Real Estate** (property development), **GRID MOTORS** (vehicle sourcing, importing and delivery) and **Masembe Foundation** (charitable and community-oriented initiatives). The group homepage introduces all three; each area has its own connected customer experience. The audience is investors, buyers and importers in and around Kampala, mostly on mid-range Android phones over metered data. Pricing is in UGX, WhatsApp is the main channel and many sales happen in person.
 
 # Read first (do not skip)
 
@@ -18,7 +18,7 @@ Masembe Group has two divisions: **Masembe Real Estate** (smart-density developm
 4. `src/data/properties.ts`, `src/data/cars.ts` and any `spec_*.json` files for cars
 5. List `public/assets`. The live site references `/assets/new_re/`. Identify usable photography. **Do not copy or move assets.** Shortlist at most 12 images and 2 short videos for the home page and report the paths before using them.
 
-Keep all Firestore-driven content working with its existing fallback strings. Keep all routes and the `SEO` component.
+Keep all Firestore-driven content working with its existing fallback strings. Keep all existing routes and the `SEO` component. Add `/initiatives` and `/initiatives/masembe-foundation`. Real Estate, GRID MOTORS and Foundation each use their own division header and route-specific SEO identity, with a visible link back to Masembe Group.
 
 # Do not touch
 
@@ -34,7 +34,7 @@ Keep all Firestore-driven content working with its existing fallback strings. Ke
 
 # Design concept: "The Survey"
 
-Both businesses are about the grid. Real estate starts on a survey plot (the copy cites 100 × 100 plots). Motors is *Grid* Motors, named after the starting grid. The page is drawn the way a surveyor marks land: corner pegs, dimension lines, a measured plot, painted slot boxes.
+The shared visual idea is land and the grid. Real Estate uses survey marks and architectural precision; GRID MOTORS uses the starting-grid reference. Do not publish plot dimensions until the company confirms both the measurement unit and the actual plot size. The page is drawn the way a surveyor marks land: corner pegs, dimension lines, a measured plot, painted slot boxes.
 
 - Estate marker: **survey yellow**. Motors marker: **grid red**. Shared neutrals.
 - **Loud once, quiet everywhere.** The one big moment is the hero's pinned extrusion. A quieter second moment is the title-block footer. Everything else is calm and text-led.

@@ -39,7 +39,7 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
   button, input, textarea, select { font: inherit; }
   button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-grid-red); outline-offset: 3px; }
   .theme-auto { background: var(--color-chalk); color: var(--color-basalt); font-family: "DM Sans", sans-serif; }
-  .theme-re { background: var(--color-chalk); color: var(--color-basalt); font-family: Georgia, serif; }
+  .theme-re { background: var(--color-chalk); color: var(--color-basalt); font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif; }
 }
 
 * { scrollbar-width: thin; scrollbar-color: var(--color-slate) transparent; }

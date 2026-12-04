@@ -11,7 +11,8 @@ export default function CarLandingPage() {
   return (
     <main className="motors-page">
       <SEO title="Grid Motors | Vehicle sourcing and delivery" description="Explore the Grid Motors collection and vehicle sourcing service in Kampala, Uganda." canonical="/cars" />
-      <section className="motors-hero">
+      <div className="premium-vertical-track premium-vertical-track-motors">
+      <section className="motors-hero motors-hero-premium">
         <div className="motors-hero-copy">
           <p className="vertical-eyebrow vertical-eyebrow-light"><span className="vertical-peg vertical-peg-motors" /> Grid Motors · Kampala, Uganda</p>
           <h1>Find the car.<br /><span>We handle the rest.</span></h1>
@@ -21,9 +22,10 @@ export default function CarLandingPage() {
             <Link to="/cars/import" className="vertical-text-link vertical-text-link-light">Source a vehicle</Link>
           </div>
         </div>
-        {heroCar && <figure className="motors-hero-figure"><OptimizedImage src={heroCar.image} alt={heroCar.year + " " + heroCar.make + " " + heroCar.model} priority className="motors-hero-image" style={{ objectFit: "contain" }} /><figcaption>{heroCar.year} {heroCar.make} {heroCar.model}</figcaption></figure>}
+        {heroCar && <figure className="motors-hero-figure"><OptimizedImage src={heroCar.image} alt={heroCar.year + " " + heroCar.make + " " + heroCar.model} priority className="motors-hero-image"  /><figcaption>{heroCar.year} {heroCar.make} {heroCar.model}</figcaption></figure>}
         <span className="motors-hero-side-note">Source / Configure / Deliver</span>
       </section>
+      </div>
       <section className="motors-collection">
         <div className="motors-section-heading"><p className="vertical-eyebrow vertical-eyebrow-light"><span className="vertical-peg vertical-peg-motors" /> The starting grid</p><h2>Selected vehicles.</h2><p>Explore a selection from the current vehicle catalogue. Availability and specifications are shown from the existing vehicle records.</p></div>
         <div className="motors-grid">

@@ -38,17 +38,43 @@ const featuredCars = featuredCarIds
 export function GroupIntroduction() {
   return (
     <section className="group-introduction" aria-labelledby="group-introduction-title">
-      <div className="group-introduction-grid">
-        <h2 id="group-introduction-title">One group.<br />Three areas of purpose.</h2>
-        <div>
-          <p>Masembe Group brings together businesses and initiatives shaped around how people live, move and participate in the world around them.</p>
-          <p>Through Masembe Real Estate, GRID MOTORS and Masembe Foundation, the group connects property development, automotive sourcing and a wider commitment to community.</p>
-        </div>
+      <div className="group-introduction-heading">
+        <p className="group-section-label">The group</p>
+        <h2 id="group-introduction-title">Different disciplines.<br />A shared direction.</h2>
       </div>
-      <div className="group-introduction-links">
-        <Link to="/property">Masembe Real Estate</Link>
-        <Link to="/cars">GRID MOTORS</Link>
-        <Link to="/initiatives">Our initiatives</Link>
+      <div className="group-introduction-copy">
+        <p>Masembe Group brings together businesses and initiatives shaped around how people live, move and participate in the world around them.</p>
+        <p>Each division has its own expertise and customer journey. Together, they form a broader group with a shared commitment to thoughtful development and meaningful opportunity.</p>
+      </div>
+    </section>
+  );
+}
+
+export function GroupFieldDiagram() {
+  return (
+    <section className="group-field" aria-labelledby="group-field-title">
+      <div className="group-field-heading">
+        <p className="group-section-label">One connected group</p>
+        <h2 id="group-field-title">Three ways to<br />move things forward.</h2>
+        <p>Explore the work through the division that matters to you.</p>
+      </div>
+      <div className="group-field-graphic">
+        <svg className="group-field-lines" viewBox="0 0 900 440" role="img" aria-labelledby="group-field-svg-title group-field-svg-desc">
+          <title id="group-field-svg-title">Masembe Group structure</title>
+          <desc id="group-field-svg-desc">A central Masembe Group mark connects to Real Estate, GRID MOTORS and Masembe Foundation.</desc>
+          <path className="field-line field-line-main" d="M450 72 V176 M150 176 H750 M150 176 V270 M450 176 V270 M750 176 V270" />
+          <circle className="field-node field-node-main" cx="450" cy="72" r="9" />
+          <circle className="field-node" cx="150" cy="270" r="7" />
+          <circle className="field-node field-node-motors" cx="450" cy="270" r="7" />
+          <circle className="field-node field-node-foundation" cx="750" cy="270" r="7" />
+          <path className="field-line field-line-detail" d="M150 286 V350 H750 V286" />
+        </svg>
+        <div className="group-field-core"><span>MASEMBE</span><strong>GROUP</strong><small>One parent identity</small></div>
+        <div className="group-field-divisions">
+          <Link to="/property" className="group-field-division group-field-estate"><span>01 / PROPERTY</span><strong>Masembe<br />Real Estate</strong><small>Development &amp; places</small></Link>
+          <Link to="/cars" className="group-field-division group-field-motors"><span>02 / AUTOMOTIVE</span><strong>GRID<br />MOTORS</strong><small>Sourcing &amp; mobility</small></Link>
+          <Link to="/initiatives" className="group-field-division group-field-foundation"><span>03 / COMMUNITY</span><strong>Masembe<br />Foundation</strong><small>Dignity &amp; opportunity</small></Link>
+        </div>
       </div>
     </section>
   );

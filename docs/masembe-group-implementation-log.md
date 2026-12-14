@@ -61,8 +61,26 @@
 ## PR 21 — Homepage visual-language cleanup
 - PR: https://github.com/nathantendosaas-star/Naseeb/pull/21
 - Branch: `design/homepage-visual-language-pass`
-- Status: open; based on latest `main` after PR 20.
-- Removes decorative numbering and arrows from the group navigation and homepage division links.
-- Removes repeated group-level eyebrow labels and dot-separated metadata in the homepage hero.
-- Reflows navigation links while preserving routes, active states, keyboard handling, focus management and mobile menu behaviour.
-- Source-level checks passed for targeted markup and grid layout. Vercel preview is pending; no build or browser QA has been confirmed.
+- Status: merged into `main` on 2026-12-14.
+- Removed decorative numbering and arrows from group navigation and division links, reduced repetitive labels and replaced dot-separated hero metadata.
+- Preserved navigation destinations, active states and mobile menu behaviour.
+- Build and browser verification were not confirmed in this workflow.
+
+
+
+## PR 22 — Masembe Group homepage redesign
+- PR: https://github.com/nathantendosaas-star/Naseeb/pull/22
+- Branch: `feat/masembe-group-homepage`
+- Status: open; initial Vercel build failed, root cause fixed; awaiting fresh deployment verification.
+- Replace the single full-bleed hero with a two-part editorial composition: group proposition and direct division entry points alongside existing Masembe development imagery.
+- Strengthen the group introduction and add a responsive SVG relationship diagram linking Masembe Group to Real Estate, GRID MOTORS and Foundation.
+- Preserve all existing division routes, featured data, enquiry form, WhatsApp/call actions and analytics events.
+- Use the existing Masembe palette and real repository imagery; no new claims, metrics or fabricated portfolio content.
+- Responsive and reduced-motion styles are included.
+- Initial failed build identified `TS2304: Cannot find name 'GroupFieldDiagram'` at `src/pages/ZeroPage.tsx`. The component was defined in `HomeChapters.tsx` but omitted from the named import. Added the missing import in commit `a07fa6e`; fresh Vercel build still needs confirmation.
+- Browser and device checks remain pending.
+
+## Upcoming batched delivery
+- PR #23: navigation/shared interactions + Real Estate refinement.
+- PR #24: GRID MOTORS refinement + Foundation refinement.
+- PR #25: SEO/accessibility/performance + final responsive and functional QA.

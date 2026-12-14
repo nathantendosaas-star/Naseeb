@@ -2,13 +2,12 @@ import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "rea
 import { Link } from "react-router-dom";
 import { trackEvent } from "../lib/trackEvent";
 import SEO from "../components/SEO";
-import { GroupIntroduction, EstateChapter, MotorsChapter, FoundationChapter, ClosingStatement } from "../components/home/HomeChapters";
+import { GroupIntroduction, GroupFieldDiagram, EstateChapter, MotorsChapter, FoundationChapter, ClosingStatement } from "../components/home/HomeChapters";
 
 const HomeCMSProbe = lazy(() => import("../components/home/HomeCMSProbe"));
 
 export default function ZeroPage() {
   const dialogRef = useRef<HTMLDivElement>(null);
-  const heroTrackRef = useRef<HTMLDivElement>(null);
   const [loadCmsProbe, setLoadCmsProbe] = useState(false);
   const [showInquiry, setShowInquiry] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -20,40 +19,6 @@ export default function ZeroPage() {
     message: "",
     preferredContact: "whatsapp",
   });
-
-  useEffect(() => {
-    const track = heroTrackRef.current;
-    if (!track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let frame = 0;
-    const updateParallax = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const bounds = track.getBoundingClientRect();
-        const travel = Math.max(1, track.offsetHeight - window.innerHeight);
-        const progress = Math.min(1, Math.max(0, -bounds.top / travel));
-        track.style.setProperty("--hero-progress", progress.toFixed(4));
-        track.style.setProperty("--hero-image-y", (progress * -7).toFixed(2) + "%");
-        track.style.setProperty("--hero-image-scale", (1 + progress * .055).toFixed(4));
-        track.style.setProperty("--hero-copy-y", (progress * -1.2).toFixed(3) + "rem");
-        track.style.setProperty("--hero-caption-y", (progress * -.4).toFixed(3) + "rem");
-      });
-    };
-
-    updateParallax();
-    window.addEventListener("scroll", updateParallax, { passive: true });
-    window.addEventListener("resize", updateParallax);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", updateParallax);
-      window.removeEventListener("resize", updateParallax);
-      track.style.removeProperty("--hero-progress");
-      track.style.removeProperty("--hero-image-y");
-      track.style.removeProperty("--hero-image-scale");
-      track.style.removeProperty("--hero-copy-y");
-      track.style.removeProperty("--hero-caption-y");
-    };
-  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLoadCmsProbe(true), 2400);
@@ -158,39 +123,35 @@ export default function ZeroPage() {
         canonical="/"
       />
       <main className="survey-home">
-        <div className="premium-home-track" ref={heroTrackRef}>
-        <section className="survey-hero survey-hero-media survey-hero-premium" aria-labelledby="home-title">
-          <img
-            className="survey-hero-image"
-            src="https://raw.githubusercontent.com/nathantendosaas-star/Naseeb/main/public/assets/new_re/IMG-20260408-WA0024.jpg"
-            alt="Architectural rendering of a Masembe residential development"
-            fetchPriority="high"
-            decoding="async"
-            width="1080"
-            height="1440"
-          />
-          <div className="survey-hero-shade" aria-hidden="true" />
-          <div className="hero-copy">
-            <p className="chapter-kicker">Masembe Group of Companies — Kampala, Uganda</p>
-            <h1 id="home-title">Building spaces.<br />Connecting people.<br />Creating opportunities.</h1>
-            <p className="hero-subtitle">One group. Distinct businesses. A wider purpose.</p>
-            <div className="hero-actions">
-              <Link className="survey-button premium-door-estate" to="/property" onClick={() => void trackEvent("door_estate_click")}>
-                <span className="peg peg-estate" /> Property
-              </Link>
-              <Link className="survey-button survey-button-outline premium-door-motors" to="/cars" onClick={() => void trackEvent("door_motors_click")}>
-                <span className="peg peg-motors" /> Grid Motors
-              </Link>
+        <section className="group-hero" aria-labelledby="home-title">
+          <div className="group-hero-image-wrap">
+            <img
+              className="group-hero-image"
+              src="https://raw.githubusercontent.com/nathantendosaas-star/Naseeb/main/public/assets/new_re/IMG-20260408-WA0024.jpg"
+              alt="Architectural rendering of a Masembe residential development"
+              fetchPriority="high"
+              decoding="async"
+              width="1080"
+              height="1440"
+            />
+            <div className="group-hero-image-shade" aria-hidden="true" />
+            <p className="group-hero-image-caption">Masembe Real Estate · Development perspective</p>
+          </div>
+          <div className="group-hero-copy">
+            <p className="group-hero-kicker">Masembe Group of Companies <span>Kampala, Uganda</span></p>
+            <h1 id="home-title">A group with<br />a wider view.</h1>
+            <p className="group-hero-lede">We bring together property development, automotive sourcing and community initiatives under one connected identity.</p>
+            <div className="group-hero-links">
+              <Link to="/property" onClick={() => void trackEvent("door_estate_click")}>Masembe Real Estate <span>Explore</span></Link>
+              <Link to="/cars" onClick={() => void trackEvent("door_motors_click")}>GRID MOTORS <span>Explore</span></Link>
+              <Link to="/initiatives" onClick={() => void trackEvent("door_foundation_click")}>Masembe Foundation <span>Explore</span></Link>
             </div>
           </div>
-          <div className="survey-hero-caption">
-            <span>Masembe Group</span>
-            <span>Real Estate / GRID MOTORS</span>
-          </div>
+          <div className="group-hero-index" aria-hidden="true">M / G</div>
         </section>
-        </div>
 
         <GroupIntroduction />
+        <GroupFieldDiagram />
         <EstateChapter />
         <MotorsChapter />
         <FoundationChapter />

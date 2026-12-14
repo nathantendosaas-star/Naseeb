@@ -135,23 +135,23 @@ Preserve the current Vite, React, TypeScript, Tailwind and Firebase architecture
 
 Do not replace functioning business logic just to achieve a visual redesign. Avoid adding paid services or heavy dependencies without a clear need.
 
-## 9. Delivery sequence
+## 9. Delivery sequence and PR batching
 
-Work in focused PRs, each based on the latest merged `main`. Do not merge without the owner's explicit approval.
+Work from the latest merged `main`. Combine adjacent workstreams into three substantial implementation PRs after the group homepage is stable. Each PR should still be internally structured and reviewable by concern, but the user-facing delivery is batched to reduce review/merge overhead. Do not merge without the owner's explicit approval.
 
-1. **Design-system and visual-quality audit:** remove obvious template tells, establish typography/surface/spacing rules, and fix shared components that contradict the agreed experience. The gallery-arrow correction is the first concrete slice.
-2. **Group homepage:** redesign the opening, group narrative, division chapters, signature visual and close.
-3. **Navigation and shared interactions:** verify group/division headers, mobile menu, focus behaviour, gallery interactions and shared components.
-4. **Real Estate:** refine the landing experience, project storytelling, collection/detail pages and galleries.
-5. **GRID MOTORS:** refine the showroom, inventory, vehicle details and sourcing journey.
-6. **Foundation:** refine the documentary-led experience and verified-content presentation.
-7. **SEO, accessibility and performance:** route-by-route audit and remediation.
-8. **Final quality assurance:** responsive checks, real-device interactions, forms/enquiries, analytics, route regression and visual consistency.
+1. **PR #22 — Group homepage:** redesign the opening, group narrative and division entry points; add the signature group visual and responsive treatment. Fix all build/deployment failures before considering it ready.
+2. **Next batch / PR #23 — Navigation + Real Estate:** complete group/division headers, mobile menu, focus/keyboard behaviour and shared interactions; then refine the Real Estate landing experience, project storytelling, collection/detail pages, verified property content and swipe-first galleries.
+3. **Next batch / PR #24 — GRID MOTORS + Foundation:** refine the automotive showroom, inventory, vehicle detail and sourcing journey; pair this with Foundation's documentary-led experience and verified-content presentation.
+4. **Next batch / PR #25 — SEO + final QA:** route-by-route metadata, canonical/social tags, sitemap/robots and factual structured data; accessibility and performance remediation; responsive/device checks, forms/enquiries, analytics, route regression and visual consistency.
 
-After each PR, record its scope, branch, commit/PR link, checks actually run, unresolved risks and next step in the implementation log. Do not claim a build, deployment, browser test, Lighthouse score or indexing result unless it was actually verified.
+Keep the scope extensive enough to deliver each pair coherently, but avoid unrelated refactors and preserve existing business logic/data. Each PR must include a concise checklist of changed routes, preserved functionality, test results, and known gaps. Do not claim a build, deployment, browser test, Lighthouse score or indexing result unless it was actually verified.
 
 ## 10. Current execution
 
 - PR #20: merged on 2026-12-14. Removed previous/next arrows from the shared gallery and lightbox; retained swipe, keyboard and thumbnail navigation. Build and device-level verification were not confirmed in this workflow.
-- PR #21: open. Refines the group homepage and global navigation by removing decorative numbering, arrow glyphs, repeated group eyebrow labels and dot separators. Vercel preview is pending.
+- PR #21: merged on 2026-12-14. Removed decorative numbering, automatic arrow glyphs, repeated group eyebrow labels and dot-separated metadata from the global navigation and group homepage. Build and browser verification were not confirmed in this workflow.
+- PR #22: open on `feat/masembe-group-homepage`. Initial Vercel build failed because `GroupFieldDiagram` was used in `ZeroPage.tsx` but omitted from the `HomeChapters` import. Fixed in commit `a07fa6e`; waiting for the new Vercel deployment result before treating the PR as green.
+- PR #23: next batch combines navigation/shared interactions with the full Real Estate refinement.
+- PR #24: combines GRID MOTORS refinement with Foundation refinement.
+- PR #25: combines SEO/accessibility/performance remediation with final responsive and functional QA.
 - Continue each follow-up from the latest merged `main`; do not merge without the owner's approval.

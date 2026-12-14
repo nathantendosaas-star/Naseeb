@@ -119,3 +119,10 @@
 
 ## Upcoming batched delivery
 - PR #25 is the final planned implementation batch; then only address QA findings that are confirmed by preview/device checks.
+
+
+## Build-failure remediation and CI constraint
+- PR #23's failed TypeScript build identified literal escaped newline characters inserted into JSX/TSX during automated edits: one between a gallery aria attribute and one between declarations in `PropertyCollectionPage.tsx`. Replaced them with real source line breaks.
+- PR #24 inherited those errors and also contained literal escaped newlines in the new inventory status state and Foundation image loading attributes. Corrected all four affected source files.
+- Rebased PR #24 onto the corrected PR #23 head and PR #25 onto the corrected PR #24 head, keeping the three-PR stack linear with zero behind commits.
+- Subsequent Vercel status checks returned a build-rate-limit failure link rather than a compiler result. The corrected branch heads have not yet been re-built by Vercel. Do not treat the build as green until a new Vercel build actually runs.

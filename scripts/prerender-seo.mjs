@@ -42,6 +42,12 @@ for (const [, id, make, model, year] of carRecords) {
   routes.push(["/cars/inventory/" + id, vehicleName + " | GRID MOTORS", "Review the " + vehicleName + " listing from GRID MOTORS. Confirm current availability, condition, exact specification and terms with the team.", "/assets/Rolls-Royce Cullinan Black Badge/main.jpg"]);
 }
 
+
+const knowledgeManifest = JSON.parse(await readFile(path.resolve("public/knowledge/manifest.json"), "utf8"));
+for (const entry of knowledgeManifest) {
+  routes.push([entry.path, entry.title + " | Masembe Knowledge Hub", "Read " + entry.title + " in the Masembe Group Knowledge Hub."]);
+}
+
 for (const [route, title, description, image = "/assets/new_re/MASEMBE-RE_logo.jpg"] of routes) {
   const canonical = `${siteUrl}${route === "/" ? "/" : route}`;
   const imageUrl = siteUrl + (image.startsWith("/") ? "" : "/") + encodeURI(image);

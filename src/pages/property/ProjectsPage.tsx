@@ -50,7 +50,8 @@ function ProjectCard({
       <div
         className={`relative min-w-0 overflow-hidden bg-[#dfe2da] ${reversed ? "lg:order-2 lg:translate-y-10" : "lg:-translate-y-2"}`}
         role="group"
-        aria-label={`Project images for ${project.name}`}\n        aria-roledescription="carousel"
+        aria-label={`Project images for ${project.name}`}
+        aria-roledescription="carousel"
         tabIndex={0}
         onPointerDown={(event) => {
           if (event.pointerType === "mouse" && event.button !== 0) return;

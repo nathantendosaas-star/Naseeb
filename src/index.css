@@ -1324,19 +1324,14 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
 .editorial-nav-index { color: var(--color-slate); font-size: .66rem; font-weight: 700; letter-spacing: .15em; }
 .editorial-nav-intro p { margin: 1.25rem 0 0; font: 500 clamp(1.6rem, 2.6vw, 2.6rem)/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing: -.025em; }
 .editorial-nav-links { border-top: 1px solid rgb(90 97 89 / 28%); }
-.editorial-nav-link { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 2rem; align-items: center; gap: 1rem; min-height: clamp(78px, 12vh, 112px); padding: .65rem .25rem; border-bottom: 1px solid rgb(90 97 89 / 28%); color: var(--color-basalt); text-decoration: none; transition: padding .45s var(--motion-out), color .35s var(--motion-out); }
-.editorial-nav-number { align-self: start; padding-top: .65rem; color: var(--color-slate); font-size: .68rem; font-variant-numeric: tabular-nums; }
+.editorial-nav-link { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: clamp(78px, 12vh, 112px); padding: .65rem .25rem; border-bottom: 1px solid rgb(90 97 89 / 28%); color: var(--color-basalt); text-decoration: none; transition: padding .45s var(--motion-out), color .35s var(--motion-out); }
 .editorial-nav-link-copy { display: flex; flex-direction: column; gap: .2rem; }
 .editorial-nav-title { font: 500 clamp(2rem, 4.4vw, 4.6rem)/.98 "Manrope", sans-serif; letter-spacing: -.075em; }
 .editorial-nav-description { color: var(--color-slate); font-size: .75rem; letter-spacing: .01em; }
-.editorial-nav-arrow { justify-self: end; color: var(--color-slate); font-size: 1.3rem; transition: transform .4s var(--motion-out), color .3s var(--motion-out); }
 .editorial-nav-link:hover { padding-left: .9rem; }
-.editorial-nav-link:hover .editorial-nav-arrow { transform: translate(3px, -3px); color: var(--color-basalt); }
 .editorial-nav-link.is-active .editorial-nav-title { color: #826b34; }
 .editorial-nav-bottom { padding-top: 1.1rem; border-top: 1px solid rgb(90 97 89 / 28%); }
 .editorial-nav-bottom a { color: var(--color-basalt); text-decoration: none; letter-spacing: .04em; }
-.editorial-nav-bottom a span { display: inline-block; margin-left: .5rem; transition: transform .3s var(--motion-out); }
-.editorial-nav-bottom a:hover span { transform: translate(3px, -3px); }
 
 
 .editorial-nav-top, .editorial-nav-intro, .editorial-nav-link, .editorial-nav-bottom { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity .55s var(--motion-out), transform .65s var(--motion-out); }
@@ -1465,14 +1460,12 @@ a:focus-visible, button:focus-visible { outline-offset: 4px; }
 .division-header-foundation .division-brand-marker { background: #7D897A; border-color: #7D897A; }
 .division-mobile-nav { display: none; }
 .group-introduction { padding: clamp(5rem, 9vw, 9rem) clamp(1.5rem, 5vw, 5rem); background: #E4E6DF; }
-.group-introduction > .chapter-kicker, .group-introduction-grid, .group-introduction-links { max-width: 1280px; margin-left: auto; margin-right: auto; }
+.group-introduction-grid, .group-introduction-links { max-width: 1280px; margin-left: auto; margin-right: auto; }
 .group-introduction-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
 .group-introduction-grid h2 { margin: 0; font: 600 clamp(2.5rem, 5.5vw, 5rem)/.98 Manrope, sans-serif; letter-spacing: -.06em; }
 .group-introduction-grid > div { max-width: 52ch; color: var(--color-slate); font: 1.2rem/1.65 'Cormorant Garamond', Georgia, serif; }
 .group-introduction-links { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 4rem; border-top: 1px solid rgb(28 32 29 / 25%); }
 .group-introduction-links a { display: flex; align-items: center; gap: 14px; padding: 1.3rem .5rem 1.3rem 0; border-bottom: 1px solid rgb(28 32 29 / 25%); text-decoration: none; font-weight: 700; }
-.group-introduction-links a span { color: var(--color-slate); font-size: .72rem; }
-.group-introduction-links a b { margin-left: auto; }
 .foundation-chapter { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(2rem, 8vw, 8rem); align-items: end; padding: clamp(5rem, 9vw, 9rem) clamp(1.5rem, 5vw, 5rem); background: #303630; color: var(--color-chalk); }
 .foundation-chapter-copy { max-width: 740px; }
 .foundation-chapter .chapter-kicker { color: rgb(236 238 232 / 65%); }

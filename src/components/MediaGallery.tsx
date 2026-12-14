@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { Maximize2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
 import { getGitHubAssetUrl } from '../lib/githubAssets';
 import { cn } from '@/lib/utils';
@@ -160,6 +160,17 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
         </AnimatePresence>
 
 
+        {images.length > 1 && (
+          <>
+            <button type="button" className="media-gallery-nav media-gallery-prev" onClick={() => moveImage(-1)} aria-label="Previous image">
+              <ChevronLeft size={24} aria-hidden="true" />
+            </button>
+            <button type="button" className="media-gallery-nav media-gallery-next" onClick={() => moveImage(1)} aria-label="Next image">
+              <ChevronRight size={24} aria-hidden="true" />
+            </button>
+          </>
+        )}
+
         {!activeIsVideo && (
           <div className="media-gallery-controls">
             <button type="button" onClick={() => setIsLightboxOpen(true)} className="media-gallery-control" title="Expand View" aria-label="Expand image gallery">
@@ -246,6 +257,16 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
                   className="max-w-full max-h-full object-contain"
                   referrerPolicy="no-referrer"
                 />
+              )}
+              {images.length > 1 && (
+                <>
+                  <button type="button" className="media-gallery-nav media-gallery-lightbox-nav media-gallery-lightbox-prev" onClick={() => moveImage(-1)} aria-label="Previous image">
+                    <ChevronLeft size={28} aria-hidden="true" />
+                  </button>
+                  <button type="button" className="media-gallery-nav media-gallery-lightbox-nav media-gallery-lightbox-next" onClick={() => moveImage(1)} aria-label="Next image">
+                    <ChevronRight size={28} aria-hidden="true" />
+                  </button>
+                </>
               )}
               {images.length > 1 && (
                 <div className="media-gallery-lightbox-counter" aria-live="polite" aria-atomic="true">

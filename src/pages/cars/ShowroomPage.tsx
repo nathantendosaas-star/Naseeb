@@ -36,7 +36,7 @@ export default function ShowroomPage() {
             <div className="showroom-card-image"><OptimizedImage src={car.image} alt={`${car.year} ${car.make} ${car.model}`} /></div>
             <p className="showroom-card-meta"><span>{car.year}</span><span>{car.status}</span></p>
             <h2>{car.make} {car.model}</h2>
-            <p className="showroom-card-spec">{car.specs?.engine || `${car.hp} hp`}</p>
+            <p className="showroom-card-spec">{car.specs?.engine || `${car.hp} hp`}</p><p className="showroom-card-price">{car.price}</p>
           </Link>
         ))}
       </section>

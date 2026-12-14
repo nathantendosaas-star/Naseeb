@@ -49,6 +49,8 @@ for (const entry of knowledgeManifest) {
 }
 
 for (const [route, title, description, image = "/assets/new_re/MASEMBE-RE_logo.jpg"] of routes) {
+  // Knowledge Hub pages are authored as standalone public HTML; do not overwrite them with the React shell.
+  if (route.startsWith("/knowledge/")) continue;
   const canonical = `${siteUrl}${route === "/" ? "/" : route}`;
   const imageUrl = siteUrl + (image.startsWith("/") ? "" : "/") + encodeURI(image);
   const page = template

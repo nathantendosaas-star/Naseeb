@@ -153,5 +153,7 @@ After each PR, record its scope, branch, commit/PR link, checks actually run, un
 ## 10. Current execution
 
 - PR #20: merged on 2026-12-14. Removed previous/next arrows from the shared gallery and lightbox; retained swipe, keyboard and thumbnail navigation. Build and device-level verification were not confirmed in this workflow.
-- PR #21: open. Refines the group homepage and global navigation by removing decorative numbering, arrow glyphs, repeated group eyebrow labels and dot separators. Vercel preview is pending.
+- PR #21: merged on 2026-12-14. Removed decorative numbering, automatic arrow glyphs, repeated group eyebrow labels and dot-separated metadata from the global navigation and group homepage. Build and browser verification were not confirmed in this workflow.
+- PR #22: in progress on `feat/masembe-group-homepage`. Reworking the group homepage opening into a two-part editorial hero, strengthening the group narrative and adding a restrained, responsive SVG relationship map for the three divisions. Existing division routes, enquiry sheet, analytics and real property imagery are preserved.
+- Next after PR #22: shared navigation and interaction verification, then division-by-division refinement and the cross-site SEO/accessibility/performance audit.
 - Continue each follow-up from the latest merged `main`; do not merge without the owner's approval.

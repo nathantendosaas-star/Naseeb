@@ -16,15 +16,16 @@ export default function MasembeFoundationPage() {
       <section className="foundation-hero foundation-editorial-hero">
         <div className="foundation-hero-copy">
           <p className="vertical-eyebrow"><span className="foundation-marker" /> A Masembe Group initiative</p>
-          <h1>Every child deserves<br /><em>to belong.</em></h1>
+          <h1>Every child deserves<br /><span>to belong.</span></h1>
           <p>We believe meaningful progress extends beyond business. Masembe Foundation reflects a commitment to dignity, inclusion and opportunity for vulnerable children, orphans and children with disabilities.</p>
-          <a className="foundation-scroll-link" href="#foundation-purpose">Discover our purpose <span aria-hidden="true">↓</span></a>
+          <a className="foundation-scroll-link" href="#foundation-purpose">Discover our purpose</a>
         </div>
         <figure className="foundation-hero-figure">
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/0/0c/School_with_a_group_of_young_african_children_1.jpg"
             alt="A group of children together in a school setting"
-            loading="lazy"
+            loading="eager"
+            fetchPriority="high"
             decoding="async"
             width="1024"
             height="768"
@@ -74,7 +75,7 @@ export default function MasembeFoundationPage() {
         <h2>There is more to progress than business.</h2>
         <p>For enquiries about Masembe Foundation or its wider purpose, start a conversation with the Masembe Group team.</p>
         <div className="foundation-closing-actions">
-          <Link className="foundation-contact-link" to="/contact">Contact Masembe Group <span aria-hidden="true">↗</span></Link>
+          <Link className="foundation-contact-link" to="/contact">Contact Masembe Group</Link>
           <Link className="foundation-return-link" to="/initiatives">Back to our initiatives</Link>
         </div>
       </section>

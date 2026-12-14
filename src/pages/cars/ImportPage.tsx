@@ -22,7 +22,7 @@ export default function ImportPage() {
       <SEO title="Vehicle Sourcing and Import | GRID MOTORS" description="Understand the vehicle sourcing, review, shipping, clearance and handover journey with GRID MOTORS in Kampala, Uganda." canonical="/cars/import" />
       <section className="import-hero motors-import-hero">
         <p className="vertical-eyebrow vertical-eyebrow-light"><span className="vertical-peg vertical-peg-motors" /> GRID MOTORS · Sourcing and logistics</p>
-        <h1>From the brief<br /><em>to the handover.</em></h1>
+        <h1>From the brief<br /><span>to the handover.</span></h1>
         <p>A considered import starts before a vehicle is purchased. Understand the vehicle, the information available and the costs and requirements that need to be confirmed along the way.</p>
         <div className="motors-import-actions">
           <a className="vertical-button vertical-button-red" href="https://wa.me/256750508658?text=Hello%20GRID%20MOTORS%2C%20I%27d%20like%20to%20discuss%20sourcing%20and%20importing%20a%20vehicle." target="_blank" rel="noreferrer">Discuss an import</a>

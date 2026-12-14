@@ -69,10 +69,18 @@
 
 
 ## PR 22 — Masembe Group homepage redesign
+- PR: https://github.com/nathantendaas-star/Naseeb/pull/22
 - Branch: `feat/masembe-group-homepage`
-- Status: implementation in progress; PR not yet opened.
+- Status: open; initial Vercel build failed, root cause fixed; awaiting fresh deployment verification.
 - Replace the single full-bleed hero with a two-part editorial composition: group proposition and direct division entry points alongside existing Masembe development imagery.
 - Strengthen the group introduction and add a responsive SVG relationship diagram linking Masembe Group to Real Estate, GRID MOTORS and Foundation.
 - Preserve all existing division routes, featured data, enquiry form, WhatsApp/call actions and analytics events.
 - Use the existing Masembe palette and real repository imagery; no new claims, metrics or fabricated portfolio content.
-- Responsive and reduced-motion styles are included. Build, browser and device checks remain pending.
+- Responsive and reduced-motion styles are included.
+- Initial failed build identified `TS2304: Cannot find name 'GroupFieldDiagram'` at `src/pages/ZeroPage.tsx`. The component was defined in `HomeChapters.tsx` but omitted from the named import. Added the missing import in commit `a07fa6e`; fresh Vercel build still needs confirmation.
+- Browser and device checks remain pending.
+
+## Upcoming batched delivery
+- PR #23: navigation/shared interactions + Real Estate refinement.
+- PR #24: GRID MOTORS refinement + Foundation refinement.
+- PR #25: SEO/accessibility/performance + final responsive and functional QA.

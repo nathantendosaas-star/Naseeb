@@ -120,8 +120,9 @@ export default function SiteHeader() {
         </nav>
         <div className="division-header-actions">
           <Link className="division-enquire" to="/contact" onClick={closeMenu}>Enquire</Link>
-          <button ref={triggerRef} className="division-menu-toggle" type="button" aria-expanded={open} aria-controls="division-mobile-nav" aria-label={open ? "Close division navigation" : "Open division navigation"} onClick={() => setOpen((value) => !value)}>
-            {open ? "Close" : "Menu"}
+          <button ref={triggerRef} className="division-menu-toggle" type="button" aria-expanded={open} aria-controls="division-editorial-navigation" aria-label={open ? "Close division navigation" : "Open division navigation"} onClick={() => setOpen((value) => !value)}>
+            <span>{open ? "Close" : "Discover"}</span>
+            <span className="nav-trigger-icon" aria-hidden="true"><i /><i /></span>
           </button>
         </div>
       </div>
@@ -129,11 +130,19 @@ export default function SiteHeader() {
         <Link to="/" onClick={closeMenu}>Masembe Group</Link>
         <span>Part of Masembe Group of Companies</span>
       </div>
-      <nav ref={mobileNavRef} id="division-mobile-nav" className={`division-mobile-nav ${open ? "is-open" : ""}`} aria-label={`${config.name} mobile navigation`} aria-hidden={!open} inert={!open}>
-        {config.links.map((item) => (
-          <Link key={item.to} to={item.to} onClick={closeMenu} tabIndex={open ? 0 : -1} aria-current={isCurrent(item.to) ? "page" : undefined}>{item.label}</Link>
-        ))}
-        <Link to="/" onClick={closeMenu} tabIndex={open ? 0 : -1}>Masembe Group home</Link>
+      <nav ref={mobileNavRef} id="division-editorial-navigation" className={`editorial-navigation division-editorial-navigation ${open ? "is-open" : ""}`} aria-label={`${config.name} navigation`} aria-hidden={!open} inert={!open}>
+        <div className="editorial-nav-top"><span className="editorial-nav-eyebrow">{config.name}</span><span className="editorial-nav-location">Masembe Group <span className="peg peg-estate" /></span></div>
+        <div className="editorial-nav-main">
+          <div className="editorial-nav-intro"><span className="editorial-nav-index">A MASEMBE GROUP DIVISION</span><p>Explore the work.<br />Understand the offering.<br />Start a conversation.</p></div>
+          <div className="editorial-nav-links">
+            {config.links.map((item) => (
+              <Link key={item.to} to={item.to} onClick={closeMenu} className={`editorial-nav-link ${isCurrent(item.to) ? "is-active" : ""}`} tabIndex={open ? 0 : -1} aria-current={isCurrent(item.to) ? "page" : undefined}>
+                <span className="editorial-nav-link-copy"><span className="editorial-nav-title">{item.label}</span></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="editorial-nav-bottom"><span>PART OF MASEMBE GROUP OF COMPANIES</span><Link to="/" onClick={closeMenu} tabIndex={open ? 0 : -1}>Return to Masembe Group</Link></div>
       </nav>
     </header>
   );

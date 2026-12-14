@@ -69,7 +69,7 @@
 
 
 ## PR 22 — Masembe Group homepage redesign
-- PR: https://github.com/nathantendaas-star/Naseeb/pull/22
+- PR: https://github.com/nathantendosaas-star/Naseeb/pull/22
 - Branch: `feat/masembe-group-homepage`
 - Status: open; initial Vercel build failed, root cause fixed; awaiting fresh deployment verification.
 - Replace the single full-bleed hero with a two-part editorial composition: group proposition and direct division entry points alongside existing Masembe development imagery.

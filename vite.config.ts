@@ -16,6 +16,20 @@ export default defineConfig(({ mode }) => {
         '@': path.resolve(__dirname, './src'),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes("node_modules")) return;
+            if (id.includes("firebase")) return "firebase";
+            if (id.includes("motion") || id.includes("framer-motion")) return "motion";
+            if (id.includes("lucide-react")) return "icons";
+            if (id.includes("@tanstack")) return "query";
+            if (id.includes("react-dom") || id.includes("/react/") || id.includes("scheduler")) return "framework";
+          },
+        },
+      },
+    },
     server: {
       host: true,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

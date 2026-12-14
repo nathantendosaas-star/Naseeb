@@ -1639,3 +1639,17 @@ a:focus-visible, button:focus-visible { outline-offset: 4px; }
 
 .inventory-status select:focus-visible, .inventory-reset:focus-visible { outline: 2px solid var(--color-grid-red); outline-offset: 3px; }
 .motors-car-price, .showroom-card-price { color: rgb(236 238 232 / 85%); }
+
+.contact-department-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.contact-department-switch button { min-height: 48px; }
+.contact-department-switch button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; }
+.whatsapp-floating-cta { min-width: 56px; min-height: 56px; }
+@media (max-width: 420px) {
+  .contact-department-switch { gap: .35rem; }
+  .contact-department-switch button { padding-left: .45rem; padding-right: .45rem; font-size: .68rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-floating-cta { transition: none !important; }
+  .whatsapp-floating-cta:hover { transform: none !important; }
+  .media-gallery-active, .media-gallery-lightbox { transition: none !important; }
+}

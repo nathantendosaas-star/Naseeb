@@ -15,9 +15,9 @@ export default function Footer() {
         <div className="division-footer-main">
           <div><Link to={config.home} className="division-footer-brand">{config.name}</Link><p>{config.note}</p></div>
           <nav aria-label={config.name + " footer navigation"}>{config.links.map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}</nav>
-          <div className="division-footer-contact"><span>Start a conversation</span><a href="https://wa.me/256750508658">WhatsApp ↗</a><a href="tel:+256750508658">+256 750 508 658</a></div>
+          <div className="division-footer-contact"><span>Start a conversation</span><a href="https://wa.me/256750508658">WhatsApp</a><a href="tel:+256750508658">+256 750 508 658</a></div>
         </div>
-        <div className="division-footer-bottom"><Link to="/">← A Masembe Group company</Link><span>© {new Date().getFullYear()} Masembe Group</span></div>
+        <div className="division-footer-bottom"><Link to="/">A Masembe Group company</Link><span>© {new Date().getFullYear()} Masembe Group</span></div>
       </footer>
     );
   }

@@ -1,6 +1,6 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Lenis from "lenis";
 
 import ZeroPage from "./pages/ZeroPage";
@@ -81,12 +81,13 @@ function AnimatedRoutes() {
 }
 
 function PageTransition({ children }: { children: React.ReactNode }) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className="w-full h-full flex-grow flex flex-col"
     >
       {children}
@@ -144,7 +145,7 @@ function AppContent() {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (location.pathname === "/") return;
+    if (location.pathname === "/" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
       lerp: 0.07,
       smoothWheel: true,

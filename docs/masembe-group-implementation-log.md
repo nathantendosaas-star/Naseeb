@@ -98,5 +98,31 @@
 - Preserve existing vehicle and Foundation content, data, routes, enquiry paths and SEO metadata.
 - Build, responsive and browser checks are pending.
 
+## PR 25 — SEO + final responsive and functional QA
+- Branch: `feat/masembe-seo-final-qa` (stacked on PR #24, PR #23 and PR #22).
+- Status: implementation in progress; not yet opened.
+- Prevent duplicate brand suffixes in page titles, make canonical and social image URLs absolute, improve default group metadata and ensure social images resolve from root-relative paths.
+- Extend static prerendering to every property and vehicle detail record using the actual names from the TypeScript data sources; generate a matching build-time sitemap from the same route list.
+- Keep `/admin` disallowed from crawlers and preserve the existing robots policy.
+- Add Foundation as a first-class contact department and give the floating WhatsApp action a Foundation-aware message and universal `wa.me` URL.
+- Add modal focus management, keyboard trapping, focus restoration and reduced-motion support to the shared gallery; apply reduced-motion handling to route transitions and the floating contact action.
+- Add font preconnect hints and split large shared dependencies into framework, motion, icon, query and Firebase chunks to address the existing bundle warning without merely raising the warning threshold.
+- Build and runtime/browser checks are pending; no Lighthouse or device results are claimed.
+
+## Final QA checklist (to run against the final preview)
+- Check all 3 divisions at 360px, 390px, tablet and desktop widths; verify no horizontal overflow, clipped menus or obscured CTAs.
+- Keyboard-only navigation through group/division headers, filters, gallery, lightbox, contact selector and forms; verify focus visibility, Escape behaviour and focus restoration.
+- Verify swipe, thumbnails, arrow-key gallery navigation and reduced-motion mode.
+- Submit and confirm contact, property and vehicle enquiries; verify success/error feedback and analytics events.
+- Check route titles, descriptions, canonical URLs, Open Graph/Twitter metadata, generated detail entry points, sitemap and robots output.
+- Inspect Vercel build logs, bundle sizes, console errors and real-device loading. Run Lighthouse only when the preview is stable and record actual results.
+
 ## Upcoming batched delivery
-- PR #25: SEO/accessibility/performance + final responsive and functional QA.
+- PR #25 is the final planned implementation batch; then only address QA findings that are confirmed by preview/device checks.
+
+
+## Build-failure remediation and CI constraint
+- PR #23's failed TypeScript build identified literal escaped newline characters inserted into JSX/TSX during automated edits: one between a gallery aria attribute and one between declarations in `PropertyCollectionPage.tsx`. Replaced them with real source line breaks.
+- PR #24 inherited those errors and also contained literal escaped newlines in the new inventory status state and Foundation image loading attributes. Corrected all four affected source files.
+- Rebased PR #24 onto the corrected PR #23 head and PR #25 onto the corrected PR #24 head, keeping the three-PR stack linear with zero behind commits.
+- Subsequent Vercel status checks returned a build-rate-limit failure link rather than a compiler result. The corrected branch heads have not yet been re-built by Vercel. Do not treat the build as green until a new Vercel build actually runs.

@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/knowledge/",
+    "title": "Masembe Knowledge Hub"
+  },
+  {
+    "path": "/knowledge/about-masembe/",
+    "title": "About Masembe Group in Uganda"
+  },
+  {
+    "path": "/knowledge/real-estate/",
+    "title": "Masembe Real Estate: Property Guides and Development in Uganda"
+  },
+  {
+    "path": "/knowledge/grid-motors/",
+    "title": "GRID MOTORS Uganda: Vehicle Importation, Buying and Ownership Guides"
+  },
+  {
+    "path": "/knowledge/foundation/",
+    "title": "Masembe Foundation: Purpose, Initiatives and Community"
+  },
+  {
+    "path": "/knowledge/articles/",
+    "title": "Masembe Articles and Practical Guides"
+  },
+  {
+    "path": "/knowledge/faqs/",
+    "title": "Masembe Group Frequently Asked Questions"
+  }
+]

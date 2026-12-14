@@ -1636,3 +1636,6 @@ a:focus-visible, button:focus-visible { outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .division-nav a, .division-mobile-nav, .division-mobile-nav a { transition: none !important; }
 }
+
+.inventory-status select:focus-visible, .inventory-reset:focus-visible { outline: 2px solid var(--color-grid-red); outline-offset: 3px; }
+.motors-car-price, .showroom-card-price { color: rgb(236 238 232 / 85%); }

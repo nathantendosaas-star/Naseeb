@@ -233,9 +233,8 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
               )}
               {images.length > 1 && (
                 <div className="media-gallery-lightbox-counter">
-                    {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")} · Explore gallery
-                  </div>
-                </>
+                  {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")} · Explore gallery
+                </div>
               )}
             </div>
           </motion.div>

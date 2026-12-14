@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "rea
 import { Link } from "react-router-dom";
 import { trackEvent } from "../lib/trackEvent";
 import SEO from "../components/SEO";
-import { GroupIntroduction, EstateChapter, MotorsChapter, FoundationChapter, ClosingStatement } from "../components/home/HomeChapters";
+import { GroupIntroduction, GroupFieldDiagram, EstateChapter, MotorsChapter, FoundationChapter, ClosingStatement } from "../components/home/HomeChapters";
 
 const HomeCMSProbe = lazy(() => import("../components/home/HomeCMSProbe"));
 

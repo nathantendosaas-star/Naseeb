@@ -71,7 +71,7 @@
 ## PR 22 — Masembe Group homepage redesign
 - PR: https://github.com/nathantendosaas-star/Naseeb/pull/22
 - Branch: `feat/masembe-group-homepage`
-- Status: open; initial Vercel build failed, root cause fixed; awaiting fresh deployment verification.
+- Status: open; root cause fixed. The Vercel deployment for commit `a07fa6e` reached READY, and the later documentation-only head `bb2baa2` also reached READY. The initial failure was `TS2304: Cannot find name 'GroupFieldDiagram'`, caused by a missing named import; the fix is included. Vite still reports a large-chunk warning. Runtime/browser/device QA remains outstanding.
 - Replace the single full-bleed hero with a two-part editorial composition: group proposition and direct division entry points alongside existing Masembe development imagery.
 - Strengthen the group introduction and add a responsive SVG relationship diagram linking Masembe Group to Real Estate, GRID MOTORS and Foundation.
 - Preserve all existing division routes, featured data, enquiry form, WhatsApp/call actions and analytics events.
@@ -79,6 +79,15 @@
 - Responsive and reduced-motion styles are included.
 - Initial failed build identified `TS2304: Cannot find name 'GroupFieldDiagram'` at `src/pages/ZeroPage.tsx`. The component was defined in `HomeChapters.tsx` but omitted from the named import. Added the missing import in commit `a07fa6e`; fresh Vercel build still needs confirmation.
 - Browser and device checks remain pending.
+
+## PR 23 — Navigation + Real Estate refinement
+- Branch: `feat/masembe-navigation-realestate` (stacked on PR #22 until PR #22 merges).
+- Status: implementation in progress; not yet opened.
+- Reworked the division header mobile menu with Escape handling, focus trapping, focus restoration, outside-click close, scroll locking, inert hidden navigation and route-change close.
+- Added current-route semantics, touch-sized controls and removed decorative arrow glyphs from the division header.
+- Refined Real Estate landing headline styling, project gallery announcements and filter semantics; removed decorative arrows from project CTAs.
+- Added price-indication rows from the existing property data to collection and detail views, with a safe gallery fallback.
+- Build and responsive/browser checks are pending.
 
 ## Upcoming batched delivery
 - PR #23: navigation/shared interactions + Real Estate refinement.

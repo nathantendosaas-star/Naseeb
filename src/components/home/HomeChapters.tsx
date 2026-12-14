@@ -38,7 +38,6 @@ const featuredCars = featuredCarIds
 export function GroupIntroduction() {
   return (
     <section className="group-introduction" aria-labelledby="group-introduction-title">
-      <p className="chapter-kicker">MASEMBE GROUP / KAMPALA, UGANDA</p>
       <div className="group-introduction-grid">
         <h2 id="group-introduction-title">One group.<br />Three areas of purpose.</h2>
         <div>
@@ -47,9 +46,9 @@ export function GroupIntroduction() {
         </div>
       </div>
       <div className="group-introduction-links">
-        <Link to="/property"><span>01</span> Masembe Real Estate <b>↗</b></Link>
-        <Link to="/cars"><span>02</span> GRID MOTORS <b>↗</b></Link>
-        <Link to="/initiatives"><span>03</span> Our initiatives <b>↗</b></Link>
+        <Link to="/property">Masembe Real Estate</Link>
+        <Link to="/cars">GRID MOTORS</Link>
+        <Link to="/initiatives">Our initiatives</Link>
       </div>
     </section>
   );
@@ -59,10 +58,9 @@ export function FoundationChapter() {
   return (
     <section className="foundation-chapter" aria-labelledby="foundation-chapter-title">
       <div className="foundation-chapter-copy">
-        <p className="chapter-kicker">MASEMBE GROUP / OUR INITIATIVES</p>
         <h2 id="foundation-chapter-title">Beyond business.<br />Towards a greater purpose.</h2>
         <p>Meaningful progress extends beyond the businesses we build. Through Masembe Foundation, we recognise the importance of dignity, opportunity and inclusion for vulnerable children, orphans and children with disabilities.</p>
-        <Link className="survey-button survey-button-outline-light" to="/initiatives">Discover our initiatives <span aria-hidden="true">↗</span></Link>
+        <Link className="survey-button survey-button-outline-light" to="/initiatives">Discover our initiatives</Link>
       </div>
       <div className="foundation-chapter-note">
         <span>MASEMBE FOUNDATION</span>

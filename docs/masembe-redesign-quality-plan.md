@@ -152,5 +152,6 @@ After each PR, record its scope, branch, commit/PR link, checks actually run, un
 
 ## 10. Current execution
 
-- PR #20: remove previous/next arrows from the shared gallery and lightbox; retain swipe, keyboard and thumbnail navigation. Build and device-level verification are pending.
-- Next work begins only after the current PR is reviewed and merged, so each follow-up starts from the latest `main`.
+- PR #20: merged on 2026-12-14. Removed previous/next arrows from the shared gallery and lightbox; retained swipe, keyboard and thumbnail navigation. Build and device-level verification were not confirmed in this workflow.
+- PR #21: open. Refines the group homepage and global navigation by removing decorative numbering, arrow glyphs, repeated group eyebrow labels and dot separators. Vercel preview is pending.
+- Continue each follow-up from the latest merged `main`; do not merge without the owner's approval.

@@ -171,7 +171,7 @@ export default function ZeroPage() {
           />
           <div className="survey-hero-shade" aria-hidden="true" />
           <div className="hero-copy">
-            <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group of Companies · Kampala, Uganda</p>
+            <p className="chapter-kicker">Masembe Group of Companies — Kampala, Uganda</p>
             <h1 id="home-title">Building spaces.<br />Connecting people.<br />Creating opportunities.</h1>
             <p className="hero-subtitle">One group. Distinct businesses. A wider purpose.</p>
             <div className="hero-actions">
@@ -185,7 +185,7 @@ export default function ZeroPage() {
           </div>
           <div className="survey-hero-caption">
             <span>Masembe Group</span>
-            <span>Real Estate · Grid Motors</span>
+            <span>Real Estate / GRID MOTORS</span>
           </div>
         </section>
         </div>
@@ -209,7 +209,7 @@ export default function ZeroPage() {
             <section ref={dialogRef} className="enquiry-sheet" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
               <div className="enquiry-sheet-head">
                 <div>
-                  <p className="chapter-kicker"><span className="peg peg-estate" /> Masembe Group</p>
+                  <p className="chapter-kicker">Masembe Group</p>
                   <h2 id="enquiry-title">Start a conversation.</h2>
                 </div>
                 <button type="button" className="sheet-close" onClick={() => setShowInquiry(false)} aria-label="Close enquiry options">×</button>

@@ -61,20 +61,12 @@
 ## PR 21 — Homepage visual-language cleanup
 - PR: https://github.com/nathantendosaas-star/Naseeb/pull/21
 - Branch: `design/homepage-visual-language-pass`
-- Status: open; based on latest `main` after PR 20.
-- Removes decorative numbering and arrows from the group navigation and homepage division links.
-- Removes repeated group-level eyebrow labels and dot-separated metadata in the homepage hero.
-- Reflows navigation links while preserving routes, active states, keyboard handling, focus management and mobile menu behaviour.
-- Source-level checks passed for targeted markup and grid layout. Vercel preview is pending; no build or browser QA has been confirmed.
-
-
-## PR 21 — Homepage visual-language cleanup
-- PR: https://github.com/nathanscalesmarketing/Naseeb/pull/21
-- Branch: `design/homepage-visual-language-pass`
 - Status: merged into `main` on 2026-12-14.
 - Removed decorative numbering and arrows from group navigation and division links, reduced repetitive labels and replaced dot-separated hero metadata.
 - Preserved navigation destinations, active states and mobile menu behaviour.
 - Build and browser verification were not confirmed in this workflow.
+
+
 
 ## PR 22 — Masembe Group homepage redesign
 - Branch: `feat/masembe-group-homepage`

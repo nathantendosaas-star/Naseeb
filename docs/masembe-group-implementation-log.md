@@ -47,3 +47,22 @@
 - The owner reviews and merges PRs; any explicitly authorized exception is limited to the requested PR.
 - Record scope, branch, commit/PR link, checks, unresolved risks and next step here.
 - Never claim a build, deployment, indexing result or browser check succeeded unless it was actually verified.
+
+
+## PR 20 — Swipe-first shared media galleries
+- PR: https://github.com/nathantendosaas-star/Naseeb/pull/20
+- Branch: `fix/gallery-first-navigation`
+- Status: merged into `main` on 2026-12-14.
+- Removed previous/next arrow controls from the shared gallery and full-screen lightbox.
+- Retained pointer/touch swipe, keyboard navigation, thumbnails, image counter and expand/close controls.
+- Source-level checks confirmed the arrow buttons and icon imports were removed while swipe and keyboard handlers remained.
+- TypeScript/Vite build and real-device interaction checks were not confirmed in this workflow.
+
+## PR 21 — Homepage visual-language cleanup
+- PR: https://github.com/nathantendosaas-star/Naseeb/pull/21
+- Branch: `design/homepage-visual-language-pass`
+- Status: open; based on latest `main` after PR 20.
+- Removes decorative numbering and arrows from the group navigation and homepage division links.
+- Removes repeated group-level eyebrow labels and dot-separated metadata in the homepage hero.
+- Reflows navigation links while preserving routes, active states, keyboard handling, focus management and mobile menu behaviour.
+- Source-level checks passed for targeted markup and grid layout. Vercel preview is pending; no build or browser QA has been confirmed.

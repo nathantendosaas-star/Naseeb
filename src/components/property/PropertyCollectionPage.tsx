@@ -14,7 +14,7 @@ export default function PropertyCollectionPage({ collectionId, title, descriptio
   const collection = properties.find((property) => property.id === collectionId);
   if (!collection) return <main className="property-collection-page"><h1>Collection unavailable</h1><Link to="/property/projects">Back to projects</Link></main>;
 
-  const whatsappMessage = encodeURIComponent(`Hello Masembe Real Estate, I would like to enquire about ${collection.name}.`);
+  const whatsappMessage = encodeURIComponent(`Hello Masembe Real Estate, I would like to enquire about ${collection.name}.`);\n  const gallery = collection.gallery?.length ? collection.gallery : [collection.image];
 
   return (
     <main className="property-collection-page">
@@ -29,14 +29,14 @@ export default function PropertyCollectionPage({ collectionId, title, descriptio
       </section>
       <section className="property-collection-content">
         <div className="property-collection-gallery">
-          <MediaGallery images={collection.gallery} alt={collection.name} />
+          <MediaGallery images={gallery} alt={collection.name} />
         </div>
         <aside className="property-collection-facts">
           <p className="vertical-eyebrow">Details to consider</p>
           <h2>{collection.name}</h2>
           <dl>
             <div><dt>Location</dt><dd>{collection.location}</dd></div>
-            <div><dt>Category</dt><dd>{collection.type}</dd></div>
+            <div><dt>Category</dt><dd>{collection.type}</dd></div>\n            <div><dt>Price indication</dt><dd>{collection.price}</dd></div>
             <div><dt>Area</dt><dd>{collection.area}</dd></div>
             <div><dt>Status</dt><dd>{collection.completionDate}</dd></div>
             {collection.bedrooms > 0 && <div><dt>Bedrooms</dt><dd>{collection.bedrooms}</dd></div>}

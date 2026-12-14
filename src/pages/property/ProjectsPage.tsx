@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import OptimizedImage from "../../components/OptimizedImage";
 import SEO from "../../components/SEO";
@@ -66,6 +67,16 @@ function ProjectCard({
         style={{ touchAction: "pan-y pinch-zoom" }}
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[5/4]">
+          {images.length > 1 && (
+            <>
+              <button type="button" className="media-gallery-nav media-gallery-prev" onClick={() => moveImage(-1)} aria-label={`Previous image for ${project.name}`}>
+                <ChevronLeft size={24} aria-hidden="true" />
+              </button>
+              <button type="button" className="media-gallery-nav media-gallery-next" onClick={() => moveImage(1)} aria-label={`Next image for ${project.name}`}>
+                <ChevronRight size={24} aria-hidden="true" />
+              </button>
+            </>
+          )}
           <OptimizedImage
             key={images[activeImage]}
             src={images[activeImage]}
@@ -79,7 +90,7 @@ function ProjectCard({
           </span>
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-4 pb-4 pt-12 text-[#eceee8] sm:px-5 sm:pb-5">
             <span className="text-[9px] font-semibold uppercase tracking-[.2em] text-white/75">
-              {images.length > 1 ? "Swipe to explore" : "Project gallery"}
+              {images.length > 1 ? "Swipe or use arrows" : "Project gallery"}
             </span>
             <span className="font-mono text-xs tabular-nums" aria-live="polite" aria-atomic="true">
               {String(activeImage + 1).padStart(2, "0")} <span className="text-white/50">/</span> {String(images.length).padStart(2, "0")}

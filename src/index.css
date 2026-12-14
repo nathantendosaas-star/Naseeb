@@ -1663,3 +1663,31 @@ a:focus-visible, button:focus-visible { outline-offset: 4px; }
   .whatsapp-floating-cta:hover { transform: none !important; }
   .media-gallery-active, .media-gallery-lightbox { transition: none !important; }
 }
+
+
+/* Division navigation shares the full-screen editorial menu interaction. */
+.division-menu-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 104px; border: 0; background: transparent; cursor: pointer; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.division-menu-toggle .nav-trigger-icon { width: 20px; height: 16px; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+.division-menu-toggle .nav-trigger-icon i { display: block; width: 100%; height: 1px; background: currentColor; transition: transform .45s var(--motion-out), width .35s var(--motion-out); }
+.division-menu-toggle .nav-trigger-icon i:last-child { width: 65%; align-self: flex-end; }
+.division-header-motors .division-menu-toggle { color: #C8281E; }
+.division-header-motors .division-menu-toggle .nav-trigger-icon i { background: #C8281E; }
+.division-header .division-menu-toggle[aria-expanded="true"] { position: relative; z-index: 102; color: var(--color-basalt); }
+.division-header .division-menu-toggle[aria-expanded="true"] .nav-trigger-icon i { background: var(--color-basalt); }
+.division-editorial-navigation { z-index: 101; }
+.division-editorial-navigation .editorial-nav-intro p { max-width: 13ch; }
+.division-editorial-navigation .editorial-nav-link { grid-template-columns: minmax(0, 1fr); }
+.division-editorial-navigation .editorial-nav-title { font-size: clamp(1.8rem, 3.8vw, 4rem); }
+.division-editorial-navigation .editorial-nav-link.is-active .editorial-nav-title { color: var(--marker); }
+.division-header:has(.division-menu-toggle[aria-expanded="true"]) { background: var(--color-chalk); }
+.division-brand, .division-nav a, .division-parent-link a, .division-enquire, .division-menu-toggle,
+.division-mobile-nav a, .editorial-navigation a, .editorial-navigation a *,
+.site-wordmark, .site-wordmark *, .header-enquire, .header-enquire *,
+.editorial-nav-link, .editorial-nav-link * { cursor: pointer; caret-color: transparent; }
+@media (max-width: 900px) {
+  .division-menu-toggle { display: inline-flex; }
+  .division-mobile-nav { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .division-menu-toggle .nav-trigger-icon i { transition: none; }
+}

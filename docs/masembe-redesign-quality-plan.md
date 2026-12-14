@@ -153,5 +153,5 @@ Keep the scope extensive enough to deliver each pair coherently, but avoid unrel
 - PR #22: open on `feat/masembe-group-homepage`. Initial Vercel build failure was traced to the missing `GroupFieldDiagram` import and fixed in `a07fa6e`. The deployment for that fix reached READY; the later documentation-only PR head also reached READY. Vite reported the existing large-chunk warning; no runtime/browser/device QA has been claimed.
 - PR #23: in progress on `feat/masembe-navigation-realestate`, stacked on PR #22. Combines accessible division navigation/shared interaction work with Real Estate landing, project collection and detail refinement.
 - PR #24: in progress on `feat/masembe-grid-foundation`, stacked on PR #23. Combines GRID MOTORS catalogue, inventory, sourcing and detail refinement with Foundation's documentary-led and purpose-led presentation.
-- PR #25: planned after PR #24; combines route-by-route SEO/accessibility/performance remediation with final responsive, interaction, form, analytics and regression QA.
+- PR #25: in progress on `feat/masembe-seo-final-qa`, stacked on PR #24. Combines route-by-route SEO/prerender/sitemap work, accessibility and performance remediation with final responsive, interaction, form, analytics and regression QA.
 - Continue each follow-up from the latest merged `main`; do not merge without the owner's approval.

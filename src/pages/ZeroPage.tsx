@@ -158,39 +158,35 @@ export default function ZeroPage() {
         canonical="/"
       />
       <main className="survey-home">
-        <div className="premium-home-track" ref={heroTrackRef}>
-        <section className="survey-hero survey-hero-media survey-hero-premium" aria-labelledby="home-title">
-          <img
-            className="survey-hero-image"
-            src="https://raw.githubusercontent.com/nathantendosaas-star/Naseeb/main/public/assets/new_re/IMG-20260408-WA0024.jpg"
-            alt="Architectural rendering of a Masembe residential development"
-            fetchPriority="high"
-            decoding="async"
-            width="1080"
-            height="1440"
-          />
-          <div className="survey-hero-shade" aria-hidden="true" />
-          <div className="hero-copy">
-            <p className="chapter-kicker">Masembe Group of Companies — Kampala, Uganda</p>
-            <h1 id="home-title">Building spaces.<br />Connecting people.<br />Creating opportunities.</h1>
-            <p className="hero-subtitle">One group. Distinct businesses. A wider purpose.</p>
-            <div className="hero-actions">
-              <Link className="survey-button premium-door-estate" to="/property" onClick={() => void trackEvent("door_estate_click")}>
-                <span className="peg peg-estate" /> Property
-              </Link>
-              <Link className="survey-button survey-button-outline premium-door-motors" to="/cars" onClick={() => void trackEvent("door_motors_click")}>
-                <span className="peg peg-motors" /> Grid Motors
-              </Link>
+        <section className="group-hero" aria-labelledby="home-title">
+          <div className="group-hero-image-wrap">
+            <img
+              className="group-hero-image"
+              src="https://raw.githubusercontent.com/nathantendosaas-star/Naseeb/main/public/assets/new_re/IMG-20260408-WA0024.jpg"
+              alt="Architectural rendering of a Masembe residential development"
+              fetchPriority="high"
+              decoding="async"
+              width="1080"
+              height="1440"
+            />
+            <div className="group-hero-image-shade" aria-hidden="true" />
+            <p className="group-hero-image-caption">Masembe Real Estate · Development perspective</p>
+          </div>
+          <div className="group-hero-copy">
+            <p className="group-hero-kicker">Masembe Group of Companies <span>Kampala, Uganda</span></p>
+            <h1 id="home-title">A group with<br />a wider view.</h1>
+            <p className="group-hero-lede">We bring together property development, automotive sourcing and community initiatives under one connected identity.</p>
+            <div className="group-hero-links">
+              <Link to="/property" onClick={() => void trackEvent("door_estate_click")}>Masembe Real Estate <span>Explore</span></Link>
+              <Link to="/cars" onClick={() => void trackEvent("door_motors_click")}>GRID MOTORS <span>Explore</span></Link>
+              <Link to="/initiatives" onClick={() => void trackEvent("door_foundation_click")}>Masembe Foundation <span>Explore</span></Link>
             </div>
           </div>
-          <div className="survey-hero-caption">
-            <span>Masembe Group</span>
-            <span>Real Estate / GRID MOTORS</span>
-          </div>
+          <div className="group-hero-index" aria-hidden="true">M / G</div>
         </section>
-        </div>
 
         <GroupIntroduction />
+        <GroupFieldDiagram />
         <EstateChapter />
         <MotorsChapter />
         <FoundationChapter />

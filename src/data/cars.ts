@@ -88,7 +88,7 @@ export const cars: Car[] = [
       '/assets/2018 Mercedes-Benz GLE 350d 4MATIC/main.jpg',
       '/assets/2018 Mercedes-Benz GLE 350d 4MATIC/SaveClip.App_586669133_17929842048140792_6919276109600389216_n.jpg',
       '/assets/2018 Mercedes-Benz GLE 350d 4MATIC/SaveClip.App_587278268_17929842060140792_8169053905024284709_n.jpg',
-      '/assets/2018 Mercedes-Benz GLE 350d 4MATIC/SaveClip.App_587289336_17929842015140792_1573921457145670117_n.jpg',
+      '/assets/SaveClip.App_587289336_17929842015140792_1573921457145670117_n.jpg',
       '/assets/2018 Mercedes-Benz GLE 350d 4MATIC/SaveClip.App_587293382_17929842030140792_960887648718631311_n.jpg',
       '/assets/2018 Mercedes-Benz GLE 350d 4MATIC/SaveClip.App_587298143_17929842039140792_3992902034916051010_n.jpg'
     ],
@@ -115,7 +115,6 @@ export const cars: Car[] = [
     gallery: [
       '/assets/Bentley Continental GT/main.jpg',
       '/assets/Bentley Continental GT/pexels-nikita-volodko-1234519-29527991.jpg',
-      '/assets/Bentley Continental GT/pexels-tima-miroshnichenko-6872163.jpg',
       '/assets/Bentley Continental GT/pexels-tima-miroshnichenko-6872600.jpg',
       '/assets/Bentley Continental GT/pexels-tima-miroshnichenko-6873074.jpg'
     ],
@@ -144,7 +143,7 @@ export const cars: Car[] = [
       '/assets/BMW 7 Series/SaveClip.App_482475277_610615665287399_8107601930896040158_n.jpg',
       '/assets/BMW 7 Series/SaveClip.App_653853820_18048902738708314_1714450360385024689_n.jpg',
       '/assets/BMW 7 Series/SaveClip.App_655439246_18041629985538694_2443531512184741997_n.jpg',
-      '/assets/BMW 7 Series/SaveClip.App_656630372_18049291448720709_155919968737098602_n.jpg',
+      '/assets/SaveClip.App_656630372_18049291448720709_155919968737098602_n.jpg',
       '/assets/BMW 7 Series/SaveClip.App_659153693_18110698015700618_7216686868984854506_n.jpg'
     ],
     specs: {
@@ -169,7 +168,7 @@ export const cars: Car[] = [
     image: '/assets/BMW 7 Series-Mansory/main.jpg',
     gallery: [
       '/assets/BMW 7 Series-Mansory/main.jpg',
-      '/assets/BMW 7 Series-Mansory/SaveClip.App_472039352_918010490546729_7765610575373542732_n.jpg',
+      '/assets/SaveClip.App_472039352_918010490546729_7765610575373542732_n.jpg',
       '/assets/BMW 7 Series-Mansory/SaveClip.App_639827816_17917883241283578_3682488524676178915_n.jpg',
       '/assets/BMW 7 Series-Mansory/SaveClip.App_650302713_17923348851258760_2473498152113349915_n.jpg',
       '/assets/BMW 7 Series-Mansory/SaveClip.App_654453510_17918976189122563_896535207331512895_n.jpg',
@@ -203,7 +202,7 @@ export const cars: Car[] = [
       '/assets/Land Rover Range Rover Vogue/SaveClip.App_491442984_17907033633140792_8107841793494064125_n.jpg',
       '/assets/Land Rover Range Rover Vogue/SaveClip.App_496818511_17907033582140792_6362885496785652749_n.jpg',
       '/assets/Land Rover Range Rover Vogue/SaveClip.App_496820982_17907033594140792_1710835746530368193_n.jpg',
-      '/assets/Land Rover Range Rover Vogue/SaveClip.App_496858304_17907033591140792_1560336693309611344_n.jpg',
+      '/assets/SaveClip.App_496858304_17907033591140792_1560336693309611344_n.jpg',
       '/assets/Land Rover Range Rover Vogue/SaveClip.App_496875863_17907033621140792_4456812056696596572_n.jpg',
       '/assets/Land Rover Range Rover Vogue/SaveClip.App_496972499_17907033642140792_6554810886375745438_n.jpg',
       '/assets/Land Rover Range Rover Vogue/SaveClip.App_497140816_17907033537140792_2838487044509364730_n.jpg',
@@ -240,7 +239,7 @@ export const cars: Car[] = [
       '/assets/Mercedes-AMG GLE 63 S/SaveClip.App_491418023_17904264669140792_2497390604793510537_n.jpg',
       '/assets/Mercedes-AMG GLE 63 S/SaveClip.App_491438453_17904264663140792_7619951099074002206_n.jpg',
       '/assets/Mercedes-AMG GLE 63 S/SaveClip.App_491440864_17904264621140792_8599087058250415650_n.jpg',
-      '/assets/Mercedes-AMG GLE 63 S/SaveClip.App_491441172_17904264612140792_1043117817945853448_n.jpg',
+      '/assets/SaveClip.App_491441172_17904264612140792_1043117817945853448_n.jpg',
       '/assets/Mercedes-AMG GLE 63 S/SaveClip.App_491442970_17904264684140792_5747297055056150950_n.jpg',
       '/assets/Mercedes-AMG GLE 63 S/SaveClip.App_491445546_17904264654140792_7395186945875357450_n.jpg'
     ],
@@ -266,7 +265,7 @@ export const cars: Car[] = [
     image: '/assets/Mercedes-Benz G-Class/main.jpg',
     gallery: [
       '/assets/Mercedes-Benz G-Class/main.jpg',
-      '/assets/Mercedes-Benz G-Class/SaveClip.App_461101510_903593615009908_7474727303419448655_n.jpg',
+      '/assets/SaveClip.App_461101510_903593615009908_7474727303419448655_n.jpg',
       '/assets/Mercedes-Benz G-Class/SaveClip.App_649241404_17893737930288558_8034514004760461336_n.jpg',
       '/assets/Mercedes-Benz G-Class/SaveClip.App_655574848_18096905885297677_4421382158870647222_n.jpg',
       '/assets/Mercedes-Benz G-Class/SaveClip.App_656255807_18204969859331075_384029624559931374_n.jpg',
@@ -300,7 +299,7 @@ export const cars: Car[] = [
       '/assets/Mercedes-Benz GLE-Class/SaveClip.App_587284126_17929842213140792_7174517549680686246_n.jpg',
       '/assets/Mercedes-Benz GLE-Class/SaveClip.App_587793374_17929842222140792_9050985822598342139_n.jpg',
       '/assets/Mercedes-Benz GLE-Class/SaveClip.App_588629604_17929842204140792_7132805616757135251_n.jpg',
-      '/assets/Mercedes-Benz GLE-Class/SaveClip.App_589242079_17929842177140792_6800307861942290969_n.jpg'
+      '/assets/SaveClip.App_589242079_17929842177140792_6800307861942290969_n.jpg'
     ],
     specs: {
       engine: '3.0L Inline-6 Turbo with Mild Hybrid (GLE 450)',
@@ -328,7 +327,7 @@ export const cars: Car[] = [
       '/assets/Nissan Fuga/SaveClip.App_581519482_17928295080140792_2455856967220625991_n.jpg',
       '/assets/Nissan Fuga/SaveClip.App_581542314_17928295068140792_1239144523338660405_n.jpg',
       '/assets/Nissan Fuga/SaveClip.App_581670073_17928295104140792_3355989821446484300_n.jpg',
-      '/assets/Nissan Fuga/SaveClip.App_583043794_17928295059140792_5972436677055488878_n.jpg'
+      '/assets/SaveClip.App_583043794_17928295059140792_5972436677055488878_n.jpg'
     ],
     specs: {
       engine: '3.7L V6 (VQ37VHR)',
@@ -358,7 +357,7 @@ export const cars: Car[] = [
       '/assets/Toyota Land Cruiser 300 series/SaveClip.App_654014374_17962685822908016_2936458457199595394_n.jpg',
       '/assets/Toyota Land Cruiser 300 series/SaveClip.App_654977314_18069392093283280_6258036108173864115_n.jpg',
       '/assets/Toyota Land Cruiser 300 series/SaveClip.App_655070224_18137062567517235_9201078487715162691_n.jpg',
-      '/assets/Toyota Land Cruiser 300 series/SaveClip.App_655129047_18100362938482401_8536051254857003144_n.jpg',
+      '/assets/SaveClip.App_655129047_18100362938482401_8536051254857003144_n.jpg',
       '/assets/Toyota Land Cruiser 300 series/SaveClip.App_655515126_18069571766281635_8388522495990861785_n.jpg',
       '/assets/Toyota Land Cruiser 300 series/SaveClip.App_656267092_18101303417299949_3052101019579294200_n.jpg'
     ],
@@ -411,7 +410,6 @@ export const cars: Car[] = [
     image: '/assets/Mercedes-Benz/Mercedes-Benz ML 350 BlueTEC 4Matic/main.jpeg',
     gallery: [
       '/assets/Mercedes-Benz/Mercedes-Benz ML 350 BlueTEC 4Matic/main.jpeg',
-      '/assets/Mercedes-Benz/Mercedes-Benz ML 350 BlueTEC 4Matic/TikVideo.App_7631952407940959496_2.jpeg',
       '/assets/Mercedes-Benz/Mercedes-Benz ML 350 BlueTEC 4Matic/TikVideo.App_7631952407940959496_3.jpeg',
       '/assets/Mercedes-Benz/Mercedes-Benz ML 350 BlueTEC 4Matic/TikVideo.App_7631952407940959496_5.jpeg',
       '/assets/Mercedes-Benz/Mercedes-Benz ML 350 BlueTEC 4Matic/TikVideo.App_7631952407940959496_6.jpeg',
@@ -439,7 +437,6 @@ export const cars: Car[] = [
     image: '/assets/Mercedes-Benz/Mercedes-Benz-GLC/main.jpeg',
     gallery: [
       '/assets/Mercedes-Benz/Mercedes-Benz-GLC/main.jpeg',
-      '/assets/Mercedes-Benz/Mercedes-Benz-GLC/TikVideo.App_7627223774756195604_2.jpeg',
       '/assets/Mercedes-Benz/Mercedes-Benz-GLC/TikVideo.App_7627223774756195604_4.jpeg',
       '/assets/Mercedes-Benz/Mercedes-Benz-GLC/TikVideo.App_7627223774756195604_6.jpeg',
       '/assets/Mercedes-Benz/Mercedes-Benz-GLC/TikVideo.App_7627223774756195604_8.jpeg',
@@ -467,7 +464,6 @@ export const cars: Car[] = [
     image: '/assets/FORD-RAPTOPR-R/main.jpg',
     gallery: [
       '/assets/FORD-RAPTOPR-R/main.jpg',
-      '/assets/FORD-RAPTOPR-R/pexels-chaiya-saleethong-497043682-16033912.jpg',
       '/assets/FORD-RAPTOPR-R/pexels-garret-shields-1929773013-29043803.jpg',
       '/assets/FORD-RAPTOPR-R/pexels-redyar-rzgar-1257188192-31905071.jpg'
     ],
@@ -493,7 +489,6 @@ export const cars: Car[] = [
     image: '/assets/2017 Mazda CX-5/main.jpeg',
     gallery: [
       '/assets/2017 Mazda CX-5/main.jpeg',
-      '/assets/2017 Mazda CX-5/TikVideo.App_7622303994978815240_1.jpeg',
       '/assets/2017 Mazda CX-5/TikVideo.App_7622303994978815240_2.jpeg',
       '/assets/2017 Mazda CX-5/TikVideo.App_7622303994978815240_3.jpeg'
     ],
@@ -544,7 +539,6 @@ export const cars: Car[] = [
     gallery: [
       '/assets/Lexus/Lexus LX 570/main.jpeg',
       '/assets/Lexus/Lexus LX 570/TikVideo.App_7629123008992464148_2.jpeg',
-      '/assets/Lexus/Lexus LX 570/TikVideo.App_7629123008992464148_3.jpeg',
       '/assets/Lexus/Lexus LX 570/TikVideo.App_7629123008992464148_4.jpeg'
     ],
     specs: {
@@ -569,7 +563,6 @@ export const cars: Car[] = [
     image: '/assets/Porsche/main.jpeg',
     gallery: [
       '/assets/Porsche/main.jpeg',
-      '/assets/Porsche/TikVideo.App_7620782752723438866_1.jpeg',
       '/assets/Porsche/TikVideo.App_7620782752723438866_2.jpeg',
       '/assets/Porsche/TikVideo.App_7620782752723438866_3.jpeg'
     ],
@@ -595,7 +588,6 @@ export const cars: Car[] = [
     image: '/assets/Porsche/Porsche Panamera/main.jpeg',
     gallery: [
       '/assets/Porsche/Porsche Panamera/main.jpeg',
-      '/assets/Porsche/Porsche Panamera/TikVideo.App_7623007832279125256_2.jpeg',
       '/assets/Porsche/Porsche Panamera/TikVideo.App_7623007832279125256_3.jpeg',
       '/assets/Porsche/Porsche Panamera/TikVideo.App_7623007832279125256_5.jpeg'
     ],
@@ -621,7 +613,6 @@ export const cars: Car[] = [
     image: '/assets/Subaru Forester/main.jpeg',
     gallery: [
       '/assets/Subaru Forester/main.jpeg',
-      '/assets/Subaru Forester/TikVideo.App_7630244670198566165_2.jpeg',
       '/assets/Subaru Forester/TikVideo.App_7630244670198566165_3.jpeg',
       '/assets/Subaru Forester/TikVideo.App_7630244670198566165_4.jpeg',
       '/assets/Subaru Forester/TikVideo.App_7630244670198566165_5.jpeg',
@@ -649,7 +640,6 @@ export const cars: Car[] = [
     image: '/assets/Toyota Harrier/main.jpeg',
     gallery: [
       '/assets/Toyota Harrier/main.jpeg',
-      '/assets/Toyota Harrier/TikVideo.App_7624299119695105288_2.jpeg',
       '/assets/Toyota Harrier/TikVideo.App_7624299119695105288_4.jpeg',
       '/assets/Toyota Harrier/TikVideo.App_7624299119695105288_5.jpeg',
       '/assets/Toyota Harrier/TikVideo.App_7624299119695105288_6.jpeg',
@@ -680,7 +670,6 @@ export const cars: Car[] = [
       '/assets/Toyota Land Cruiser Prado/TikVideo.App_7630244151736487189_2.jpeg',
       '/assets/Toyota Land Cruiser Prado/TikVideo.App_7630244151736487189_3.jpeg',
       '/assets/Toyota Land Cruiser Prado/TikVideo.App_7630244151736487189_4.jpeg',
-      '/assets/Toyota Land Cruiser Prado/TikVideo.App_7630244151736487189_5.jpeg',
       '/assets/Toyota Land Cruiser Prado/TikVideo.App_7630244151736487189_6.jpeg'
     ],
     specs: {
@@ -708,7 +697,6 @@ export const cars: Car[] = [
       '/assets/Toyota Vellfire/TikVideo.App_7629762113262685461_2.jpeg',
       '/assets/Toyota Vellfire/TikVideo.App_7629762113262685461_3.jpeg',
       '/assets/Toyota Vellfire/TikVideo.App_7629762113262685461_4.jpeg',
-      '/assets/Toyota Vellfire/SaveClip.App_663046153_18436268410188070_1889505112888851811_n.jpg'
     ],
     specs: {
       engine: '2.4L Turbocharged Petrol',

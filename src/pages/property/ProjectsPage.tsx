@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import OptimizedImage from "../../components/OptimizedImage";
 import SEO from "../../components/SEO";
@@ -51,7 +50,8 @@ function ProjectCard({
       <div
         className={`relative min-w-0 overflow-hidden bg-[#dfe2da] ${reversed ? "lg:order-2 lg:translate-y-10" : "lg:-translate-y-2"}`}
         role="group"
-        aria-label={`Swipe gallery for ${project.name}`}
+        aria-label={`Project images for ${project.name}`}
+        aria-roledescription="carousel"
         tabIndex={0}
         onPointerDown={(event) => {
           if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -81,7 +81,7 @@ function ProjectCard({
             <span className="text-[9px] font-semibold uppercase tracking-[.2em] text-white/75">
               {images.length > 1 ? "Swipe to explore" : "Project gallery"}
             </span>
-            <span className="font-mono text-xs tabular-nums">
+            <span className="font-mono text-xs tabular-nums" aria-live="polite" aria-atomic="true">
               {String(activeImage + 1).padStart(2, "0")} <span className="text-white/50">/</span> {String(images.length).padStart(2, "0")}
             </span>
           </div>
@@ -103,7 +103,7 @@ function ProjectCard({
             to={path}
             className="inline-flex min-h-12 items-center gap-3 bg-[#1c201d] px-5 text-xs font-semibold uppercase tracking-[.12em] text-[#eceee8] transition-colors hover:bg-[#343b35]"
           >
-            Explore details <ArrowUpRight size={16} />
+            Explore details
           </Link>
           <Link
             to="/contact"
@@ -157,7 +157,7 @@ export default function ProjectsPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-[#5a6159]">
             {displayProjects.length} {displayProjects.length === 1 ? "collection" : "collections"}
           </p>
-          <div className="flex flex-wrap gap-2" aria-label="Filter projects">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
             {filters.map((item) => (
               <button
                 key={item}
@@ -176,7 +176,7 @@ export default function ProjectsPage() {
           </div>
         </div>
 
-        <div className="space-y-14 lg:space-y-24">
+        <div className="space-y-14 lg:space-y-24" aria-live="polite" aria-relevant="additions removals">
           {displayProjects.map((item) => (
             <ProjectCard
               key={item.project.id}
@@ -205,7 +205,7 @@ export default function ProjectsPage() {
             to="/contact"
             className="inline-flex min-h-12 items-center justify-center gap-3 self-start bg-[#f2be1a] px-6 text-xs font-semibold uppercase tracking-[.12em] text-[#1c201d] transition-colors hover:bg-[#1c201d] hover:text-[#eceee8] md:self-auto"
           >
-            Talk to our team <ArrowUpRight size={16} />
+            Talk to our team
           </Link>
         </section>
       </section>

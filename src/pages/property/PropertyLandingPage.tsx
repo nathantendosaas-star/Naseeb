@@ -57,7 +57,7 @@ export default function PropertyLandingPage() {
         <section className="property-philosophy-hero" aria-labelledby="property-philosophy-title">
           <div className="property-philosophy-hero-copy">
             <p className="vertical-eyebrow"><span className="vertical-peg vertical-peg-estate" /> Masembe Real Estate · Kampala, Uganda</p>
-            <h1 id="property-philosophy-title">Build with the site.<br /><em>Think beyond it.</em></h1>
+            <h1 id="property-philosophy-title">Build with the site.<br /><span>Think beyond it.</span></h1>
             <p>Development is a series of connected decisions: how land is used, how a building feels to live and work in, and how its purpose fits the place around it.</p>
             <div className="property-philosophy-actions">
               <Link to="/property/projects" className="vertical-button vertical-button-dark">Explore the projects</Link>

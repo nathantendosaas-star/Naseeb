@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 type Division = "estate" | "motors" | "foundation";
@@ -6,7 +6,6 @@ type Division = "estate" | "motors" | "foundation";
 const configurations = {
   estate: {
     name: "Masembe Real Estate",
-    short: "Real Estate",
     marker: "estate",
     home: "/property",
     links: [
@@ -20,7 +19,6 @@ const configurations = {
   },
   motors: {
     name: "GRID MOTORS",
-    short: "GRID MOTORS",
     marker: "motors",
     home: "/cars",
     links: [
@@ -34,7 +32,6 @@ const configurations = {
   },
   foundation: {
     name: "Masembe Foundation",
-    short: "Foundation",
     marker: "foundation",
     home: "/initiatives/masembe-foundation",
     links: [
@@ -46,7 +43,6 @@ const configurations = {
   },
 } satisfies Record<Division, {
   name: string;
-  short: string;
   marker: string;
   home: string;
   links: { label: string; to: string }[];
@@ -61,35 +57,83 @@ export default function SiteHeader() {
       : "foundation";
   const config = configurations[division];
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const mobileNavRef = useRef<HTMLElement>(null);
+
+  useEffect(() => { setOpen(false); }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    mobileNavRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        triggerRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !mobileNavRef.current) return;
+      const focusable = Array.from(mobileNavRef.current.querySelectorAll<HTMLElement>("a[href]"));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) setOpen(false);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
+  const isCurrent = (to: string) => pathname === to || (to !== config.home && pathname.startsWith(to + "/"));
+  const closeMenu = () => setOpen(false);
 
   return (
-    <header className={`division-header division-header-${config.marker}`}>
+    <header ref={headerRef} className={`division-header division-header-${config.marker}`}>
       <div className="division-header-main">
-        <Link to={config.home} className="division-brand" aria-label={`${config.name} home`} onClick={() => setOpen(false)}>
+        <Link to={config.home} className="division-brand" aria-label={`${config.name} home`} onClick={closeMenu}>
           <span className="division-brand-marker" aria-hidden="true" />
           <span className="division-brand-name">{config.name}</span>
         </Link>
         <nav className="division-nav" aria-label={`${config.name} navigation`}>
           {config.links.map((item) => (
-            <Link key={item.to} to={item.to} aria-current={pathname === item.to ? "page" : undefined}>{item.label}</Link>
+            <Link key={item.to} to={item.to} aria-current={isCurrent(item.to) ? "page" : undefined}>{item.label}</Link>
           ))}
         </nav>
         <div className="division-header-actions">
-          <Link className="division-enquire" to="/contact">Enquire <span aria-hidden="true">↗</span></Link>
-          <button className="division-menu-toggle" type="button" aria-expanded={open} aria-controls="division-mobile-nav" onClick={() => setOpen((value) => !value)}>
+          <Link className="division-enquire" to="/contact" onClick={closeMenu}>Enquire</Link>
+          <button ref={triggerRef} className="division-menu-toggle" type="button" aria-expanded={open} aria-controls="division-mobile-nav" aria-label={open ? "Close division navigation" : "Open division navigation"} onClick={() => setOpen((value) => !value)}>
             {open ? "Close" : "Menu"}
           </button>
         </div>
       </div>
       <div className="division-parent-link">
-        <Link to="/">← Masembe Group</Link>
+        <Link to="/" onClick={closeMenu}>Masembe Group</Link>
         <span>Part of Masembe Group of Companies</span>
       </div>
-      <nav id="division-mobile-nav" className={`division-mobile-nav ${open ? "is-open" : ""}`} aria-label={`${config.name} mobile navigation`} aria-hidden={!open}>
+      <nav ref={mobileNavRef} id="division-mobile-nav" className={`division-mobile-nav ${open ? "is-open" : ""}`} aria-label={`${config.name} mobile navigation`} aria-hidden={!open} inert={!open}>
         {config.links.map((item) => (
-          <Link key={item.to} to={item.to} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>{item.label}<span aria-hidden="true">↗</span></Link>
+          <Link key={item.to} to={item.to} onClick={closeMenu} tabIndex={open ? 0 : -1} aria-current={isCurrent(item.to) ? "page" : undefined}>{item.label}</Link>
         ))}
-        <Link to="/" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>Masembe Group home <span aria-hidden="true">↗</span></Link>
+        <Link to="/" onClick={closeMenu} tabIndex={open ? 0 : -1}>Masembe Group home</Link>
       </nav>
     </header>
   );

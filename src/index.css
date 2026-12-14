@@ -1607,3 +1607,32 @@ a:focus-visible, button:focus-visible { outline-offset: 4px; }
   .group-hero-links a, .group-field-division { transition: none; }
   .group-field-division:hover { transform: none; }
 }
+
+
+/* Navigation + property refinement batch: accessible division menu and project reading. */
+.division-nav a { min-height: 44px; display: inline-flex; align-items: center; position: relative; }
+.division-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; background: var(--marker); }
+.division-menu-toggle { min-width: 76px; min-height: 44px; cursor: pointer; color: var(--color-basalt); }
+.division-header-motors .division-menu-toggle { border-color: rgb(200 40 30 / 40%); }
+.division-header-foundation .division-menu-toggle { border-color: rgb(125 137 122 / 55%); }
+.division-parent-link a { min-height: 40px; display: inline-flex; align-items: center; }
+.division-mobile-nav a { min-height: 48px; align-items: center; color: var(--color-basalt); }
+.division-mobile-nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--marker); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.division-enquire { min-height: 44px; justify-content: center; }
+.division-header-motors .division-mobile-nav { background: #fff; }
+.division-header-foundation .division-mobile-nav { background: #F4F2EC; }
+.property-philosophy-hero-copy h1 span { color: #6C756A; font-family: Manrope, sans-serif; font-weight: 600; letter-spacing: -.075em; }
+.property-collection-row:focus-visible, .property-collection-row a:focus-visible { outline-offset: 5px; }
+@media (max-width: 900px) {
+  .division-mobile-nav { max-height: calc(100svh - 70px); overflow-y: auto; overscroll-behavior: contain; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 520px) {
+  .division-header-main { min-height: 68px; }
+  .division-brand { min-width: 0; }
+  .division-brand-name { max-width: 48vw; white-space: normal; line-height: 1.05; }
+  .division-menu-toggle { min-width: 68px; min-height: 44px; padding: 9px 10px; }
+  .division-enquire { min-height: 44px; padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .division-nav a, .division-mobile-nav, .division-mobile-nav a { transition: none !important; }
+}

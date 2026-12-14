@@ -150,8 +150,8 @@ Keep the scope extensive enough to deliver each pair coherently, but avoid unrel
 
 - PR #20: merged on 2026-12-14. Removed previous/next arrows from the shared gallery and lightbox; retained swipe, keyboard and thumbnail navigation. Build and device-level verification were not confirmed in this workflow.
 - PR #21: merged on 2026-12-14. Removed decorative numbering, automatic arrow glyphs, repeated group eyebrow labels and dot-separated metadata from the global navigation and group homepage. Build and browser verification were not confirmed in this workflow.
-- PR #22: open on `feat/masembe-group-homepage`. Initial Vercel build failed because `GroupFieldDiagram` was used in `ZeroPage.tsx` but omitted from the `HomeChapters` import. Fixed in commit `a07fa6e`; waiting for the new Vercel deployment result before treating the PR as green.
-- PR #23: next batch combines navigation/shared interactions with the full Real Estate refinement.
-- PR #24: combines GRID MOTORS refinement with Foundation refinement.
-- PR #25: combines SEO/accessibility/performance remediation with final responsive and functional QA.
+- PR #22: open on `feat/masembe-group-homepage`. Initial Vercel build failure was traced to the missing `GroupFieldDiagram` import and fixed in `a07fa6e`. The deployment for that fix reached READY; the later documentation-only PR head also reached READY. Vite reported the existing large-chunk warning; no runtime/browser/device QA has been claimed.
+- PR #23: in progress on `feat/masembe-navigation-realestate`, stacked on PR #22. Combines accessible division navigation/shared interaction work with Real Estate landing, project collection and detail refinement.
+- PR #24: planned after PR #23; combines GRID MOTORS refinement with Foundation refinement.
+- PR #25: planned after PR #24; combines SEO/accessibility/performance remediation with final responsive and functional QA.
 - Continue each follow-up from the latest merged `main`; do not merge without the owner's approval.

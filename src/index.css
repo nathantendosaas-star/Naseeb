@@ -383,8 +383,18 @@ html[data-vertical="group"] { --marker: var(--color-slate); }
 .media-gallery-prev { left: 1rem; }
 .media-gallery-next { right: 1rem; }
 .media-gallery-lightbox-nav { position: fixed; z-index: 1002; width: 54px; height: 54px; background: rgb(236 238 232 / 92%); color: var(--color-basalt); }
-@media (hover: hover) and (pointer: fine) { .media-gallery-nav { display: grid; } }
-@media (hover: none), (pointer: coarse) { .media-gallery-nav { display: none !important; } }
+/* Gallery arrows follow the viewport class, not OS or pointer hardware.
+   Large desktop/Chromebook layouts get arrows; mobile and tablet layouts stay swipe-first. */
+@media (min-width: 1024px) {
+  .media-gallery-nav { display: grid; }
+}
+@media (max-width: 1023px) {
+  .media-gallery-nav { display: none !important; }
+}
+.media-gallery-nav:focus-visible {
+  outline: 2px solid var(--color-survey);
+  outline-offset: 3px;
+}
 .media-gallery-prev, .media-gallery-next { position: absolute; top: 50%; transform: translateY(-50%); }
 .media-gallery-prev { left: 1rem; }
 .media-gallery-next { right: 1rem; }

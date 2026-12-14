@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Maximize2, X } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
 import { getGitHubAssetUrl } from '../lib/githubAssets';
@@ -13,7 +13,10 @@ interface MediaGalleryProps {
 export default function MediaGallery({ images, alt = "Media gallery item" }: MediaGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
   const activeVideoRef = useRef<HTMLVideoElement>(null);
+  const lightboxCloseRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const swipeStartX = useRef<number | null>(null);
   const activeMedia = images[activeIndex] || images[0] || "";
   const activeIsVideo = /\.(mp4|webm|mov)(?:$|\?)/i.test(activeMedia);
@@ -53,18 +56,28 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
   useEffect(() => {
     if (!isLightboxOpen) return;
     const previousOverflow = document.body.style.overflow;
+    previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
+    lightboxCloseRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsLightboxOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setIsLightboxOpen(false);
+      }
       if (event.key === "ArrowRight" && images.length > 1) setActiveIndex((current) => (current + 1) % images.length);
       if (event.key === "ArrowLeft" && images.length > 1) setActiveIndex((current) => (current - 1 + images.length) % images.length);
+      if (event.key === "Tab") {
+        event.preventDefault();
+        lightboxCloseRef.current?.focus();
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      previousFocusRef.current?.focus();
     };
   }, [isLightboxOpen, images.length]);
 
@@ -105,16 +118,17 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
         }}
         tabIndex={images.length > 1 ? 0 : undefined}
         role={images.length > 1 ? "group" : undefined}
+        aria-roledescription={images.length > 1 ? "carousel" : undefined}
         aria-label={images.length > 1 ? `Swipe gallery for ${alt}` : undefined}
         style={{ touchAction: "pan-y pinch-zoom" }}
       >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeIndex}
-            initial={{ opacity: 0, scale: 1.05 }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            exit={reduceMotion ? undefined : { opacity: 0, scale: 0.95 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="media-gallery-active"
           >
             {activeIsVideo ? (
@@ -186,15 +200,16 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
       <AnimatePresence>
         {isLightboxOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.2 }}
             className="media-gallery-lightbox"
             role="dialog"
             aria-modal="true"
             aria-label={`${alt} full-screen media viewer`}
           >
-            <button type="button" onClick={() => setIsLightboxOpen(false)} className="media-gallery-close" aria-label="Close full-screen viewer">
+            <button ref={lightboxCloseRef} type="button" onClick={() => setIsLightboxOpen(false)} className="media-gallery-close" aria-label="Close full-screen viewer">
               <X size={40} />
             </button>
 
@@ -225,14 +240,15 @@ export default function MediaGallery({ images, alt = "Media gallery item" }: Med
                   key={activeIndex}
                   src={getGitHubAssetUrl(activeMedia)}
                   alt={`${alt} full`}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
+                  transition={reduceMotion ? { duration: 0 } : { duration: 0.2 }}
                   className="max-w-full max-h-full object-contain"
                   referrerPolicy="no-referrer"
                 />
               )}
               {images.length > 1 && (
-                <div className="media-gallery-lightbox-counter">
+                <div className="media-gallery-lightbox-counter" aria-live="polite" aria-atomic="true">
                   {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")} · Explore gallery
                 </div>
               )}

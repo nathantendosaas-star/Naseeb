@@ -89,7 +89,14 @@
 - Added price-indication rows from the existing property data to collection and detail views, with a safe gallery fallback.
 - Build and responsive/browser checks are pending.
 
+## PR 24 — GRID MOTORS + Foundation refinement
+- Branch: `feat/masembe-grid-foundation` (stacked on PR #23, which is stacked on PR #22).
+- Status: implementation in progress; not yet opened.
+- Add a status filter to the vehicle inventory and improve accessible filter labels, live result count and price/power range clarity.
+- Surface existing vehicle prices consistently on GRID MOTORS landing and showroom selections; remove decorative arrow glyphs from sourcing CTAs.
+- Refine Foundation and initiatives headline typography without italicized headline fragments; improve hero image loading priority while retaining its explicit illustrative-photo disclaimer and source credit.
+- Preserve existing vehicle and Foundation content, data, routes, enquiry paths and SEO metadata.
+- Build, responsive and browser checks are pending.
+
 ## Upcoming batched delivery
-- PR #23: navigation/shared interactions + Real Estate refinement.
-- PR #24: GRID MOTORS refinement + Foundation refinement.
 - PR #25: SEO/accessibility/performance + final responsive and functional QA.

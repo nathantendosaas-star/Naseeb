@@ -13,6 +13,7 @@ export default function InventoryPage() {
   const { data: firestoreCars = [] } = useFirestoreCollection<Car>("cars");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedBrand, setSelectedBrand] = useState("All makes");
+  const [selectedStatus, setSelectedStatus] = useState("All statuses");
   const [maxPrice, setMaxPrice] = useState(1000000);
   const [maxHp, setMaxHp] = useState(1000);
   const debouncedSearch = useDebounce(searchQuery, 250);
@@ -36,7 +37,7 @@ export default function InventoryPage() {
     const matchesSearch = !query || `${car.make} ${car.model} ${car.year}`.toLowerCase().includes(query);
     const matchesBrand = selectedBrand === "All makes" || car.make === selectedBrand;
     return matchesSearch && matchesBrand && parsePrice(car.price) <= maxPrice && (car.hp || 0) <= maxHp;
-  }), [allCars, debouncedSearch, selectedBrand, maxPrice, maxHp]);
+  }), [allCars, debouncedSearch, selectedBrand, selectedStatus, maxPrice, maxHp]);
 
   const resetFilters = () => {
     setSearchQuery("");
@@ -59,12 +60,13 @@ export default function InventoryPage() {
       <section className="inventory-controls" aria-label="Filter vehicles">
         <label className="inventory-search">Find a vehicle<input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Make, model or year" /></label>
         <label className="inventory-brand">Make<select value={selectedBrand} onChange={(event) => setSelectedBrand(event.target.value)}><option>All makes</option>{brands.map((brand) => <option key={brand}>{brand}</option>)}</select></label>
-        <label className="inventory-range">Price range <output>{maxPrice.toLocaleString()}</output><input type="range" min="0" max={absoluteMaxPrice} step={Math.max(1000, Math.round(absoluteMaxPrice / 100))} value={Math.min(maxPrice, absoluteMaxPrice)} onChange={(event) => setMaxPrice(Number(event.target.value))} /></label>
-        <label className="inventory-range">Power range <output>{maxHp} hp</output><input type="range" min="0" max={absoluteMaxHp} step={5} value={Math.min(maxHp, absoluteMaxHp)} onChange={(event) => setMaxHp(Number(event.target.value))} /></label>
+        <label className="inventory-status">Availability<select value={selectedStatus} onChange={(event) => setSelectedStatus(event.target.value)}><option>All statuses</option><option>Available</option><option>In Transit</option><option>Sold</option></select></label>
+        <label className="inventory-range">Maximum listed price <output>${maxPrice.toLocaleString("en-US")}</output><input type="range" min="0" max={absoluteMaxPrice} step={Math.max(1000, Math.round(absoluteMaxPrice / 100))} value={Math.min(maxPrice, absoluteMaxPrice)} aria-label="Maximum listed price in US dollars" onChange={(event) => setMaxPrice(Number(event.target.value))} /></label>
+        <label className="inventory-range">Maximum power <output>{maxHp} hp</output><input type="range" min="0" max={absoluteMaxHp} step={5} value={Math.min(maxHp, absoluteMaxHp)} aria-label="Maximum engine power in horsepower" onChange={(event) => setMaxHp(Number(event.target.value))} /></label>
         <button type="button" className="inventory-reset" onClick={resetFilters}>Reset filters</button>
       </section>
 
-      <div className="inventory-result-count" aria-live="polite">{filteredCars.length} {filteredCars.length === 1 ? "vehicle" : "vehicles"} found</div>
+      <div className="inventory-result-count" role="status" aria-live="polite" aria-atomic="true">{filteredCars.length} {filteredCars.length === 1 ? "vehicle" : "vehicles"} found</div>
       {filteredCars.length ? (
         <section className="inventory-grid">
           {filteredCars.map((car) => (

@@ -35,7 +35,7 @@ export default function CarLandingPage() {
             <Link className={"motors-car-card motors-car-card-" + (index + 1)} to={"/cars/inventory/" + car.id} key={car.id}>
               <div className="motors-car-image"><OptimizedImage src={car.image} alt={car.year + " " + car.make + " " + car.model} /></div>
               <div className="motors-car-meta"><span>{car.year}</span><span>{car.status}</span></div>
-              <h3>{car.make} {car.model}</h3><p>{car.specs?.engine || (car.specs?.hp ? car.specs.hp + " hp" : car.hp + " hp")}</p>
+              <h3>{car.make} {car.model}</h3><p>{car.specs?.engine || (car.specs?.hp ? car.specs.hp + " hp" : car.hp + " hp")}</p><p className="motors-car-price">{car.price}</p>
             </Link>
           ))}
         </div>
@@ -49,7 +49,7 @@ export default function CarLandingPage() {
           <article><span>02</span><h3>Review the details</h3><p>Confirm availability, condition information, specification and the terms that apply to the vehicle.</p></article>
           <article><span>03</span><h3>Plan the next step</h3><p>Understand the relevant sourcing, import or local handover arrangements before proceeding.</p></article>
         </div>
-        <div className="motors-process-action"><Link to="/cars/import" className="motors-import-link">Explore the sourcing and import journey <span aria-hidden="true">↗</span></Link></div>
+        <div className="motors-process-action"><Link to="/cars/import" className="motors-import-link">Explore the sourcing and import journey</Link></div>
       </section>
 
       <section className="motors-closing">

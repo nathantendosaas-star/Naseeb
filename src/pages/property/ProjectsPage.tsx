@@ -67,6 +67,16 @@ function ProjectCard({
         style={{ touchAction: "pan-y pinch-zoom" }}
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[5/4]">
+          {images.length > 1 && (
+            <>
+              <button type="button" className="media-gallery-nav media-gallery-prev" onClick={() => moveImage(-1)} aria-label={`Previous image for ${project.name}`}>
+                <ChevronLeft size={24} aria-hidden="true" />
+              </button>
+              <button type="button" className="media-gallery-nav media-gallery-next" onClick={() => moveImage(1)} aria-label={`Next image for ${project.name}`}>
+                <ChevronRight size={24} aria-hidden="true" />
+              </button>
+            </>
+          )}
           <OptimizedImage
             key={images[activeImage]}
             src={images[activeImage]}

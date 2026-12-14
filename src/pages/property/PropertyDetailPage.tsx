@@ -63,7 +63,7 @@ function PropertyDetailContent({ property }: { property: Property }) {
         <aside className="property-detail-specs">
           <p className="vertical-eyebrow">Details to review</p>
           <dl>
-            <div><dt>Category</dt><dd>{property.type}</dd></div>
+            <div><dt>Category</dt><dd>{property.type}</dd></div>\n            <div><dt>Price indication</dt><dd>{property.price}</dd></div>
             <div><dt>Location</dt><dd>{property.location}</dd></div>
             <div><dt>Area</dt><dd>{property.area}</dd></div>
             <div><dt>Status</dt><dd>{property.completionDate}</dd></div>

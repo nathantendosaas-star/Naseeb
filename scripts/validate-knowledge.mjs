@@ -10,7 +10,7 @@ const titles = new Set();
 const routes = new Set(manifest.map((entry) => entry.path));
 
 function fail(route, message) {
-  errors.push(\`\${route}: \${message}\`);
+  errors.push(String(route) + ": " + String(message));
 }
 
 for (const entry of manifest) {
@@ -19,7 +19,7 @@ for (const entry of manifest) {
     continue;
   }
   if (!entry.path.endsWith("/")) fail(entry.path, "route must use a trailing slash");
-  if (titles.has(entry.title)) fail(entry.path, \`duplicate manifest title: \${entry.title}\`);
+  if (titles.has(entry.title)) fail(entry.path, "duplicate manifest title: " + entry.title);
   titles.add(entry.title);
 
   const filePath = path.join(publicDir, entry.path.slice(1), "index.html");
@@ -39,23 +39,24 @@ for (const entry of manifest) {
 
   if (!title) fail(entry.path, "missing title tag");
   if (!description || description.length < 50) fail(entry.path, "missing or very short meta description");
-  if (canonical !== siteUrl + entry.path) fail(entry.path, \`canonical must equal \${siteUrl + entry.path}\`);
+  if (canonical !== siteUrl + entry.path) fail(entry.path, "canonical must equal " + siteUrl + entry.path);
   if (!robots || !robots.includes("index") || !robots.includes("follow") || robots.includes("noindex")) {
     fail(entry.path, "robots directive must allow index,follow");
   }
-  if (h1Count !== 1) fail(entry.path, \`expected exactly one H1, found \${h1Count}\`);
+  if (h1Count !== 1) fail(entry.path, "expected exactly one H1, found " + h1Count);
   if (!/<meta\s+property=["']og:title["']/i.test(html)) fail(entry.path, "missing Open Graph title");
   if (!/<meta\s+property=["']og:description["']/i.test(html)) fail(entry.path, "missing Open Graph description");
 
   const jsonLdBlocks = [...html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
   if (jsonLdBlocks.length === 0) fail(entry.path, "missing structured data");
-  for (const [, block] of jsonLdBlocks) {
-    try { JSON.parse(block); } catch { fail(entry.path, "invalid JSON-LD structured data"); }
+  for (const blockMatch of jsonLdBlocks) {
+    try { JSON.parse(blockMatch[1]); } catch { fail(entry.path, "invalid JSON-LD structured data"); }
   }
 
-  for (const [, href] of html.matchAll(/href=["'](\/knowledge\/[^"'?#]*)(?:[?#][^"']*)?["']/gi)) {
+  for (const linkMatch of html.matchAll(/href=["'](\/knowledge\/[^"'?#]*)(?:[?#][^"']*)?["']/gi)) {
+    const href = linkMatch[1];
     const linkedRoute = href.endsWith("/") ? href : href + "/";
-    if (!routes.has(linkedRoute)) fail(entry.path, \`internal Knowledge Hub link is not in manifest: \${href}\`);
+    if (!routes.has(linkedRoute)) fail(entry.path, "internal Knowledge Hub link is not in manifest: " + href);
   }
 }
 
@@ -65,12 +66,14 @@ for (const route of routes) {
 }
 const robotsTxt = await readFile(path.join(publicDir, "robots.txt"), "utf8");
 if (!/Allow:\s*\/knowledge\//i.test(robotsTxt)) fail("robots.txt", "missing explicit Allow: /knowledge/ rule");
-if (!robotsTxt.includes(\`Sitemap: \${siteUrl}/sitemap.xml\`)) fail("robots.txt", "sitemap directive does not point to the published sitemap");
+if (!robotsTxt.includes("Sitemap: " + siteUrl + "/sitemap.xml")) {
+  fail("robots.txt", "sitemap directive does not point to the published sitemap");
+}
 
 if (errors.length) {
   console.error("Knowledge Hub validation failed:");
-  for (const error of errors) console.error(\`- \${error}\`);
+  for (const error of errors) console.error("- " + error);
   process.exitCode = 1;
 } else {
-  console.log(\`Knowledge Hub validation passed: \${manifest.length} standalone pages, metadata, JSON-LD, internal links, robots policy and sitemap coverage.\`);
+  console.log("Knowledge Hub validation passed: " + manifest.length + " standalone pages, metadata, JSON-LD, internal links, robots policy and sitemap coverage.");
 }

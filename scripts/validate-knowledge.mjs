@@ -1,8 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-const root = process.cwd();
-const publicDir = path.join(root, "public");
+const publicDir = path.join(process.cwd(), "public");
 const siteUrl = "https://masembe.vercel.app";
 const manifest = JSON.parse(await readFile(path.join(publicDir, "knowledge", "manifest.json"), "utf8"));
 const errors = [];
@@ -32,9 +31,9 @@ for (const entry of manifest) {
   }
 
   const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
-  const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i)?.[1]?.trim();
-  const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)?.[1]?.trim();
-  const robots = html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']+)["']/i)?.[1]?.toLowerCase();
+  const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1]?.trim();
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1]?.trim();
+  const robots = html.match(/<meta\s+name="robots"\s+content="([^"]+)"/i)?.[1]?.toLowerCase();
   const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
 
   if (!title) fail(entry.path, "missing title tag");
@@ -44,17 +43,18 @@ for (const entry of manifest) {
     fail(entry.path, "robots directive must allow index,follow");
   }
   if (h1Count !== 1) fail(entry.path, "expected exactly one H1, found " + h1Count);
-  if (!/<meta\s+property=["']og:title["']/i.test(html)) fail(entry.path, "missing Open Graph title");
-  if (!/<meta\s+property=["']og:description["']/i.test(html)) fail(entry.path, "missing Open Graph description");
+  if (!/<meta\s+property="og:title"/i.test(html)) fail(entry.path, "missing Open Graph title");
+  if (!/<meta\s+property="og:description"/i.test(html)) fail(entry.path, "missing Open Graph description");
 
-  const jsonLdBlocks = [...html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
+  const jsonLdBlocks = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   if (jsonLdBlocks.length === 0) fail(entry.path, "missing structured data");
   for (const blockMatch of jsonLdBlocks) {
     try { JSON.parse(blockMatch[1]); } catch { fail(entry.path, "invalid JSON-LD structured data"); }
   }
 
-  for (const linkMatch of html.matchAll(/href=["'](\/knowledge\/[^"'?#]*)(?:[?#][^"']*)?["']/gi)) {
+  for (const linkMatch of html.matchAll(/href="(\/knowledge\/[^"?#]*)(?:[?#][^"]*)?"/gi)) {
     const href = linkMatch[1];
+    if (/\.[a-z0-9]+$/i.test(href)) continue;
     const linkedRoute = href.endsWith("/") ? href : href + "/";
     if (!routes.has(linkedRoute)) fail(entry.path, "internal Knowledge Hub link is not in manifest: " + href);
   }

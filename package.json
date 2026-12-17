@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/prerender-seo.mjs",
+    "build": "tsc -b && vite build && node scripts/prerender-seo.mjs && node scripts/validate-knowledge.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "validate:knowledge": "node scripts/validate-knowledge.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

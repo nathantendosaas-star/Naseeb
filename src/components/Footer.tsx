@@ -6,10 +6,10 @@ export default function Footer() {
   const division = pathname.startsWith("/property") ? "estate" : pathname.startsWith("/cars") ? "motors" : pathname.startsWith("/initiatives") ? "foundation" : "group";
   if (division !== "group") {
     const config = division === "estate"
-      ? { name: "Masembe Real Estate", home: "/property", links: [["Overview", "/property"], ["Projects", "/property/projects"], ["Ongoing", "/property/ongoing"], ["Commercial", "/property/commercial"]], note: "Property development and urban opportunities.", marker: "estate" }
+      ? { name: "Masembe Real Estate", home: "/property", links: [["Overview", "/property"], ["Projects", "/property/projects"], ["Ongoing", "/property/ongoing"], ["Commercial", "/property/commercial"], ["Knowledge Hub", "/knowledge/"]], note: "Property development and urban opportunities.", marker: "estate" }
       : division === "motors"
-        ? { name: "GRID MOTORS", home: "/cars", links: [["Overview", "/cars"], ["Showroom", "/cars/showroom"], ["Inventory", "/cars/inventory"], ["Import & sourcing", "/cars/import"]], note: "Vehicle sourcing, importing and delivery.", marker: "motors" }
-        : { name: "Masembe Foundation", home: "/initiatives/masembe-foundation", links: [["Foundation", "/initiatives/masembe-foundation"], ["Our initiatives", "/initiatives"], ["About the group", "/about"]], note: "A wider commitment to community, dignity and inclusion.", marker: "foundation" };
+        ? { name: "GRID MOTORS", home: "/cars", links: [["Overview", "/cars"], ["Showroom", "/cars/showroom"], ["Inventory", "/cars/inventory"], ["Import & sourcing", "/cars/import"], ["Knowledge Hub", "/knowledge/"]], note: "Vehicle sourcing, importing and delivery.", marker: "motors" }
+        : { name: "Masembe Foundation", home: "/initiatives/masembe-foundation", links: [["Foundation", "/initiatives/masembe-foundation"], ["Our initiatives", "/initiatives"], ["About the group", "/about"], ["Knowledge Hub", "/knowledge/"]], note: "A wider commitment to community, dignity and inclusion.", marker: "foundation" };
     return (
       <footer className={"division-footer division-footer-" + config.marker}>
         <div className="division-footer-main">
@@ -63,6 +63,7 @@ export default function Footer() {
           <Link to="/initiatives">Our initiatives</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
+          <Link to="/knowledge/">Knowledge Hub</Link>
         </section>
       </div>
       <div className="title-block-bottom">
